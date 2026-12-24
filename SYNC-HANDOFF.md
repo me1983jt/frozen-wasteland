@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 24, 2026 (1:29 PM ET) by RPG Bot*
+*Last updated: December 24, 2026 (1:45 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -55,7 +55,7 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 - `Critter-Press-v3-web.zip` (16.4 MB, no `color.pal`/`.dat`): `1EasK_1h0cMpJJjazESZLveZL9tfplSj3`
 - Dec 21 dressed-town checkpoint `patch001.dat`: `1tuErJjf59kPRpoWeZVszBuEV89SHBNoC` (Drive only; never commit to this repo)
 
-### B. Approved 32-bit Maine art packs — 12 packs LIVE in this repo under `assets/art-32bit/` (pushed Dec 24, 2026)
+### B. Approved 32-bit Maine art packs — 13 packs LIVE in this repo under `assets/art-32bit/` (pushed Dec 24, 2026)
 Justin approved pushing these (Dec 24, 2026). Grok Build can pull `main` and wire them in directly. Only clean game-ready files are included: no hi-res masters, preview sheets, `_work/` folders, Blender `.blend`, `.glb`, scripts, `*.dat`, or `color.pal`.
 
 | # | Folder | Contents | Files | Size |
@@ -72,7 +72,8 @@ Justin approved pushing these (Dec 24, 2026). Grok Build can pull `main` and wir
 | 10 | `assets/art-32bit/nature-vehicles/` | **LIVE NOW** — 24 Maine nature & vehicle 1x 32-bit RGBA PNGs `nv_*.png` (trees, rocks, brush, trucks, boats, snowmobile, motorized bicycle) + `manifest.json` (suggested scenery art 2491–2514 / protos 2571–2594) | 25 | 434 KB |
 | 11 | `assets/art-32bit/shared-walls-tiles/` | **LIVE NOW** — 225 shared walls/doors in `walls/` + 190 floor/ground/roof tiles in `tiles/` (all tiles 80×36), 1x 32-bit RGBA PNGs + `manifest.json` listing every file as `walls/<name>.png` / `tiles/<name>.png` with exact dimensions, offsets, and source art index | 416 | 1.95 MB |
 | 12 | `assets/art-32bit/inventory-icons/` | **LIVE NOW** — 30 Maine inventory icon 1x 32-bit RGBA PNGs `mi_*.png` + `manifest.json` (names, categories, sizes, slot type) | 31 | 246 KB |
-| | **Total (12 packs)** | | **1063** | **75.53 MB** |
+| 13 | `assets/art-32bit/worldmap/` | **LIVE NOW** — 16:9 32-bit Maine World Map: 12 true 32-bit RGBA PNGs — real Maine winter topographic base map `wm_maine_base_1920x1080.png` (1920×1080, no baked text), 7 weathered pins/markers (`wm_pin_town`, `wm_pin_town_selected`, `wm_pin_landmark`, `wm_pin_camp`, `wm_pin_danger`, `wm_pin_quest`, `wm_player_marker`; 64×64, center anchor), `wm_trail_dot` (16×16), `wm_compass_rose` (160×160), seamless fog-of-war tile `wm_fog_tile` (512×512), snow vignette `wm_snow_vignette_1920x1080.png` + `manifest.json` (16 verified town coordinates with 1920×1080 x/y, anchors, map rotation/projection) | 13 | 5.68 MB |
+| | **Total (13 packs)** | | **1076** | **81.21 MB** |
 
 Critters layout: `assets/art-32bit/critters/<CODE>/frm/<CODE><ANIM>.FRM` and `assets/art-32bit/critters/<CODE>/png32/<CODE><ANIM>_32bit.png`. `manifest.json` lists every code, its animation codes, action names, fps, frames per direction, and file paths.
 - PNG sheet layout: fixed 56×88 px cells; columns = frames left to right; rows = 6 directions top to bottom (SE, E, NE, NW, W, SW); sheet height always 528.
@@ -92,6 +93,12 @@ Pixel-scale audit against the ~63 px Maine Guard (`MFGRDM`) found 2 mismatches; 
 Justin chose "C then A" (Dec 24, 2026): the 5 approved, scale-verified environment & inventory packs from the `NEWEST-Maine-32bit-Art-2026-12-21` set are now live as packs #8–#12 (see B rows 8–12). Only the clean 1x game-ready 32-bit RGBA PNGs and one `manifest.json` per folder are included; the 8-bit `.frm` fallbacks, hi-res masters, `_work/`, and preview sheets were left out. All PNGs verified `mode == RGBA` and non-empty, and every `manifest.json` path resolves.
 - `assets/art-32bit/southern-coast/`, `central-north-props/`, `nature-vehicles/`, `inventory-icons/`: files sit directly in the folder; `manifest.json` paths are plain filenames. Each PNG is named after its matching art slot (e.g. `sc_kytbl.png`, `cn_pulpw.png`, `nv_spruc.png`, `mi_syrup.png`), and `source_png` records the original descriptive source filename.
 - `assets/art-32bit/shared-walls-tiles/`: `walls/` and `tiles/` subfolders; `manifest.json` has `walls` and `tiles` lists with paths relative to the folder.
+
+### B5. 16:9 32-bit Maine World Map (Dec 24, 2026) — LIVE NOW
+Justin asked for the Maine World Map to be pushed for Grok Build once done (Dec 24, 2026). `assets/art-32bit/worldmap/` (13 files: 12 32-bit RGBA PNGs + `manifest.json`, 5.68 MB) is **LIVE NOW as pack #13**: a real 16:9 1920×1080 Maine winter topographic map with 16 verified town coordinates, 7 weathered pins/markers, trail dot, compass rose, seamless fog-of-war tile, and snow vignette. All files sit directly in the folder; `manifest.json` paths are plain filenames such as `wm_maine_base_1920x1080.png`, and every listed file exists.
+- The map is rotated 40° clockwise so the coast runs along the lower frame; true north is 40° clockwise from straight up, so draw `wm_compass_rose` rotated 40° clockwise (see `projection` in `manifest.json`).
+- Town names are not baked into the map; render labels at runtime from `towns[]` in `manifest.json`.
+- Pins are 64×64 sources; the manifest recommends drawing them at about 16 px because southern coast towns sit only 15–30 px apart.
 
 ### C. Earlier local work (pending Justin's go-ahead)
 - **All 197 Maine Town Maps Dressed & Verified:** 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.

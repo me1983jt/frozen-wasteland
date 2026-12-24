@@ -1,0 +1,380 @@
+{
+  "pack": "art/worldmap",
+  "version": "v1",
+  "status": "LIVE in me1983jt/frozen-wasteland under assets/art-32bit/worldmap/ (approved by Justin, Dec 24, 2026)",
+  "format": "32-bit RGBA PNG",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "orientation": "landscape 16:9"
+  },
+  "projection": {
+    "type": "Web Mercator, rotated",
+    "rotation_deg_clockwise": 40.0,
+    "note": "Map is rotated 40 degrees clockwise so the Maine coast runs along the lower part of the 16:9 frame: southern coast lower-left, Downeast/Bar Harbor lower-right, Aroostook upper-right. True north points 40 degrees clockwise from straight up; draw wm_compass_rose rotated -40 deg in PIL terms (i.e. 40 deg clockwise).",
+    "center_lon": -69.65,
+    "center_lat": 45.38,
+    "scale_out_px_per_merc_px_times_cos_lat0": 0.325,
+    "affine_merc_px_to_output": [
+      [
+        0.17542886431659643,
+        -0.14720229534590515,
+        1013.8279820593415
+      ],
+      [
+        0.14720229534590515,
+        0.17542886431659643,
+        -243.2519470283263
+      ]
+    ],
+    "merc_px_definition": "x=(lon+180)/360*1024*256 ; y=(1-asinh(tan(lat))/pi)/2*1024*256 (zoom 10 web mercator pixels)",
+    "origin_note": "affine expects merc px relative to zoom-10 tile (306,356) origin"
+  },
+  "base_map": {
+    "file": "wm_maine_base_1920x1080.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "text": "none - no labels, letters or numbers baked in; render town labels at runtime from towns[]"
+  },
+  "assets": [
+    {
+      "file": "wm_pin_town.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "use": "discovered town"
+    },
+    {
+      "file": "wm_pin_town_selected.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "use": "hovered/selected destination"
+    },
+    {
+      "file": "wm_pin_landmark.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "use": "point of interest"
+    },
+    {
+      "file": "wm_pin_camp.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "use": "safe camp"
+    },
+    {
+      "file": "wm_pin_danger.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "use": "raider/hostile zone"
+    },
+    {
+      "file": "wm_pin_quest.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "use": "quest objective"
+    },
+    {
+      "file": "wm_player_marker.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "use": "player live position; chevron points to token north, rotate with heading if desired"
+    },
+    {
+      "file": "wm_trail_dot.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "use": "travel-path breadcrumb"
+    },
+    {
+      "file": "wm_compass_rose.png",
+      "size": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        80
+      ],
+      "use": "compass rose, N at top in file; rotate 40 deg clockwise to match map north",
+      "letters": "N E S W drawn with DejaVu Serif Bold"
+    },
+    {
+      "file": "wm_fog_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "tileable": true,
+      "use": "fog of war for unexplored areas"
+    },
+    {
+      "file": "wm_snow_vignette_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "use": "frosted edge + drifting snow overlay, draw over whole map screen"
+    }
+  ],
+  "recommended_pin_draw_size_px": 16,
+  "pin_draw_note": "Southern coast towns are only 15-30 px apart at this map scale, so 64 px pins should be drawn at about 16 px on the world map.",
+  "towns": [
+    {
+      "name": "Kittery",
+      "lat": 43.0881,
+      "lon": -70.7362,
+      "x": 479,
+      "y": 826,
+      "note": "geographic point fell ~6 px off the generalized Natural Earth coastline; pin nudged onto land",
+      "geo_x": 484.7,
+      "geo_y": 834.1,
+      "preview_label": {
+        "x": 462,
+        "y": 800,
+        "anchor": "rm"
+      }
+    },
+    {
+      "name": "York Beach",
+      "lat": 43.1715,
+      "lon": -70.6089,
+      "x": 507,
+      "y": 828,
+      "note": "geographic point fell ~3 px off the generalized Natural Earth coastline; pin nudged onto land",
+      "geo_x": 512.1,
+      "geo_y": 827.3,
+      "preview_label": {
+        "x": 548,
+        "y": 884,
+        "anchor": "mm"
+      }
+    },
+    {
+      "name": "Ogunquit",
+      "lat": 43.2487,
+      "lon": -70.5992,
+      "x": 519,
+      "y": 819,
+      "preview_label": {
+        "x": 606,
+        "y": 866,
+        "anchor": "mm"
+      }
+    },
+    {
+      "name": "Wells",
+      "lat": 43.322,
+      "lon": -70.5809,
+      "x": 532,
+      "y": 808,
+      "preview_label": {
+        "x": 470,
+        "y": 766,
+        "anchor": "mm"
+      }
+    },
+    {
+      "name": "Kennebunk",
+      "lat": 43.3839,
+      "lon": -70.5448,
+      "x": 546,
+      "y": 801,
+      "preview_label": {
+        "x": 548,
+        "y": 748,
+        "anchor": "mm"
+      }
+    },
+    {
+      "name": "Biddeford/Saco",
+      "lat": 43.4967,
+      "lon": -70.4481,
+      "x": 575,
+      "y": 791,
+      "preview_label": {
+        "x": 604,
+        "y": 724,
+        "anchor": "mm"
+      }
+    },
+    {
+      "name": "Portland",
+      "lat": 43.6591,
+      "lon": -70.2568,
+      "x": 624,
+      "y": 783,
+      "preview_label": {
+        "x": 672,
+        "y": 846,
+        "anchor": "mm"
+      }
+    },
+    {
+      "name": "Brunswick/Bath",
+      "lat": 43.9126,
+      "lon": -69.893,
+      "x": 708,
+      "y": 777,
+      "preview_label": {
+        "x": 770,
+        "y": 822,
+        "anchor": "mm"
+      }
+    },
+    {
+      "name": "Augusta",
+      "lat": 44.3106,
+      "lon": -69.7795,
+      "x": 782,
+      "y": 719,
+      "preview_label": {
+        "x": 762,
+        "y": 718,
+        "anchor": "rm"
+      }
+    },
+    {
+      "name": "Waterville",
+      "lat": 44.552,
+      "lon": -69.6317,
+      "x": 837,
+      "y": 692,
+      "preview_label": {
+        "x": 818,
+        "y": 691,
+        "anchor": "rm"
+      }
+    },
+    {
+      "name": "Harmony",
+      "lat": 44.9745,
+      "lon": -69.5467,
+      "x": 912,
+      "y": 625,
+      "preview_label": {
+        "x": 928,
+        "y": 620,
+        "anchor": "lm"
+      }
+    },
+    {
+      "name": "Bangor",
+      "lat": 44.8012,
+      "lon": -68.7778,
+      "x": 984,
+      "y": 738,
+      "preview_label": {
+        "x": 1000,
+        "y": 738,
+        "anchor": "lm"
+      }
+    },
+    {
+      "name": "Bar Harbor",
+      "lat": 44.3876,
+      "lon": -68.2039,
+      "x": 989,
+      "y": 874,
+      "note": "geographic point fell ~6 px off the generalized Natural Earth coastline; pin nudged onto land",
+      "geo_x": 996.9,
+      "geo_y": 872.1,
+      "preview_label": {
+        "x": 1011,
+        "y": 878,
+        "anchor": "lm"
+      }
+    },
+    {
+      "name": "Greenville",
+      "lat": 45.4595,
+      "lon": -69.5906,
+      "x": 980,
+      "y": 532,
+      "preview_label": {
+        "x": 996,
+        "y": 528,
+        "anchor": "lm"
+      }
+    },
+    {
+      "name": "Millinocket",
+      "lat": 45.6573,
+      "lon": -68.7098,
+      "x": 1122,
+      "y": 590,
+      "preview_label": {
+        "x": 1139,
+        "y": 586,
+        "anchor": "lm"
+      }
+    },
+    {
+      "name": "Presque Isle",
+      "lat": 46.6812,
+      "lon": -68.0159,
+      "x": 1370,
+      "y": 476,
+      "preview_label": {
+        "x": 1386,
+        "y": 472,
+        "anchor": "lm"
+      }
+    }
+  ],
+  "sample_route": [
+    "York Beach",
+    "Portland",
+    "Harmony"
+  ],
+  "sources": "Natural Earth 10m (public domain) state/province, lake, river and road vectors; AWS Terrain Tiles (terrarium) elevation for relief. Frame uses the approved intrface-v2 wood and brass textures."
+}
