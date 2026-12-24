@@ -1,0 +1,726 @@
+{
+  "pack": "maine-32bit-nature-vehicles-v1",
+  "category": "art/scenery (Maine nature & vehicles)",
+  "format": "32-bit RGBA PNG (1x game-ready)",
+  "count": 24,
+  "naming": "Each PNG is named after its matching art slot / FRM base name, so it maps 1:1 to the existing Fallout 2 art slot.",
+  "scale_note": "Scale-verified against the ~63 px Maine Guard (MFGRDM) in the Dec 24 pixel-scale audit; unchanged from the approved NEWEST pack.",
+  "props": [
+    {
+      "id": "nv_spruc",
+      "name": "Snow-Dusted Black Spruce",
+      "png32": "nv_spruc.png",
+      "source_png": "maine_black_spruce_tree.png",
+      "category": "nature",
+      "canvas_width": 53,
+      "canvas_height": 138,
+      "visible_width": 53,
+      "visible_height": 138,
+      "mode": "RGBA",
+      "town_tags": [
+        "north_woods",
+        "central_maine",
+        "all_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2491,
+        "scenery_proto_pid": 2571
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 15260
+    },
+    {
+      "id": "nv_wpine",
+      "name": "Snow-Laden White Pine",
+      "png32": "nv_wpine.png",
+      "source_png": "eastern_white_pine_tree.png",
+      "category": "nature",
+      "canvas_width": 57,
+      "canvas_height": 144,
+      "visible_width": 57,
+      "visible_height": 144,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "north_woods",
+        "central_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2492,
+        "scenery_proto_pid": 2572
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 16620
+    },
+    {
+      "id": "nv_birch",
+      "name": "Winter Paper Birch Cluster",
+      "png32": "nv_birch.png",
+      "source_png": "white_paper_birch_cluster.png",
+      "category": "nature",
+      "canvas_width": 65,
+      "canvas_height": 134,
+      "visible_width": 65,
+      "visible_height": 134,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "north_woods"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2493,
+        "scenery_proto_pid": 2573
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 18784
+    },
+    {
+      "id": "nv_maple",
+      "name": "Bare Winter Sugar Maple",
+      "png32": "nv_maple.png",
+      "source_png": "winter_sugar_maple_tree.png",
+      "category": "nature",
+      "canvas_width": 80,
+      "canvas_height": 140,
+      "visible_width": 80,
+      "visible_height": 140,
+      "mode": "RGBA",
+      "town_tags": [
+        "central_maine",
+        "harmony",
+        "rural_maine",
+        "all_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2494,
+        "scenery_proto_pid": 2574
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 19819
+    },
+    {
+      "id": "nv_cedar",
+      "name": "Windswept Coastal Cedar",
+      "png32": "nv_cedar.png",
+      "source_png": "coastal_windswept_cedar.png",
+      "category": "nature",
+      "canvas_width": 60,
+      "canvas_height": 118,
+      "visible_width": 60,
+      "visible_height": 118,
+      "mode": "RGBA",
+      "town_tags": [
+        "southern_coast",
+        "coastal_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2495,
+        "scenery_proto_pid": 2575
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 14216
+    },
+    {
+      "id": "nv_pines",
+      "name": "Pine Sapling Clump",
+      "png32": "nv_pines.png",
+      "source_png": "pine_sapling_clump.png",
+      "category": "nature",
+      "canvas_width": 75,
+      "canvas_height": 96,
+      "visible_width": 75,
+      "visible_height": 96,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "north_woods",
+        "rural_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2496,
+        "scenery_proto_pid": 2576
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 16310
+    },
+    {
+      "id": "nv_flog1",
+      "name": "Fallen Mossy Pine Log",
+      "png32": "nv_flog1.png",
+      "source_png": "fallen_mossy_pine_log.png",
+      "category": "nature",
+      "canvas_width": 92,
+      "canvas_height": 58,
+      "visible_width": 92,
+      "visible_height": 58,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "north_woods"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2497,
+        "scenery_proto_pid": 2577
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 9469
+    },
+    {
+      "id": "nv_bldr1",
+      "name": "Snow-Capped Granite Boulder",
+      "png32": "nv_bldr1.png",
+      "source_png": "maine_granite_boulder.png",
+      "category": "nature",
+      "canvas_width": 62,
+      "canvas_height": 71,
+      "visible_width": 62,
+      "visible_height": 71,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "north_woods",
+        "rural_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2498,
+        "scenery_proto_pid": 2578
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 9986
+    },
+    {
+      "id": "nv_bldr2",
+      "name": "Coastal Granite Outcrop",
+      "png32": "nv_bldr2.png",
+      "source_png": "coastal_granite_outcrop.png",
+      "category": "nature",
+      "canvas_width": 72,
+      "canvas_height": 75,
+      "visible_width": 72,
+      "visible_height": 75,
+      "mode": "RGBA",
+      "town_tags": [
+        "southern_coast",
+        "coastal_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2499,
+        "scenery_proto_pid": 2579
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 10699
+    },
+    {
+      "id": "nv_brush",
+      "name": "Winter Alder & Blueberry Brush",
+      "png32": "nv_brush.png",
+      "source_png": "winter_alder_blueberry_brush.png",
+      "category": "nature",
+      "canvas_width": 64,
+      "canvas_height": 69,
+      "visible_width": 64,
+      "visible_height": 69,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "rural_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2500,
+        "scenery_proto_pid": 2580
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 11819
+    },
+    {
+      "id": "nv_drift",
+      "name": "Plowed Roadside Snowbank",
+      "png32": "nv_drift.png",
+      "source_png": "roadside_snowbank.png",
+      "category": "nature",
+      "canvas_width": 80,
+      "canvas_height": 48,
+      "visible_width": 80,
+      "visible_height": 48,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "street",
+        "rural_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2501,
+        "scenery_proto_pid": 2581
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 6654
+    },
+    {
+      "id": "nv_stump",
+      "name": "Weathered Pine Stump",
+      "png32": "nv_stump.png",
+      "source_png": "weathered_pine_stump.png",
+      "category": "nature",
+      "canvas_width": 56,
+      "canvas_height": 41,
+      "visible_width": 56,
+      "visible_height": 41,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "north_woods",
+        "logging"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2502,
+        "scenery_proto_pid": 2582
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 5214
+    },
+    {
+      "id": "nv_lboat",
+      "name": "Maine Lobster Boat on Blocks",
+      "png32": "nv_lboat.png",
+      "source_png": "maine_lobster_boat.png",
+      "category": "maritime",
+      "canvas_width": 150,
+      "canvas_height": 113,
+      "visible_width": 149,
+      "visible_height": 113,
+      "mode": "RGBA",
+      "town_tags": [
+        "southern_coast",
+        "coastal_maine",
+        "harbor"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2503,
+        "scenery_proto_pid": 2583
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 32600
+    },
+    {
+      "id": "nv_dory1",
+      "name": "Overturned Wooden Dory",
+      "png32": "nv_dory1.png",
+      "source_png": "overturned_wooden_dory.png",
+      "category": "maritime",
+      "canvas_width": 118,
+      "canvas_height": 104,
+      "visible_width": 118,
+      "visible_height": 104,
+      "mode": "RGBA",
+      "town_tags": [
+        "southern_coast",
+        "coastal_maine",
+        "harbor"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2504,
+        "scenery_proto_pid": 2584
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 20830
+    },
+    {
+      "id": "nv_plowt",
+      "name": "Rusted Pickup with Snowplow",
+      "png32": "nv_plowt.png",
+      "source_png": "maine_plow_pickup.png",
+      "category": "vehicles",
+      "canvas_width": 150,
+      "canvas_height": 99,
+      "visible_width": 150,
+      "visible_height": 99,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "rural_maine",
+        "street"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2505,
+        "scenery_proto_pid": 2585
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 29344
+    },
+    {
+      "id": "nv_logtr",
+      "name": "Derelict Logging Truck",
+      "png32": "nv_logtr.png",
+      "source_png": "maine_logging_truck.png",
+      "category": "vehicles",
+      "canvas_width": 162,
+      "canvas_height": 140,
+      "visible_width": 162,
+      "visible_height": 140,
+      "mode": "RGBA",
+      "town_tags": [
+        "north_woods",
+        "logging",
+        "rural_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2506,
+        "scenery_proto_pid": 2586
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 34631
+    },
+    {
+      "id": "nv_wagon",
+      "name": "Rusted Station Wagon",
+      "png32": "nv_wagon.png",
+      "source_png": "winter_station_wagon.png",
+      "category": "vehicles",
+      "canvas_width": 140,
+      "canvas_height": 99,
+      "visible_width": 140,
+      "visible_height": 99,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "rural_maine",
+        "street"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2507,
+        "scenery_proto_pid": 2587
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 28113
+    },
+    {
+      "id": "nv_sedan",
+      "name": "Rusted 1980s Sedan",
+      "png32": "nv_sedan.png",
+      "source_png": "rusted_1980s_sedan.png",
+      "category": "vehicles",
+      "canvas_width": 135,
+      "canvas_height": 92,
+      "visible_width": 135,
+      "visible_height": 92,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_maine",
+        "street"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2508,
+        "scenery_proto_pid": 2588
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 24504
+    },
+    {
+      "id": "nv_tract",
+      "name": "Rusted Red Farm Tractor",
+      "png32": "nv_tract.png",
+      "source_png": "rusted_farm_tractor.png",
+      "category": "vehicles",
+      "canvas_width": 108,
+      "canvas_height": 89,
+      "visible_width": 108,
+      "visible_height": 89,
+      "mode": "RGBA",
+      "town_tags": [
+        "rural_maine",
+        "harmony",
+        "farm",
+        "all_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2509,
+        "scenery_proto_pid": 2589
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 19370
+    },
+    {
+      "id": "nv_atv01",
+      "name": "Utility 4-Wheeler ATV",
+      "png32": "nv_atv01.png",
+      "source_png": "utility_atv.png",
+      "category": "vehicles",
+      "canvas_width": 80,
+      "canvas_height": 65,
+      "visible_width": 80,
+      "visible_height": 65,
+      "mode": "RGBA",
+      "town_tags": [
+        "rural_maine",
+        "north_woods",
+        "all_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2510,
+        "scenery_proto_pid": 2590
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 11689
+    },
+    {
+      "id": "nv_btrlr",
+      "name": "Empty Boat Trailer",
+      "png32": "nv_btrlr.png",
+      "source_png": "galvanized_boat_trailer.png",
+      "category": "maritime",
+      "canvas_width": 122,
+      "canvas_height": 83,
+      "visible_width": 122,
+      "visible_height": 83,
+      "mode": "RGBA",
+      "town_tags": [
+        "coastal_maine",
+        "southern_coast",
+        "harbor"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2511,
+        "scenery_proto_pid": 2591
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 14104
+    },
+    {
+      "id": "nv_utilt",
+      "name": "Wooden Utility Trailer",
+      "png32": "nv_utilt.png",
+      "source_png": "wooden_utility_trailer.png",
+      "category": "vehicles",
+      "canvas_width": 112,
+      "canvas_height": 85,
+      "visible_width": 112,
+      "visible_height": 85,
+      "mode": "RGBA",
+      "town_tags": [
+        "rural_maine",
+        "farm",
+        "all_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2512,
+        "scenery_proto_pid": 2592
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 19564
+    },
+    {
+      "id": "nv_skido",
+      "name": "Blue-and-White Utility Snowmobile",
+      "png32": "nv_skido.png",
+      "source_png": "utility_snowmobile.png",
+      "category": "vehicles",
+      "canvas_width": 90,
+      "canvas_height": 68,
+      "visible_width": 90,
+      "visible_height": 68,
+      "mode": "RGBA",
+      "town_tags": [
+        "north_woods",
+        "rural_maine",
+        "all_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2513,
+        "scenery_proto_pid": 2593
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 13954
+    },
+    {
+      "id": "nv_moped",
+      "name": "Homemade Motorized Bicycle",
+      "png32": "nv_moped.png",
+      "source_png": "motorized_bicycle.png",
+      "category": "vehicles",
+      "canvas_width": 76,
+      "canvas_height": 71,
+      "visible_width": 76,
+      "visible_height": 70,
+      "mode": "RGBA",
+      "town_tags": [
+        "rural_maine",
+        "harmony",
+        "all_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2514,
+        "scenery_proto_pid": 2594
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "nature_vehicles_v1",
+      "approved_sample": false,
+      "png32_bytes": 11662
+    }
+  ]
+}

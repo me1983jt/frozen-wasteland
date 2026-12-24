@@ -1,0 +1,718 @@
+{
+  "pack": "central-north-maine-32bit-props-v1",
+  "category": "art/scenery (Central & North Maine props)",
+  "format": "32-bit RGBA PNG (1x game-ready)",
+  "count": 24,
+  "naming": "Each PNG is named after its matching art slot / FRM base name, so it maps 1:1 to the existing Fallout 2 art slot.",
+  "scale_note": "Scale-verified against the ~63 px Maine Guard (MFGRDM) in the Dec 24 pixel-scale audit; unchanged from the approved NEWEST pack.",
+  "props": [
+    {
+      "id": "cn_pulpw",
+      "name": "Pulpwood Stack",
+      "png32": "cn_pulpw.png",
+      "source_png": "maine_pulpwood_stack.png",
+      "category": "logging",
+      "canvas_width": 83,
+      "canvas_height": 76,
+      "visible_width": 83,
+      "visible_height": 76,
+      "mode": "RGBA",
+      "town_tags": [
+        "greenville",
+        "fort_kent",
+        "north_woods"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2467,
+        "scenery_proto_pid": 2547
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": true,
+      "png32_bytes": 15649
+    },
+    {
+      "id": "cn_maple",
+      "name": "Maple Sap Tank",
+      "png32": "cn_maple.png",
+      "source_png": "maine_maple_sap_tank.png",
+      "category": "farm",
+      "canvas_width": 78,
+      "canvas_height": 78,
+      "visible_width": 78,
+      "visible_height": 78,
+      "mode": "RGBA",
+      "town_tags": [
+        "harmony",
+        "central_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2468,
+        "scenery_proto_pid": 2548
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": true,
+      "png32_bytes": 13030
+    },
+    {
+      "id": "cn_splow",
+      "name": "Snowplow Blade",
+      "png32": "cn_splow.png",
+      "source_png": "maine_snowplow_blade.png",
+      "category": "street",
+      "canvas_width": 79,
+      "canvas_height": 62,
+      "visible_width": 79,
+      "visible_height": 62,
+      "mode": "RGBA",
+      "town_tags": [
+        "harmony",
+        "skowhegan",
+        "rural_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2469,
+        "scenery_proto_pid": 2549
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": true,
+      "png32_bytes": 11631
+    },
+    {
+      "id": "cn_snomo",
+      "name": "Derelict Snowmobile",
+      "png32": "cn_snomo.png",
+      "source_png": "maine_derelict_snowmobile.png",
+      "category": "vehicles",
+      "canvas_width": 99,
+      "canvas_height": 68,
+      "visible_width": 99,
+      "visible_height": 68,
+      "mode": "RGBA",
+      "town_tags": [
+        "greenville",
+        "fort_kent",
+        "north_woods"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2470,
+        "scenery_proto_pid": 2550
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": true,
+      "png32_bytes": 15384
+    },
+    {
+      "id": "cn_stove",
+      "name": "Cast-Iron Woodstove",
+      "png32": "cn_stove.png",
+      "source_png": "maine_cast_iron_woodstove.png",
+      "category": "interior",
+      "canvas_width": 43,
+      "canvas_height": 72,
+      "visible_width": 43,
+      "visible_height": 72,
+      "mode": "RGBA",
+      "town_tags": [
+        "inland_maine",
+        "all_central_north"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2471,
+        "scenery_proto_pid": 2551
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": true,
+      "png32_bytes": 6873
+    },
+    {
+      "id": "cn_trail",
+      "name": "Trailhead Signpost",
+      "png32": "cn_trail.png",
+      "source_png": "maine_trailhead_signpost.png",
+      "category": "nature",
+      "canvas_width": 46,
+      "canvas_height": 104,
+      "visible_width": 46,
+      "visible_height": 104,
+      "mode": "RGBA",
+      "town_tags": [
+        "north_woods",
+        "all_central_north"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2472,
+        "scenery_proto_pid": 2552
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": true,
+      "png32_bytes": 9051
+    },
+    {
+      "id": "cn_hcrat",
+      "name": "General Store Crate & Sacks",
+      "png32": "cn_hcrat.png",
+      "source_png": "harmony_general_store_porch_crate.png",
+      "category": "residential",
+      "canvas_width": 55,
+      "canvas_height": 58,
+      "visible_width": 55,
+      "visible_height": 58,
+      "mode": "RGBA",
+      "town_tags": [
+        "harmony",
+        "rural_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2473,
+        "scenery_proto_pid": 2553
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 8308
+    },
+    {
+      "id": "cn_hgasp",
+      "name": "Vintage Gas Pump",
+      "png32": "cn_hgasp.png",
+      "source_png": "harmony_vintage_gas_pump.png",
+      "category": "street",
+      "canvas_width": 55,
+      "canvas_height": 96,
+      "visible_width": 55,
+      "visible_height": 96,
+      "mode": "RGBA",
+      "town_tags": [
+        "harmony",
+        "rural_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2474,
+        "scenery_proto_pid": 2554
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 12087
+    },
+    {
+      "id": "cn_hwell",
+      "name": "Farm Well & Hand Pump",
+      "png32": "cn_hwell.png",
+      "source_png": "harmony_covered_well_pump.png",
+      "category": "farm",
+      "canvas_width": 57,
+      "canvas_height": 84,
+      "visible_width": 57,
+      "visible_height": 84,
+      "mode": "RGBA",
+      "town_tags": [
+        "harmony",
+        "rural_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2475,
+        "scenery_proto_pid": 2555
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 9268
+    },
+    {
+      "id": "cn_htire",
+      "name": "Tractor Tire & Split Rail",
+      "png32": "cn_htire.png",
+      "source_png": "harmony_tractor_tire_planter.png",
+      "category": "farm",
+      "canvas_width": 52,
+      "canvas_height": 56,
+      "visible_width": 52,
+      "visible_height": 56,
+      "mode": "RGBA",
+      "town_tags": [
+        "harmony",
+        "rural_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2476,
+        "scenery_proto_pid": 2556
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 8575
+    },
+    {
+      "id": "cn_sluic",
+      "name": "River Dam Sluice Wheel",
+      "png32": "cn_sluic.png",
+      "source_png": "river_dam_sluice_wheel.png",
+      "category": "industrial",
+      "canvas_width": 68,
+      "canvas_height": 86,
+      "visible_width": 68,
+      "visible_height": 86,
+      "mode": "RGBA",
+      "town_tags": [
+        "skowhegan",
+        "waterville",
+        "river_towns"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2477,
+        "scenery_proto_pid": 2557
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 12856
+    },
+    {
+      "id": "cn_canoe",
+      "name": "Canoe Rack",
+      "png32": "cn_canoe.png",
+      "source_png": "river_canoe_rack.png",
+      "category": "nature",
+      "canvas_width": 74,
+      "canvas_height": 70,
+      "visible_width": 74,
+      "visible_height": 70,
+      "mode": "RGBA",
+      "town_tags": [
+        "skowhegan",
+        "waterville",
+        "greenville",
+        "river_towns"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2478,
+        "scenery_proto_pid": 2558
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 12207
+    },
+    {
+      "id": "cn_brick",
+      "name": "Brick Bollard & Planter",
+      "png32": "cn_brick.png",
+      "source_png": "milltown_brick_planter.png",
+      "category": "street",
+      "canvas_width": 49,
+      "canvas_height": 68,
+      "visible_width": 49,
+      "visible_height": 68,
+      "mode": "RGBA",
+      "town_tags": [
+        "skowhegan",
+        "waterville",
+        "auburn_lewiston"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2479,
+        "scenery_proto_pid": 2559
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 8383
+    },
+    {
+      "id": "cn_bench",
+      "name": "Cast-Iron Park Bench",
+      "png32": "cn_bench.png",
+      "source_png": "milltown_iron_bench.png",
+      "category": "street",
+      "canvas_width": 68,
+      "canvas_height": 64,
+      "visible_width": 68,
+      "visible_height": 64,
+      "mode": "RGBA",
+      "town_tags": [
+        "skowhegan",
+        "waterville",
+        "augusta",
+        "auburn_lewiston"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2480,
+        "scenery_proto_pid": 2560
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 9895
+    },
+    {
+      "id": "cn_grcol",
+      "name": "Granite Pedestal Post",
+      "png32": "cn_grcol.png",
+      "source_png": "augusta_granite_column_base.png",
+      "category": "landmark",
+      "canvas_width": 50,
+      "canvas_height": 88,
+      "visible_width": 50,
+      "visible_height": 88,
+      "mode": "RGBA",
+      "town_tags": [
+        "augusta"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2481,
+        "scenery_proto_pid": 2561
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 9634
+    },
+    {
+      "id": "cn_sandb",
+      "name": "Road Sand Bin & Shovel",
+      "png32": "cn_sandb.png",
+      "source_png": "maine_road_sand_barrel.png",
+      "category": "street",
+      "canvas_width": 47,
+      "canvas_height": 64,
+      "visible_width": 47,
+      "visible_height": 64,
+      "mode": "RGBA",
+      "town_tags": [
+        "augusta",
+        "auburn_lewiston",
+        "all_central_north"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2482,
+        "scenery_proto_pid": 2562
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 7864
+    },
+    {
+      "id": "cn_tpols",
+      "name": "Telephone Pole Stub",
+      "png32": "cn_tpols.png",
+      "source_png": "maine_telephone_pole_stub.png",
+      "category": "street",
+      "canvas_width": 45,
+      "canvas_height": 116,
+      "visible_width": 45,
+      "visible_height": 116,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_central_north",
+        "rural_maine"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2483,
+        "scenery_proto_pid": 2563
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 9167
+    },
+    {
+      "id": "cn_fprop",
+      "name": "Bush-Pilot Crate & Propeller",
+      "png32": "cn_fprop.png",
+      "source_png": "north_floatplane_prop_crate.png",
+      "category": "maritime",
+      "canvas_width": 83,
+      "canvas_height": 66,
+      "visible_width": 83,
+      "visible_height": 66,
+      "mode": "RGBA",
+      "town_tags": [
+        "greenville",
+        "moosehead_lake"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2484,
+        "scenery_proto_pid": 2564
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 13332
+    },
+    {
+      "id": "cn_lgbnc",
+      "name": "Log Camp Bench & Stump",
+      "png32": "cn_lgbnc.png",
+      "source_png": "north_chainsaw_log_bench.png",
+      "category": "nature",
+      "canvas_width": 99,
+      "canvas_height": 60,
+      "visible_width": 99,
+      "visible_height": 60,
+      "mode": "RGBA",
+      "town_tags": [
+        "greenville",
+        "north_woods"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2485,
+        "scenery_proto_pid": 2565
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 14662
+    },
+    {
+      "id": "cn_sleds",
+      "name": "North Woods Toboggan Sled",
+      "png32": "cn_sleds.png",
+      "source_png": "north_trapline_sled.png",
+      "category": "logging",
+      "canvas_width": 69,
+      "canvas_height": 54,
+      "visible_width": 69,
+      "visible_height": 54,
+      "mode": "RGBA",
+      "town_tags": [
+        "greenville",
+        "fort_kent",
+        "north_woods"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2486,
+        "scenery_proto_pid": 2566
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 8769
+    },
+    {
+      "id": "cn_ouths",
+      "name": "Backwoods Camp Outhouse",
+      "png32": "cn_ouths.png",
+      "source_png": "north_camp_outhouse.png",
+      "category": "residential",
+      "canvas_width": 78,
+      "canvas_height": 108,
+      "visible_width": 78,
+      "visible_height": 108,
+      "mode": "RGBA",
+      "town_tags": [
+        "greenville",
+        "north_woods",
+        "fort_kent"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2487,
+        "scenery_proto_pid": 2567
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 18633
+    },
+    {
+      "id": "cn_potat",
+      "name": "Aroostook Potato Barrels",
+      "png32": "cn_potat.png",
+      "source_png": "aroostook_potato_barrel.png",
+      "category": "farm",
+      "canvas_width": 71,
+      "canvas_height": 64,
+      "visible_width": 71,
+      "visible_height": 64,
+      "mode": "RGBA",
+      "town_tags": [
+        "fort_kent",
+        "aroostook"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2488,
+        "scenery_proto_pid": 2568
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 12129
+    },
+    {
+      "id": "cn_snfnc",
+      "name": "Snow Fence Corner",
+      "png32": "cn_snfnc.png",
+      "source_png": "aroostook_snow_fence_corner.png",
+      "category": "street",
+      "canvas_width": 73,
+      "canvas_height": 58,
+      "visible_width": 73,
+      "visible_height": 58,
+      "mode": "RGBA",
+      "town_tags": [
+        "fort_kent",
+        "aroostook"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2489,
+        "scenery_proto_pid": 2569
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 10179
+    },
+    {
+      "id": "cn_diese",
+      "name": "Elevated Fuel Tank",
+      "png32": "cn_diese.png",
+      "source_png": "aroostook_diesel_fuel_tank.png",
+      "category": "industrial",
+      "canvas_width": 63,
+      "canvas_height": 92,
+      "visible_width": 63,
+      "visible_height": 92,
+      "mode": "RGBA",
+      "town_tags": [
+        "fort_kent",
+        "aroostook",
+        "rural_maine"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2490,
+        "scenery_proto_pid": 2570
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "central_north_v1",
+      "approved_sample": false,
+      "png32_bytes": 14850
+    }
+  ]
+}

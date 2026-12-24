@@ -1,0 +1,3573 @@
+{
+  "pack": "southern-coast-32bit-art-pack-v1",
+  "category": "art/scenery (Southern Coast props)",
+  "format": "32-bit RGBA PNG (1x game-ready)",
+  "count": 137,
+  "naming": "Each PNG is named after its matching art slot / FRM base name, so it maps 1:1 to the existing Fallout 2 art slot.",
+  "scale_note": "Scale-verified against the ~63 px Maine Guard (MFGRDM) in the Dec 24 pixel-scale audit; unchanged from the approved NEWEST pack.",
+  "props": [
+    {
+      "id": "sc_kytbl",
+      "name": "Kittery Bollard",
+      "png32": "sc_kytbl.png",
+      "source_png": "kittery_shipyard_bollard.png",
+      "category": "maritime",
+      "canvas_width": 70,
+      "canvas_height": 68,
+      "visible_width": 70,
+      "visible_height": 68,
+      "mode": "RGBA",
+      "town_tags": [
+        "kittery",
+        "portland"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2443,
+        "scenery_proto_pid": 2523
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": true,
+      "png32_bytes": 10412
+    },
+    {
+      "id": "sc_kytcb",
+      "name": "Kittery Crane Box",
+      "png32": "sc_kytcb.png",
+      "source_png": "kittery_shipyard_crane_box.png",
+      "category": "industrial",
+      "canvas_width": 48,
+      "canvas_height": 82,
+      "visible_width": 48,
+      "visible_height": 82,
+      "mode": "RGBA",
+      "town_tags": [
+        "kittery"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2444,
+        "scenery_proto_pid": 2524
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": true,
+      "png32_bytes": 8923
+    },
+    {
+      "id": "sc_oobpa",
+      "name": "OOB Pier Arch",
+      "png32": "sc_oobpa.png",
+      "source_png": "oob_pier_arch.png",
+      "category": "landmark",
+      "canvas_width": 80,
+      "canvas_height": 115,
+      "visible_width": 80,
+      "visible_height": 115,
+      "mode": "RGBA",
+      "town_tags": [
+        "old_orchard_beach"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2445,
+        "scenery_proto_pid": 2525
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": true,
+      "png32_bytes": 16930
+    },
+    {
+      "id": "sc_bidmc",
+      "name": "Biddeford Mill Cart",
+      "png32": "sc_bidmc.png",
+      "source_png": "biddeford_mill_cart.png",
+      "category": "industrial",
+      "canvas_width": 86,
+      "canvas_height": 74,
+      "visible_width": 86,
+      "visible_height": 74,
+      "mode": "RGBA",
+      "town_tags": [
+        "biddeford"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2446,
+        "scenery_proto_pid": 2526
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": true,
+      "png32_bytes": 15327
+    },
+    {
+      "id": "sc_welmb",
+      "name": "Wells Marsh Bench",
+      "png32": "sc_welmb.png",
+      "source_png": "wells_marsh_boardwalk.png",
+      "category": "nature",
+      "canvas_width": 67,
+      "canvas_height": 64,
+      "visible_width": 67,
+      "visible_height": 64,
+      "mode": "RGBA",
+      "town_tags": [
+        "wells",
+        "ogunquit"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2447,
+        "scenery_proto_pid": 2527
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": true,
+      "png32_bytes": 11931
+    },
+    {
+      "id": "sc_megrn",
+      "name": "Maine Granite Marker",
+      "png32": "sc_megrn.png",
+      "source_png": "maine_granite_marker.png",
+      "category": "landmark",
+      "canvas_width": 50,
+      "canvas_height": 72,
+      "visible_width": 50,
+      "visible_height": 72,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2448,
+        "scenery_proto_pid": 2528
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": true,
+      "png32_bytes": 8717
+    },
+    {
+      "id": "sc_kytan",
+      "name": "Kittery Anchor Display",
+      "png32": "sc_kytan.png",
+      "source_png": "kittery_anchor_display.png",
+      "category": "maritime",
+      "canvas_width": 63,
+      "canvas_height": 78,
+      "visible_width": 63,
+      "visible_height": 78,
+      "mode": "RGBA",
+      "town_tags": [
+        "kittery"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2449,
+        "scenery_proto_pid": 2529
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 9963
+    },
+    {
+      "id": "sc_kytbp",
+      "name": "Kittery Bridge Pylon",
+      "png32": "sc_kytbp.png",
+      "source_png": "kittery_bridge_pylon.png",
+      "category": "industrial",
+      "canvas_width": 56,
+      "canvas_height": 110,
+      "visible_width": 56,
+      "visible_height": 110,
+      "mode": "RGBA",
+      "town_tags": [
+        "kittery"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2450,
+        "scenery_proto_pid": 2530
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 11381
+    },
+    {
+      "id": "sc_kytcc",
+      "name": "Kittery Crate & Rope",
+      "png32": "sc_kytcc.png",
+      "source_png": "kittery_dock_cleat_crate.png",
+      "category": "clutter",
+      "canvas_width": 64,
+      "canvas_height": 56,
+      "visible_width": 64,
+      "visible_height": 56,
+      "mode": "RGBA",
+      "town_tags": [
+        "kittery",
+        "portland"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2451,
+        "scenery_proto_pid": 2531
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 8786
+    },
+    {
+      "id": "sc_oobtb",
+      "name": "OOB Ticket Booth",
+      "png32": "sc_oobtb.png",
+      "source_png": "oob_arcade_ticket_booth.png",
+      "category": "boardwalk",
+      "canvas_width": 71,
+      "canvas_height": 105,
+      "visible_width": 71,
+      "visible_height": 105,
+      "mode": "RGBA",
+      "town_tags": [
+        "old_orchard_beach"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2452,
+        "scenery_proto_pid": 2532
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 18031
+    },
+    {
+      "id": "sc_ooblg",
+      "name": "OOB Lifeguard Stand",
+      "png32": "sc_ooblg.png",
+      "source_png": "oob_lifeguard_stand.png",
+      "category": "boardwalk",
+      "canvas_width": 61,
+      "canvas_height": 92,
+      "visible_width": 61,
+      "visible_height": 92,
+      "mode": "RGBA",
+      "town_tags": [
+        "old_orchard_beach",
+        "york",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2453,
+        "scenery_proto_pid": 2533
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 13453
+    },
+    {
+      "id": "sc_oobpp",
+      "name": "OOB Pier Pilings",
+      "png32": "sc_oobpp.png",
+      "source_png": "oob_pier_piling_cluster.png",
+      "category": "maritime",
+      "canvas_width": 50,
+      "canvas_height": 76,
+      "visible_width": 50,
+      "visible_height": 76,
+      "mode": "RGBA",
+      "town_tags": [
+        "old_orchard_beach",
+        "kittery",
+        "portland"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2454,
+        "scenery_proto_pid": 2534
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 10566
+    },
+    {
+      "id": "sc_bidmg",
+      "name": "Biddeford Mill Gear",
+      "png32": "sc_bidmg.png",
+      "source_png": "biddeford_mill_gear.png",
+      "category": "industrial",
+      "canvas_width": 74,
+      "canvas_height": 84,
+      "visible_width": 74,
+      "visible_height": 84,
+      "mode": "RGBA",
+      "town_tags": [
+        "biddeford"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2455,
+        "scenery_proto_pid": 2535
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 15223
+    },
+    {
+      "id": "sc_bidbc",
+      "name": "Biddeford Brick Pillar",
+      "png32": "sc_bidbc.png",
+      "source_png": "biddeford_brick_chimney_base.png",
+      "category": "industrial",
+      "canvas_width": 57,
+      "canvas_height": 96,
+      "visible_width": 57,
+      "visible_height": 96,
+      "mode": "RGBA",
+      "town_tags": [
+        "biddeford"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2456,
+        "scenery_proto_pid": 2536
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 13549
+    },
+    {
+      "id": "sc_bidsl",
+      "name": "Biddeford Iron Streetlamp",
+      "png32": "sc_bidsl.png",
+      "source_png": "biddeford_iron_streetlamp.png",
+      "category": "street",
+      "canvas_width": 28,
+      "canvas_height": 118,
+      "visible_width": 28,
+      "visible_height": 118,
+      "mode": "RGBA",
+      "town_tags": [
+        "biddeford",
+        "portland"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2457,
+        "scenery_proto_pid": 2537
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 7154
+    },
+    {
+      "id": "sc_welds",
+      "name": "Wells Dory on Sawhorses",
+      "png32": "sc_welds.png",
+      "source_png": "wells_dory_skiff.png",
+      "category": "maritime",
+      "canvas_width": 75,
+      "canvas_height": 66,
+      "visible_width": 75,
+      "visible_height": 66,
+      "mode": "RGBA",
+      "town_tags": [
+        "wells",
+        "ogunquit",
+        "york"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2458,
+        "scenery_proto_pid": 2538
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 11450
+    },
+    {
+      "id": "sc_welcb",
+      "name": "Wells Clam Barrels",
+      "png32": "sc_welcb.png",
+      "source_png": "wells_clam_barrel_stack.png",
+      "category": "maritime",
+      "canvas_width": 52,
+      "canvas_height": 62,
+      "visible_width": 52,
+      "visible_height": 62,
+      "mode": "RGBA",
+      "town_tags": [
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2459,
+        "scenery_proto_pid": 2539
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 7099
+    },
+    {
+      "id": "sc_weldf",
+      "name": "Wells Dune Fence",
+      "png32": "sc_weldf.png",
+      "source_png": "wells_dune_fence.png",
+      "category": "nature",
+      "canvas_width": 49,
+      "canvas_height": 54,
+      "visible_width": 49,
+      "visible_height": 54,
+      "mode": "RGBA",
+      "town_tags": [
+        "wells",
+        "ogunquit",
+        "old_orchard_beach"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2460,
+        "scenery_proto_pid": 2540
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 6339
+    },
+    {
+      "id": "sc_yrklb",
+      "name": "York Bell Buoy",
+      "png32": "sc_yrklb.png",
+      "source_png": "york_lighthouse_buoy.png",
+      "category": "maritime",
+      "canvas_width": 69,
+      "canvas_height": 86,
+      "visible_width": 69,
+      "visible_height": 86,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "kittery",
+        "portland"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2461,
+        "scenery_proto_pid": 2541
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 12026
+    },
+    {
+      "id": "sc_yrklt",
+      "name": "York Lobster Trap Stack",
+      "png32": "sc_yrklt.png",
+      "source_png": "york_lobster_trap_stack.png",
+      "category": "maritime",
+      "canvas_width": 59,
+      "canvas_height": 64,
+      "visible_width": 59,
+      "visible_height": 64,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "wells",
+        "kittery"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2462,
+        "scenery_proto_pid": 2542
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 9379
+    },
+    {
+      "id": "sc_yrkgr",
+      "name": "Route 1 Guardrail",
+      "png32": "sc_yrkgr.png",
+      "source_png": "york_route1_guardrail.png",
+      "category": "street",
+      "canvas_width": 52,
+      "canvas_height": 52,
+      "visible_width": 52,
+      "visible_height": 52,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2463,
+        "scenery_proto_pid": 2543
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 6169
+    },
+    {
+      "id": "sc_mewds",
+      "name": "Maine Firewood Rack",
+      "png32": "sc_mewds.png",
+      "source_png": "maine_wood_shed_stack.png",
+      "category": "residential",
+      "canvas_width": 66,
+      "canvas_height": 78,
+      "visible_width": 66,
+      "visible_height": 78,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2464,
+        "scenery_proto_pid": 2544
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 12777
+    },
+    {
+      "id": "sc_meods",
+      "name": "Maine Burn Barrel",
+      "png32": "sc_meods.png",
+      "source_png": "maine_oil_drum_stove.png",
+      "category": "clutter",
+      "canvas_width": 41,
+      "canvas_height": 56,
+      "visible_width": 41,
+      "visible_height": 56,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2465,
+        "scenery_proto_pid": 2545
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 6280
+    },
+    {
+      "id": "sc_memcx",
+      "name": "Maine Mailbox Cluster",
+      "png32": "sc_memcx.png",
+      "source_png": "maine_mailbox_cluster.png",
+      "category": "residential",
+      "canvas_width": 45,
+      "canvas_height": 68,
+      "visible_width": 45,
+      "visible_height": 68,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2466,
+        "scenery_proto_pid": 2546
+      },
+      "frm_anchor_offset": [
+        0,
+        0
+      ],
+      "source_pack": "southern_coast_new",
+      "approved_sample": false,
+      "png32_bytes": 5816
+    },
+    {
+      "id": "ybs000",
+      "name": "Arcade Red",
+      "png32": "ybs000.png",
+      "source_png": "ybs_arcade_red.png",
+      "category": "boardwalk",
+      "canvas_width": 50,
+      "canvas_height": 73,
+      "visible_width": 42,
+      "visible_height": 73,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2384,
+      "art_index": 2304,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6074
+    },
+    {
+      "id": "ybs001",
+      "name": "Arcade Blue",
+      "png32": "ybs001.png",
+      "source_png": "ybs_arcade_blue.png",
+      "category": "boardwalk",
+      "canvas_width": 50,
+      "canvas_height": 73,
+      "visible_width": 42,
+      "visible_height": 73,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2385,
+      "art_index": 2305,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6063
+    },
+    {
+      "id": "ybs002",
+      "name": "Arcade Green",
+      "png32": "ybs002.png",
+      "source_png": "ybs_arcade_green.png",
+      "category": "boardwalk",
+      "canvas_width": 51,
+      "canvas_height": 73,
+      "visible_width": 43,
+      "visible_height": 73,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2386,
+      "art_index": 2306,
+      "frm_anchor_offset": [
+        -1,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6059
+    },
+    {
+      "id": "ybs003",
+      "name": "Pinball",
+      "png32": "ybs003.png",
+      "source_png": "ybs_pinball.png",
+      "category": "interior",
+      "canvas_width": 54,
+      "canvas_height": 65,
+      "visible_width": 46,
+      "visible_height": 63,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2387,
+      "art_index": 2307,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4716
+    },
+    {
+      "id": "ybs004",
+      "name": "Cafe",
+      "png32": "ybs004.png",
+      "source_png": "ybs_cafe.png",
+      "category": "interior",
+      "canvas_width": 80,
+      "canvas_height": 55,
+      "visible_width": 72,
+      "visible_height": 52,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2388,
+      "art_index": 2308,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6606
+    },
+    {
+      "id": "ybs005",
+      "name": "Stove",
+      "png32": "ybs005.png",
+      "source_png": "ybs_stove.png",
+      "category": "interior",
+      "canvas_width": 48,
+      "canvas_height": 87,
+      "visible_width": 40,
+      "visible_height": 87,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2389,
+      "art_index": 2309,
+      "frm_anchor_offset": [
+        0,
+        11
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5558
+    },
+    {
+      "id": "ybs006",
+      "name": "Armchair",
+      "png32": "ybs006.png",
+      "source_png": "ybs_armchair.png",
+      "category": "interior",
+      "canvas_width": 51,
+      "canvas_height": 53,
+      "visible_width": 43,
+      "visible_height": 51,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2390,
+      "art_index": 2310,
+      "frm_anchor_offset": [
+        -1,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4430
+    },
+    {
+      "id": "ybs007",
+      "name": "Bed",
+      "png32": "ybs007.png",
+      "source_png": "ybs_bed.png",
+      "category": "interior",
+      "canvas_width": 69,
+      "canvas_height": 63,
+      "visible_width": 61,
+      "visible_height": 60,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2391,
+      "art_index": 2311,
+      "frm_anchor_offset": [
+        0,
+        11
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6644
+    },
+    {
+      "id": "ybs008",
+      "name": "Candy",
+      "png32": "ybs008.png",
+      "source_png": "ybs_candy.png",
+      "category": "interior",
+      "canvas_width": 62,
+      "canvas_height": 53,
+      "visible_width": 54,
+      "visible_height": 50,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2392,
+      "art_index": 2312,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5850
+    },
+    {
+      "id": "ybs009",
+      "name": "Counter Shop",
+      "png32": "ybs009.png",
+      "source_png": "ybs_counter_shop.png",
+      "category": "interior",
+      "canvas_width": 70,
+      "canvas_height": 59,
+      "visible_width": 62,
+      "visible_height": 55,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2393,
+      "art_index": 2313,
+      "frm_anchor_offset": [
+        0,
+        12
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6251
+    },
+    {
+      "id": "ybs010",
+      "name": "Counter Taffy",
+      "png32": "ybs010.png",
+      "source_png": "ybs_counter_taffy.png",
+      "category": "interior",
+      "canvas_width": 78,
+      "canvas_height": 59,
+      "visible_width": 70,
+      "visible_height": 55,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2394,
+      "art_index": 2314,
+      "frm_anchor_offset": [
+        0,
+        12
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 7918
+    },
+    {
+      "id": "ybs011",
+      "name": "Counter Inn",
+      "png32": "ybs011.png",
+      "source_png": "ybs_counter_inn.png",
+      "category": "interior",
+      "canvas_width": 78,
+      "canvas_height": 59,
+      "visible_width": 70,
+      "visible_height": 55,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2395,
+      "art_index": 2315,
+      "frm_anchor_offset": [
+        0,
+        12
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6875
+    },
+    {
+      "id": "ybs012",
+      "name": "Shelf Candy",
+      "png32": "ybs012.png",
+      "source_png": "ybs_shelf_candy.png",
+      "category": "interior",
+      "canvas_width": 68,
+      "canvas_height": 77,
+      "visible_width": 60,
+      "visible_height": 77,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2396,
+      "art_index": 2316,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 9809
+    },
+    {
+      "id": "ybs013",
+      "name": "Shelf Tackle",
+      "png32": "ybs013.png",
+      "source_png": "ybs_shelf_tackle.png",
+      "category": "interior",
+      "canvas_width": 72,
+      "canvas_height": 77,
+      "visible_width": 64,
+      "visible_height": 77,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2397,
+      "art_index": 2317,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 10763
+    },
+    {
+      "id": "ybs014",
+      "name": "Shelf Pantry",
+      "png32": "ybs014.png",
+      "source_png": "ybs_shelf_pantry.png",
+      "category": "interior",
+      "canvas_width": 68,
+      "canvas_height": 77,
+      "visible_width": 60,
+      "visible_height": 77,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2398,
+      "art_index": 2318,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 10078
+    },
+    {
+      "id": "ybs015",
+      "name": "Rodrack",
+      "png32": "ybs015.png",
+      "source_png": "ybs_rodrack.png",
+      "category": "interior",
+      "canvas_width": 66,
+      "canvas_height": 79,
+      "visible_width": 58,
+      "visible_height": 74,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2399,
+      "art_index": 2319,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 7380
+    },
+    {
+      "id": "ybs016",
+      "name": "Cooler",
+      "png32": "ybs016.png",
+      "source_png": "ybs_cooler.png",
+      "category": "interior",
+      "canvas_width": 47,
+      "canvas_height": 43,
+      "visible_width": 39,
+      "visible_height": 40,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "pid": 2400,
+      "art_index": 2320,
+      "frm_anchor_offset": [
+        -1,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3710
+    },
+    {
+      "id": "ybs017",
+      "name": "Traps",
+      "png32": "ybs017.png",
+      "source_png": "ybs_traps.png",
+      "category": "maritime",
+      "canvas_width": 61,
+      "canvas_height": 57,
+      "visible_width": 53,
+      "visible_height": 54,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2401,
+      "art_index": 2321,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6603
+    },
+    {
+      "id": "ybs018",
+      "name": "Bench",
+      "png32": "ybs018.png",
+      "source_png": "ybs_bench.png",
+      "category": "street",
+      "canvas_width": 61,
+      "canvas_height": 53,
+      "visible_width": 53,
+      "visible_height": 50,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2402,
+      "art_index": 2322,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4440
+    },
+    {
+      "id": "ybs019",
+      "name": "Bench V",
+      "png32": "ybs019.png",
+      "source_png": "ybs_bench_v.png",
+      "category": "street",
+      "canvas_width": 61,
+      "canvas_height": 53,
+      "visible_width": 53,
+      "visible_height": 50,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2403,
+      "art_index": 2323,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4420
+    },
+    {
+      "id": "ybs020",
+      "name": "Picnic",
+      "png32": "ybs020.png",
+      "source_png": "ybs_picnic.png",
+      "category": "street",
+      "canvas_width": 76,
+      "canvas_height": 57,
+      "visible_width": 68,
+      "visible_height": 54,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2404,
+      "art_index": 2324,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6026
+    },
+    {
+      "id": "ybs021",
+      "name": "Barrels",
+      "png32": "ybs021.png",
+      "source_png": "ybs_barrels.png",
+      "category": "clutter",
+      "canvas_width": 60,
+      "canvas_height": 53,
+      "visible_width": 52,
+      "visible_height": 50,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2405,
+      "art_index": 2325,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5858
+    },
+    {
+      "id": "ybs022",
+      "name": "Crates",
+      "png32": "ybs022.png",
+      "source_png": "ybs_crates.png",
+      "category": "clutter",
+      "canvas_width": 59,
+      "canvas_height": 59,
+      "visible_width": 51,
+      "visible_height": 56,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2406,
+      "art_index": 2326,
+      "frm_anchor_offset": [
+        -1,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6524
+    },
+    {
+      "id": "ybs023",
+      "name": "Trash",
+      "png32": "ybs023.png",
+      "source_png": "ybs_trash.png",
+      "category": "clutter",
+      "canvas_width": 32,
+      "canvas_height": 45,
+      "visible_width": 24,
+      "visible_height": 43,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2407,
+      "art_index": 2327,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 2734
+    },
+    {
+      "id": "ybs024",
+      "name": "Lamp",
+      "png32": "ybs024.png",
+      "source_png": "ybs_lamp.png",
+      "category": "street",
+      "canvas_width": 31,
+      "canvas_height": 97,
+      "visible_width": 23,
+      "visible_height": 97,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2408,
+      "art_index": 2328,
+      "frm_anchor_offset": [
+        -1,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3493
+    },
+    {
+      "id": "ybs025",
+      "name": "Viewer",
+      "png32": "ybs025.png",
+      "source_png": "ybs_viewer.png",
+      "category": "boardwalk",
+      "canvas_width": 38,
+      "canvas_height": 61,
+      "visible_width": 30,
+      "visible_height": 60,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2409,
+      "art_index": 2329,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3548
+    },
+    {
+      "id": "ybs026",
+      "name": "Sign",
+      "png32": "ybs026.png",
+      "source_png": "ybs_sign.png",
+      "category": "street",
+      "canvas_width": 71,
+      "canvas_height": 69,
+      "visible_width": 63,
+      "visible_height": 67,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2410,
+      "art_index": 2330,
+      "frm_anchor_offset": [
+        -1,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6777
+    },
+    {
+      "id": "ybs027",
+      "name": "Lifeguard",
+      "png32": "ybs027.png",
+      "source_png": "ybs_lifeguard.png",
+      "category": "boardwalk",
+      "canvas_width": 68,
+      "canvas_height": 93,
+      "visible_width": 60,
+      "visible_height": 92,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2411,
+      "art_index": 2331,
+      "frm_anchor_offset": [
+        0,
+        11
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 9820
+    },
+    {
+      "id": "ybs028",
+      "name": "Rowboat",
+      "png32": "ybs028.png",
+      "source_png": "ybs_rowboat.png",
+      "category": "maritime",
+      "canvas_width": 77,
+      "canvas_height": 59,
+      "visible_width": 69,
+      "visible_height": 55,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2412,
+      "art_index": 2332,
+      "frm_anchor_offset": [
+        0,
+        12
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 7566
+    },
+    {
+      "id": "ybs029",
+      "name": "Umbrella",
+      "png32": "ybs029.png",
+      "source_png": "ybs_umbrella.png",
+      "category": "boardwalk",
+      "canvas_width": 80,
+      "canvas_height": 63,
+      "visible_width": 72,
+      "visible_height": 62,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2413,
+      "art_index": 2333,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 7629
+    },
+    {
+      "id": "ybs030",
+      "name": "Pine Spruce",
+      "png32": "ybs030.png",
+      "source_png": "ybs_pine_spruce.png",
+      "category": "nature",
+      "canvas_width": 97,
+      "canvas_height": 133,
+      "visible_width": 88,
+      "visible_height": 131,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 4,
+      "blocks_movement": true,
+      "pid": 2414,
+      "art_index": 2334,
+      "frm_anchor_offset": [
+        0,
+        12
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 17785
+    },
+    {
+      "id": "ybs031",
+      "name": "Pine Wind",
+      "png32": "ybs031.png",
+      "source_png": "ybs_pine_wind.png",
+      "category": "nature",
+      "canvas_width": 116,
+      "canvas_height": 112,
+      "visible_width": 107,
+      "visible_height": 112,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 4,
+      "blocks_movement": true,
+      "pid": 2415,
+      "art_index": 2335,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 17726
+    },
+    {
+      "id": "ybs032",
+      "name": "Boulder",
+      "png32": "ybs032.png",
+      "source_png": "ybs_boulder.png",
+      "category": "nature",
+      "canvas_width": 78,
+      "canvas_height": 65,
+      "visible_width": 70,
+      "visible_height": 62,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2416,
+      "art_index": 2336,
+      "frm_anchor_offset": [
+        0,
+        11
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 9860
+    },
+    {
+      "id": "ybs033",
+      "name": "Driftwood",
+      "png32": "ybs033.png",
+      "source_png": "ybs_driftwood.png",
+      "category": "nature",
+      "canvas_width": 75,
+      "canvas_height": 53,
+      "visible_width": 67,
+      "visible_height": 50,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2417,
+      "art_index": 2337,
+      "frm_anchor_offset": [
+        -1,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 7598
+    },
+    {
+      "id": "ybs034",
+      "name": "Buoys",
+      "png32": "ybs034.png",
+      "source_png": "ybs_buoys.png",
+      "category": "maritime",
+      "canvas_width": 56,
+      "canvas_height": 51,
+      "visible_width": 48,
+      "visible_height": 48,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2418,
+      "art_index": 2338,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4700
+    },
+    {
+      "id": "ybs035",
+      "name": "Rose",
+      "png32": "ybs035.png",
+      "source_png": "ybs_rose.png",
+      "category": "nature",
+      "canvas_width": 60,
+      "canvas_height": 51,
+      "visible_width": 51,
+      "visible_height": 49,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2419,
+      "art_index": 2339,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4129
+    },
+    {
+      "id": "ybs036",
+      "name": "Firewood",
+      "png32": "ybs036.png",
+      "source_png": "ybs_firewood.png",
+      "category": "residential",
+      "canvas_width": 56,
+      "canvas_height": 45,
+      "visible_width": 48,
+      "visible_height": 42,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2420,
+      "art_index": 2340,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4591
+    },
+    {
+      "id": "ybs037",
+      "name": "Kindling",
+      "png32": "ybs037.png",
+      "source_png": "ybs_kindling.png",
+      "category": "residential",
+      "canvas_width": 40,
+      "canvas_height": 39,
+      "visible_width": 32,
+      "visible_height": 35,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2421,
+      "art_index": 2341,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3054
+    },
+    {
+      "id": "ybs038",
+      "name": "Nightstand",
+      "png32": "ybs038.png",
+      "source_png": "ybs_nightstand.png",
+      "category": "interior",
+      "canvas_width": 38,
+      "canvas_height": 49,
+      "visible_width": 30,
+      "visible_height": 47,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2422,
+      "art_index": 2342,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 2638
+    },
+    {
+      "id": "ybs039",
+      "name": "Dresser",
+      "png32": "ybs039.png",
+      "source_png": "ybs_dresser.png",
+      "category": "interior",
+      "canvas_width": 49,
+      "canvas_height": 51,
+      "visible_width": 41,
+      "visible_height": 48,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2423,
+      "art_index": 2343,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4104
+    },
+    {
+      "id": "ybs040",
+      "name": "Coatrack",
+      "png32": "ybs040.png",
+      "source_png": "ybs_coatrack.png",
+      "category": "interior",
+      "canvas_width": 48,
+      "canvas_height": 69,
+      "visible_width": 40,
+      "visible_height": 69,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2424,
+      "art_index": 2344,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5481
+    },
+    {
+      "id": "ybs041",
+      "name": "Coffeetable",
+      "png32": "ybs041.png",
+      "source_png": "ybs_coffeetable.png",
+      "category": "interior",
+      "canvas_width": 54,
+      "canvas_height": 41,
+      "visible_width": 46,
+      "visible_height": 37,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2425,
+      "art_index": 2345,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3396
+    },
+    {
+      "id": "ybs042",
+      "name": "Bookshelf",
+      "png32": "ybs042.png",
+      "source_png": "ybs_bookshelf.png",
+      "category": "interior",
+      "canvas_width": 58,
+      "canvas_height": 61,
+      "visible_width": 50,
+      "visible_height": 60,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2426,
+      "art_index": 2346,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6548
+    },
+    {
+      "id": "ybs043",
+      "name": "Luggage",
+      "png32": "ybs043.png",
+      "source_png": "ybs_luggage.png",
+      "category": "interior",
+      "canvas_width": 47,
+      "canvas_height": 45,
+      "visible_width": 39,
+      "visible_height": 42,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2427,
+      "art_index": 2347,
+      "frm_anchor_offset": [
+        -1,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3625
+    },
+    {
+      "id": "ybs044",
+      "name": "Chair",
+      "png32": "ybs044.png",
+      "source_png": "ybs_chair.png",
+      "category": "interior",
+      "canvas_width": 34,
+      "canvas_height": 49,
+      "visible_width": 26,
+      "visible_height": 48,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2428,
+      "art_index": 2348,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 2694
+    },
+    {
+      "id": "ybs045",
+      "name": "Vending",
+      "png32": "ybs045.png",
+      "source_png": "ybs_vending.png",
+      "category": "street",
+      "canvas_width": 50,
+      "canvas_height": 75,
+      "visible_width": 42,
+      "visible_height": 75,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2429,
+      "art_index": 2349,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6892
+    },
+    {
+      "id": "ybs046",
+      "name": "Arcade Stool",
+      "png32": "ybs046.png",
+      "source_png": "ybs_arcade_stool.png",
+      "category": "boardwalk",
+      "canvas_width": 27,
+      "canvas_height": 41,
+      "visible_width": 19,
+      "visible_height": 39,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2430,
+      "art_index": 2350,
+      "frm_anchor_offset": [
+        -1,
+        7
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 1891
+    },
+    {
+      "id": "ybs047",
+      "name": "Kiosk",
+      "png32": "ybs047.png",
+      "source_png": "ybs_kiosk.png",
+      "category": "boardwalk",
+      "canvas_width": 41,
+      "canvas_height": 67,
+      "visible_width": 33,
+      "visible_height": 67,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2431,
+      "art_index": 2351,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4709
+    },
+    {
+      "id": "ybs048",
+      "name": "Supply Boxes",
+      "png32": "ybs048.png",
+      "source_png": "ybs_supply_boxes.png",
+      "category": "clutter",
+      "canvas_width": 59,
+      "canvas_height": 49,
+      "visible_width": 51,
+      "visible_height": 46,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2432,
+      "art_index": 2352,
+      "frm_anchor_offset": [
+        -1,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4147
+    },
+    {
+      "id": "ybs049",
+      "name": "Trash Full",
+      "png32": "ybs049.png",
+      "source_png": "ybs_trash_full.png",
+      "category": "clutter",
+      "canvas_width": 39,
+      "canvas_height": 47,
+      "visible_width": 31,
+      "visible_height": 45,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2433,
+      "art_index": 2353,
+      "frm_anchor_offset": [
+        -1,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3389
+    },
+    {
+      "id": "ybs050",
+      "name": "Prep Counter",
+      "png32": "ybs050.png",
+      "source_png": "ybs_prep_counter.png",
+      "category": "interior",
+      "canvas_width": 64,
+      "canvas_height": 57,
+      "visible_width": 56,
+      "visible_height": 53,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2434,
+      "art_index": 2354,
+      "frm_anchor_offset": [
+        0,
+        11
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6026
+    },
+    {
+      "id": "ybs051",
+      "name": "Diner Table",
+      "png32": "ybs051.png",
+      "source_png": "ybs_diner_table.png",
+      "category": "interior",
+      "canvas_width": 64,
+      "canvas_height": 57,
+      "visible_width": 56,
+      "visible_height": 54,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2435,
+      "art_index": 2355,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6548
+    },
+    {
+      "id": "ybs052",
+      "name": "Chalkboard",
+      "png32": "ybs052.png",
+      "source_png": "ybs_chalkboard.png",
+      "category": "interior",
+      "canvas_width": 44,
+      "canvas_height": 57,
+      "visible_width": 36,
+      "visible_height": 56,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2436,
+      "art_index": 2356,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4152
+    },
+    {
+      "id": "ybs053",
+      "name": "Pantry Crates",
+      "png32": "ybs053.png",
+      "source_png": "ybs_pantry_crates.png",
+      "category": "clutter",
+      "canvas_width": 59,
+      "canvas_height": 53,
+      "visible_width": 51,
+      "visible_height": 50,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2437,
+      "art_index": 2357,
+      "frm_anchor_offset": [
+        -1,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5832
+    },
+    {
+      "id": "ybs054",
+      "name": "Workbench",
+      "png32": "ybs054.png",
+      "source_png": "ybs_workbench.png",
+      "category": "interior",
+      "canvas_width": 61,
+      "canvas_height": 57,
+      "visible_width": 53,
+      "visible_height": 53,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2438,
+      "art_index": 2358,
+      "frm_anchor_offset": [
+        0,
+        11
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6219
+    },
+    {
+      "id": "ybs055",
+      "name": "Bait Buckets",
+      "png32": "ybs055.png",
+      "source_png": "ybs_bait_buckets.png",
+      "category": "maritime",
+      "canvas_width": 44,
+      "canvas_height": 47,
+      "visible_width": 36,
+      "visible_height": 44,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2439,
+      "art_index": 2359,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3649
+    },
+    {
+      "id": "ybs056",
+      "name": "Buoy Rack",
+      "png32": "ybs056.png",
+      "source_png": "ybs_buoy_rack.png",
+      "category": "maritime",
+      "canvas_width": 54,
+      "canvas_height": 65,
+      "visible_width": 46,
+      "visible_height": 64,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2440,
+      "art_index": 2360,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5930
+    },
+    {
+      "id": "ybs057",
+      "name": "Coat Hooks",
+      "png32": "ybs057.png",
+      "source_png": "ybs_coat_hooks.png",
+      "category": "interior",
+      "canvas_width": 52,
+      "canvas_height": 60,
+      "visible_width": 44,
+      "visible_height": 59,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2441,
+      "art_index": 2361,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4935
+    },
+    {
+      "id": "ybs058",
+      "name": "Taffy Boxes",
+      "png32": "ybs058.png",
+      "source_png": "ybs_taffy_boxes.png",
+      "category": "interior",
+      "canvas_width": 50,
+      "canvas_height": 49,
+      "visible_width": 42,
+      "visible_height": 46,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2442,
+      "art_index": 2362,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4198
+    },
+    {
+      "id": "ybs059",
+      "name": "Display Table",
+      "png32": "ybs059.png",
+      "source_png": "ybs_display_table.png",
+      "category": "interior",
+      "canvas_width": 49,
+      "canvas_height": 45,
+      "visible_width": 41,
+      "visible_height": 41,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2443,
+      "art_index": 2363,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3730
+    },
+    {
+      "id": "ybs060",
+      "name": "Cabinet",
+      "png32": "ybs060.png",
+      "source_png": "ybs_cabinet.png",
+      "category": "interior",
+      "canvas_width": 60,
+      "canvas_height": 53,
+      "visible_width": 52,
+      "visible_height": 51,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2444,
+      "art_index": 2364,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5593
+    },
+    {
+      "id": "ybs061",
+      "name": "Blanket Chest",
+      "png32": "ybs061.png",
+      "source_png": "ybs_blanket_chest.png",
+      "category": "interior",
+      "canvas_width": 47,
+      "canvas_height": 49,
+      "visible_width": 39,
+      "visible_height": 46,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2445,
+      "art_index": 2365,
+      "frm_anchor_offset": [
+        -1,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4338
+    },
+    {
+      "id": "ybs062",
+      "name": "Milk Crates",
+      "png32": "ybs062.png",
+      "source_png": "ybs_milk_crates.png",
+      "category": "clutter",
+      "canvas_width": 49,
+      "canvas_height": 49,
+      "visible_width": 41,
+      "visible_height": 46,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2446,
+      "art_index": 2366,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4357
+    },
+    {
+      "id": "ybs063",
+      "name": "Wood Leanto",
+      "png32": "ybs063.png",
+      "source_png": "ybs_wood_leanto.png",
+      "category": "residential",
+      "canvas_width": 62,
+      "canvas_height": 55,
+      "visible_width": 54,
+      "visible_height": 52,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2447,
+      "art_index": 2367,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6417
+    },
+    {
+      "id": "ybs064",
+      "name": "Burn Barrel",
+      "png32": "ybs064.png",
+      "source_png": "ybs_burn_barrel.png",
+      "category": "clutter",
+      "canvas_width": 37,
+      "canvas_height": 49,
+      "visible_width": 29,
+      "visible_height": 47,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2448,
+      "art_index": 2368,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3155
+    },
+    {
+      "id": "ybs065",
+      "name": "Fence",
+      "png32": "ybs065.png",
+      "source_png": "ybs_fence.png",
+      "category": "residential",
+      "canvas_width": 50,
+      "canvas_height": 47,
+      "visible_width": 42,
+      "visible_height": 44,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2449,
+      "art_index": 2369,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3348
+    },
+    {
+      "id": "ybs066",
+      "name": "Railing",
+      "png32": "ybs066.png",
+      "source_png": "ybs_railing.png",
+      "category": "boardwalk",
+      "canvas_width": 43,
+      "canvas_height": 41,
+      "visible_width": 35,
+      "visible_height": 38,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2450,
+      "art_index": 2370,
+      "frm_anchor_offset": [
+        -1,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 2448
+    },
+    {
+      "id": "ybs067",
+      "name": "Plow Truck",
+      "png32": "ybs067.png",
+      "source_png": "ybs_plow_truck.png",
+      "category": "street",
+      "canvas_width": 98,
+      "canvas_height": 71,
+      "visible_width": 90,
+      "visible_height": 67,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 8,
+      "blocks_movement": true,
+      "pid": 2451,
+      "art_index": 2371,
+      "frm_anchor_offset": [
+        0,
+        13
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 10957
+    },
+    {
+      "id": "ybs068",
+      "name": "Skiff Blocks",
+      "png32": "ybs068.png",
+      "source_png": "ybs_skiff_blocks.png",
+      "category": "maritime",
+      "canvas_width": 71,
+      "canvas_height": 57,
+      "visible_width": 63,
+      "visible_height": 53,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2452,
+      "art_index": 2372,
+      "frm_anchor_offset": [
+        -1,
+        11
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 6718
+    },
+    {
+      "id": "ybs069",
+      "name": "Traps Snow",
+      "png32": "ybs069.png",
+      "source_png": "ybs_traps_snow.png",
+      "category": "maritime",
+      "canvas_width": 72,
+      "canvas_height": 57,
+      "visible_width": 63,
+      "visible_height": 54,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2453,
+      "art_index": 2373,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 7784
+    },
+    {
+      "id": "ybs070",
+      "name": "Bait Barrel",
+      "png32": "ybs070.png",
+      "source_png": "ybs_bait_barrel.png",
+      "category": "maritime",
+      "canvas_width": 46,
+      "canvas_height": 49,
+      "visible_width": 37,
+      "visible_height": 46,
+      "mode": "RGBA",
+      "town_tags": [
+        "york"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2454,
+      "art_index": 2374,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3675
+    },
+    {
+      "id": "ybs071",
+      "name": "Mailbox",
+      "png32": "ybs071.png",
+      "source_png": "ybs_mailbox.png",
+      "category": "residential",
+      "canvas_width": 31,
+      "canvas_height": 55,
+      "visible_width": 23,
+      "visible_height": 55,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2455,
+      "art_index": 2375,
+      "frm_anchor_offset": [
+        -1,
+        7
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 2241
+    },
+    {
+      "id": "ybs072",
+      "name": "Notice Board",
+      "png32": "ybs072.png",
+      "source_png": "ybs_notice_board.png",
+      "category": "street",
+      "canvas_width": 54,
+      "canvas_height": 63,
+      "visible_width": 45,
+      "visible_height": 62,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2456,
+      "art_index": 2376,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5204
+    },
+    {
+      "id": "ybs073",
+      "name": "Shovel Wood",
+      "png32": "ybs073.png",
+      "source_png": "ybs_shovel_wood.png",
+      "category": "clutter",
+      "canvas_width": 52,
+      "canvas_height": 55,
+      "visible_width": 44,
+      "visible_height": 53,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2457,
+      "art_index": 2377,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3989
+    },
+    {
+      "id": "ybs074",
+      "name": "Wheelbarrow",
+      "png32": "ybs074.png",
+      "source_png": "ybs_wheelbarrow.png",
+      "category": "clutter",
+      "canvas_width": 57,
+      "canvas_height": 47,
+      "visible_width": 49,
+      "visible_height": 44,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2458,
+      "art_index": 2378,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3698
+    },
+    {
+      "id": "ybs075",
+      "name": "Sled",
+      "png32": "ybs075.png",
+      "source_png": "ybs_sled.png",
+      "category": "clutter",
+      "canvas_width": 45,
+      "canvas_height": 55,
+      "visible_width": 37,
+      "visible_height": 54,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2459,
+      "art_index": 2379,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 3641
+    },
+    {
+      "id": "ybs076",
+      "name": "Rock Drift",
+      "png32": "ybs076.png",
+      "source_png": "ybs_rock_drift.png",
+      "category": "nature",
+      "canvas_width": 61,
+      "canvas_height": 49,
+      "visible_width": 52,
+      "visible_height": 46,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2460,
+      "art_index": 2380,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5760
+    },
+    {
+      "id": "ybs077",
+      "name": "Pallets",
+      "png32": "ybs077.png",
+      "source_png": "ybs_pallets.png",
+      "category": "clutter",
+      "canvas_width": 52,
+      "canvas_height": 49,
+      "visible_width": 44,
+      "visible_height": 46,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2461,
+      "art_index": 2381,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 4759
+    },
+    {
+      "id": "ybs078",
+      "name": "Oil Drum",
+      "png32": "ybs078.png",
+      "source_png": "ybs_oil_drum.png",
+      "category": "clutter",
+      "canvas_width": 33,
+      "canvas_height": 47,
+      "visible_width": 25,
+      "visible_height": 45,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2462,
+      "art_index": 2382,
+      "frm_anchor_offset": [
+        0,
+        8
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 2957
+    },
+    {
+      "id": "ybs079",
+      "name": "Bench Snow",
+      "png32": "ybs079.png",
+      "source_png": "ybs_bench_snow.png",
+      "category": "street",
+      "canvas_width": 58,
+      "canvas_height": 51,
+      "visible_width": 50,
+      "visible_height": 48,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 3,
+      "blocks_movement": true,
+      "pid": 2463,
+      "art_index": 2383,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5202
+    },
+    {
+      "id": "ybs080",
+      "name": "Shed Box",
+      "png32": "ybs080.png",
+      "source_png": "ybs_shed_box.png",
+      "category": "residential",
+      "canvas_width": 56,
+      "canvas_height": 51,
+      "visible_width": 48,
+      "visible_height": 48,
+      "mode": "RGBA",
+      "town_tags": [
+        "york",
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2464,
+      "art_index": 2384,
+      "frm_anchor_offset": [
+        0,
+        10
+      ],
+      "source_pack": "york_beach_v3",
+      "png32_bytes": 5014
+    },
+    {
+      "id": "ogs398",
+      "name": "rusted, dented steel drum",
+      "png32": "ogs398.png",
+      "source_png": "ogs398.png",
+      "category": "clutter",
+      "canvas_width": 32,
+      "canvas_height": 42,
+      "visible_width": 26,
+      "visible_height": 42,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "art_index": 1920,
+      "frm_anchor_offset": [
+        2,
+        4
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2148
+    },
+    {
+      "id": "ogs403",
+      "name": "grimy frosted crate",
+      "png32": "ogs403.png",
+      "source_png": "ogs403.png",
+      "category": "clutter",
+      "canvas_width": 29,
+      "canvas_height": 29,
+      "visible_width": 29,
+      "visible_height": 29,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "art_index": 1921,
+      "frm_anchor_offset": [
+        0,
+        6
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2223
+    },
+    {
+      "id": "ogs404",
+      "name": "mirrored crate",
+      "png32": "ogs404.png",
+      "source_png": "ogs404.png",
+      "category": "clutter",
+      "canvas_width": 28,
+      "canvas_height": 29,
+      "visible_width": 28,
+      "visible_height": 28,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "art_index": 1922,
+      "frm_anchor_offset": [
+        0,
+        6
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2119
+    },
+    {
+      "id": "ogs260",
+      "name": "broken wire traps",
+      "png32": "ogs260.png",
+      "source_png": "ogs260.png",
+      "category": "maritime",
+      "canvas_width": 25,
+      "canvas_height": 35,
+      "visible_width": 25,
+      "visible_height": 29,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "art_index": 1923,
+      "frm_anchor_offset": [
+        1,
+        5
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 1799
+    },
+    {
+      "id": "mftraps",
+      "name": "broken wire lobster trap stack",
+      "png32": "mftraps.png",
+      "source_png": "mftraps.png",
+      "category": "maritime",
+      "canvas_width": 46,
+      "canvas_height": 48,
+      "visible_width": 42,
+      "visible_height": 43,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2000,
+      "art_index": 1924,
+      "frm_anchor_offset": [
+        0,
+        6
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 4502
+    },
+    {
+      "id": "mfrope",
+      "name": "frozen rope coil",
+      "png32": "mfrope.png",
+      "source_png": "mfrope.png",
+      "category": "maritime",
+      "canvas_width": 32,
+      "canvas_height": 22,
+      "visible_width": 28,
+      "visible_height": 21,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": false,
+      "pid": 2001,
+      "art_index": 1925,
+      "frm_anchor_offset": [
+        0,
+        4
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 1455
+    },
+    {
+      "id": "mfcart",
+      "name": "rusty abandoned hand cart",
+      "png32": "mfcart.png",
+      "source_png": "mfcart.png",
+      "category": "clutter",
+      "canvas_width": 48,
+      "canvas_height": 40,
+      "visible_width": 45,
+      "visible_height": 39,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2002,
+      "art_index": 1926,
+      "frm_anchor_offset": [
+        0,
+        6
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2979
+    },
+    {
+      "id": "mftotes",
+      "name": "frozen fish totes (iced over)",
+      "png32": "mftotes.png",
+      "source_png": "mftotes.png",
+      "category": "maritime",
+      "canvas_width": 34,
+      "canvas_height": 36,
+      "visible_width": 34,
+      "visible_height": 36,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2003,
+      "art_index": 1927,
+      "frm_anchor_offset": [
+        0,
+        6
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 3044
+    },
+    {
+      "id": "mfnet",
+      "name": "tangled frozen net with floats",
+      "png32": "mfnet.png",
+      "source_png": "mfnet.png",
+      "category": "maritime",
+      "canvas_width": 44,
+      "canvas_height": 32,
+      "visible_width": 41,
+      "visible_height": 31,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2004,
+      "art_index": 1928,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2634
+    },
+    {
+      "id": "mfbuoyp",
+      "name": "faded buoy pile",
+      "png32": "mfbuoyp.png",
+      "source_png": "mfbuoyp.png",
+      "category": "maritime",
+      "canvas_width": 36,
+      "canvas_height": 34,
+      "visible_width": 35,
+      "visible_height": 33,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2005,
+      "art_index": 1929,
+      "frm_anchor_offset": [
+        0,
+        6
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2431
+    },
+    {
+      "id": "mfbench",
+      "name": "weathered bench",
+      "png32": "mfbench.png",
+      "source_png": "mfbench.png",
+      "category": "street",
+      "canvas_width": 52,
+      "canvas_height": 40,
+      "visible_width": 46,
+      "visible_height": 39,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "pid": 2006,
+      "art_index": 1930,
+      "frm_anchor_offset": [
+        0,
+        6
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 4009
+    },
+    {
+      "id": "mfskiff",
+      "name": "ice-locked wrecked skiff",
+      "png32": "mfskiff.png",
+      "source_png": "mfskiff.png",
+      "category": "maritime",
+      "canvas_width": 90,
+      "canvas_height": 56,
+      "visible_width": 82,
+      "visible_height": 55,
+      "mode": "RGBA",
+      "town_tags": [
+        "ogunquit",
+        "wells"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "pid": 2007,
+      "art_index": 1931,
+      "frm_anchor_offset": [
+        0,
+        16
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 7457
+    },
+    {
+      "id": "mfburnb",
+      "name": "burnt-out barrel fire (cold)",
+      "png32": "mfburnb.png",
+      "source_png": "mfburnb.png",
+      "category": "clutter",
+      "canvas_width": 32,
+      "canvas_height": 44,
+      "visible_width": 25,
+      "visible_height": 43,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2512,
+      "art_index": 2432,
+      "frm_anchor_offset": [
+        0,
+        4
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2149
+    },
+    {
+      "id": "mfplank",
+      "name": "broken plank debris",
+      "png32": "mfplank.png",
+      "source_png": "mfplank.png",
+      "category": "clutter",
+      "canvas_width": 44,
+      "canvas_height": 30,
+      "visible_width": 41,
+      "visible_height": 29,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": false,
+      "pid": 2513,
+      "art_index": 2433,
+      "frm_anchor_offset": [
+        0,
+        9
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2509
+    },
+    {
+      "id": "mfcans",
+      "name": "rusted cans + broken bottle",
+      "png32": "mfcans.png",
+      "source_png": "mfcans.png",
+      "category": "clutter",
+      "canvas_width": 24,
+      "canvas_height": 22,
+      "visible_width": 23,
+      "visible_height": 22,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": false,
+      "pid": 2514,
+      "art_index": 2434,
+      "frm_anchor_offset": [
+        0,
+        4
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 1174
+    },
+    {
+      "id": "mfpiling",
+      "name": "tall piling, tide stain + ice crust",
+      "png32": "mfpiling.png",
+      "source_png": "mfpiling.png",
+      "category": "maritime",
+      "canvas_width": 18,
+      "canvas_height": 74,
+      "visible_width": 17,
+      "visible_height": 60,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2515,
+      "art_index": 2435,
+      "frm_anchor_offset": [
+        0,
+        4
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 2286
+    },
+    {
+      "id": "mfpilnl",
+      "name": "leaning piling (same art, sheared), ice crust",
+      "png32": "mfpilnl.png",
+      "source_png": "mfpilnl.png",
+      "category": "maritime",
+      "canvas_width": 34,
+      "canvas_height": 74,
+      "visible_width": 25,
+      "visible_height": 39,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2516,
+      "art_index": 2436,
+      "frm_anchor_offset": [
+        0,
+        4
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 1374
+    },
+    {
+      "id": "mfcleat",
+      "name": "deck cleat with frozen rope",
+      "png32": "mfcleat.png",
+      "source_png": "mfcleat.png",
+      "category": "maritime",
+      "canvas_width": 24,
+      "canvas_height": 18,
+      "visible_width": 22,
+      "visible_height": 18,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": false,
+      "pid": 2517,
+      "art_index": 2437,
+      "frm_anchor_offset": [
+        0,
+        4
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 901
+    },
+    {
+      "id": "mfbollrd",
+      "name": "rusted bollard with rope",
+      "png32": "mfbollrd.png",
+      "source_png": "mfbollrd.png",
+      "category": "maritime",
+      "canvas_width": 26,
+      "canvas_height": 28,
+      "visible_width": 26,
+      "visible_height": 26,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2518,
+      "art_index": 2438,
+      "frm_anchor_offset": [
+        0,
+        5
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 1399
+    },
+    {
+      "id": "mfrock",
+      "name": "icy rocks",
+      "png32": "mfrock.png",
+      "source_png": "mfrock.png",
+      "category": "nature",
+      "canvas_width": 70,
+      "canvas_height": 48,
+      "visible_width": 51,
+      "visible_height": 45,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "pid": 2519,
+      "art_index": 2439,
+      "frm_anchor_offset": [
+        -1,
+        13
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 4379
+    },
+    {
+      "id": "mfrockf",
+      "name": "tidal rocks with ice/slush collar (for water edge)",
+      "png32": "mfrockf.png",
+      "source_png": "mfrockf.png",
+      "category": "nature",
+      "canvas_width": 70,
+      "canvas_height": 48,
+      "visible_width": 68,
+      "visible_height": 48,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "pid": 2520,
+      "art_index": 2440,
+      "frm_anchor_offset": [
+        -1,
+        13
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 5530
+    },
+    {
+      "id": "mfgras",
+      "name": "dead frozen grass",
+      "png32": "mfgras.png",
+      "source_png": "mfgras.png",
+      "category": "nature",
+      "canvas_width": 32,
+      "canvas_height": 37,
+      "visible_width": 28,
+      "visible_height": 32,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": false,
+      "pid": 2521,
+      "art_index": 2441,
+      "frm_anchor_offset": [
+        -1,
+        4
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 1626
+    },
+    {
+      "id": "mfice",
+      "name": "drifting ice floe (on water)",
+      "png32": "mfice.png",
+      "source_png": "mfice.png",
+      "category": "nature",
+      "canvas_width": 60,
+      "canvas_height": 34,
+      "visible_width": 53,
+      "visible_height": 31,
+      "mode": "RGBA",
+      "town_tags": [
+        "all_southern_coast"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": false,
+      "pid": 2522,
+      "art_index": 2442,
+      "frm_anchor_offset": [
+        0,
+        12
+      ],
+      "source_pack": "ogunquit_v6",
+      "png32_bytes": 3327
+    },
+    {
+      "id": "ptbolard",
+      "name": "Portland Bollard",
+      "png32": "ptbolard.png",
+      "source_png": "bollard.png",
+      "category": "maritime",
+      "canvas_width": 32,
+      "canvas_height": 40,
+      "visible_width": 20,
+      "visible_height": 29,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland",
+        "kittery"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2064,
+      "art_index": 1984,
+      "frm_anchor_offset": [
+        -1,
+        9
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 1133
+    },
+    {
+      "id": "ptchain",
+      "name": "Portland Chain",
+      "png32": "ptchain.png",
+      "source_png": "chain.png",
+      "category": "maritime",
+      "canvas_width": 49,
+      "canvas_height": 36,
+      "visible_width": 37,
+      "visible_height": 24,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland",
+        "kittery"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2065,
+      "art_index": 1985,
+      "frm_anchor_offset": [
+        0,
+        15
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 2047
+    },
+    {
+      "id": "ptpallet",
+      "name": "Portland Pallets",
+      "png32": "ptpallet.png",
+      "source_png": "pallets.png",
+      "category": "clutter",
+      "canvas_width": 91,
+      "canvas_height": 66,
+      "visible_width": 79,
+      "visible_height": 54,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland",
+        "kittery"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "pid": 2066,
+      "art_index": 1986,
+      "frm_anchor_offset": [
+        -15,
+        25
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 7496
+    },
+    {
+      "id": "ptcrates",
+      "name": "Portland Crates",
+      "png32": "ptcrates.png",
+      "source_png": "crates.png",
+      "category": "clutter",
+      "canvas_width": 85,
+      "canvas_height": 96,
+      "visible_width": 73,
+      "visible_height": 84,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland",
+        "kittery"
+      ],
+      "footprint_hexes": 2,
+      "blocks_movement": true,
+      "pid": 2067,
+      "art_index": 1987,
+      "frm_anchor_offset": [
+        -6,
+        28
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 10331
+    },
+    {
+      "id": "ptdrums",
+      "name": "Portland Drums",
+      "png32": "ptdrums.png",
+      "source_png": "drums.png",
+      "category": "industrial",
+      "canvas_width": 51,
+      "canvas_height": 57,
+      "visible_width": 39,
+      "visible_height": 46,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland",
+        "kittery"
+      ],
+      "footprint_hexes": 1,
+      "blocks_movement": true,
+      "pid": 2068,
+      "art_index": 1988,
+      "frm_anchor_offset": [
+        -5,
+        14
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 3148
+    },
+    {
+      "id": "ptcontnr",
+      "name": "Portland Container",
+      "png32": "ptcontnr.png",
+      "source_png": "container.png",
+      "category": "industrial",
+      "canvas_width": 136,
+      "canvas_height": 130,
+      "visible_width": 124,
+      "visible_height": 118,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland",
+        "kittery"
+      ],
+      "footprint_hexes": 6,
+      "blocks_movement": true,
+      "pid": 2069,
+      "art_index": 1989,
+      "frm_anchor_offset": [
+        -6,
+        28
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 9150
+    },
+    {
+      "id": "ptflatcr",
+      "name": "Portland Flatcar",
+      "png32": "ptflatcr.png",
+      "source_png": "flatcar.png",
+      "category": "industrial",
+      "canvas_width": 108,
+      "canvas_height": 97,
+      "visible_width": 96,
+      "visible_height": 85,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland",
+        "kittery"
+      ],
+      "footprint_hexes": 8,
+      "blocks_movement": true,
+      "pid": 2070,
+      "art_index": 1990,
+      "frm_anchor_offset": [
+        -1,
+        28
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 10868
+    },
+    {
+      "id": "ptgantry",
+      "name": "Portland Gantry",
+      "png32": "ptgantry.png",
+      "source_png": "gantry.png",
+      "category": "landmark",
+      "canvas_width": 214,
+      "canvas_height": 241,
+      "visible_width": 202,
+      "visible_height": 229,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland"
+      ],
+      "footprint_hexes": 4,
+      "blocks_movement": false,
+      "pid": 2071,
+      "art_index": 1991,
+      "frm_anchor_offset": [
+        -4,
+        42
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 37095
+    },
+    {
+      "id": "ptwfshed",
+      "name": "Portland Shed",
+      "png32": "ptwfshed.png",
+      "source_png": "shed.png",
+      "category": "landmark",
+      "canvas_width": 378,
+      "canvas_height": 190,
+      "visible_width": 366,
+      "visible_height": 178,
+      "mode": "RGBA",
+      "town_tags": [
+        "portland"
+      ],
+      "footprint_hexes": 55,
+      "blocks_movement": true,
+      "pid": 2072,
+      "art_index": 1992,
+      "frm_anchor_offset": [
+        94,
+        11
+      ],
+      "source_pack": "portland_v2",
+      "png32_bytes": 64707
+    }
+  ]
+}

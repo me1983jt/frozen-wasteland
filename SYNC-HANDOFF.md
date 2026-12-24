@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 24, 2026 (1:25 PM ET) by RPG Bot*
+*Last updated: December 24, 2026 (1:29 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -55,7 +55,7 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 - `Critter-Press-v3-web.zip` (16.4 MB, no `color.pal`/`.dat`): `1EasK_1h0cMpJJjazESZLveZL9tfplSj3`
 - Dec 21 dressed-town checkpoint `patch001.dat`: `1tuErJjf59kPRpoWeZVszBuEV89SHBNoC` (Drive only; never commit to this repo)
 
-### B. Approved 32-bit Maine art packs — 7 packs LIVE in this repo under `assets/art-32bit/` (pushed Dec 24, 2026)
+### B. Approved 32-bit Maine art packs — 12 packs LIVE in this repo under `assets/art-32bit/` (pushed Dec 24, 2026)
 Justin approved pushing these (Dec 24, 2026). Grok Build can pull `main` and wire them in directly. Only clean game-ready files are included: no hi-res masters, preview sheets, `_work/` folders, Blender `.blend`, `.glb`, scripts, `*.dat`, or `color.pal`.
 
 | # | Folder | Contents | Files | Size |
@@ -67,7 +67,12 @@ Justin approved pushing these (Dec 24, 2026). Grok Build can pull `main` and wir
 | 5 | `assets/art-32bit/critters/` | 13 character codes (`MFGRDM`, `MF3DCV`, `MFCIVF`, `MFBSEM`, `MFBSEF`, `MFBSKD`, `MFLOBS`, `MFMECH`, `MFHUNT`, `MFRAID`, `MFGOSE`, `MFMOOS`, `MFBEAR`): 168 validated 8-bit `.FRM` fallbacks (28.5 MB, 0 forbidden palette pixels) + 105 true 32-bit RGBA PNG sheets (8.1 MB) + `manifest.json` + `MAINE-CHARACTER-VISUAL-GUIDE.md` | 275 | 36.66 MB |
 | 6 | `assets/art-32bit/misc/` | **LIVE NOW** — realistic `misc-v2`: 35 true 32-bit RGBA PNGs (9 `cursor_*.png`, 6 `hex_*.png` isometric markers, 20 `fx_*.png` combat/winter effects) + `manifest.json` (cursor hotspots, frame sizes, animation groups). Weathered painted style, no cartoon outlines, no baked text | 36 | 155 KB |
 | 7 | `assets/art-32bit/indoor-furniture/` | **LIVE NOW** — 24 indoor furniture 32-bit RGBA PNGs `in_*.png` + `manifest.json` (names, exact visible sizes, suggested scenery slots 2515–2538 / protos 2595–2618). Rescaled to ~65% to match the ~63 px character sprite and the older Southern Coast interiors | 25 | 191 KB |
-| | **Total** | | **428** | **71.61 MB** |
+| 8 | `assets/art-32bit/southern-coast/` | **LIVE NOW** — 137 Southern Coast prop 1x 32-bit RGBA PNGs + `manifest.json` (names, categories, town tags, canvas/visible sizes, footprint, blockers, art slots/offsets). PNGs keep their matching art-slot names: 24 new `sc_*.png` plus 113 reused York Beach v3 / Ogunquit v6 / Portland v2 props (`ybs*`, `ogs*`, `mf*`, `pt*`) | 138 | 1.01 MB |
+| 9 | `assets/art-32bit/central-north-props/` | **LIVE NOW** — 24 Central & North Maine prop 1x 32-bit RGBA PNGs `cn_*.png` + `manifest.json` (suggested scenery art 2467–2490 / protos 2547–2570) | 25 | 291 KB |
+| 10 | `assets/art-32bit/nature-vehicles/` | **LIVE NOW** — 24 Maine nature & vehicle 1x 32-bit RGBA PNGs `nv_*.png` (trees, rocks, brush, trucks, boats, snowmobile, motorized bicycle) + `manifest.json` (suggested scenery art 2491–2514 / protos 2571–2594) | 25 | 434 KB |
+| 11 | `assets/art-32bit/shared-walls-tiles/` | **LIVE NOW** — 225 shared walls/doors in `walls/` + 190 floor/ground/roof tiles in `tiles/` (all tiles 80×36), 1x 32-bit RGBA PNGs + `manifest.json` listing every file as `walls/<name>.png` / `tiles/<name>.png` with exact dimensions, offsets, and source art index | 416 | 1.95 MB |
+| 12 | `assets/art-32bit/inventory-icons/` | **LIVE NOW** — 30 Maine inventory icon 1x 32-bit RGBA PNGs `mi_*.png` + `manifest.json` (names, categories, sizes, slot type) | 31 | 246 KB |
+| | **Total (12 packs)** | | **1063** | **75.53 MB** |
 
 Critters layout: `assets/art-32bit/critters/<CODE>/frm/<CODE><ANIM>.FRM` and `assets/art-32bit/critters/<CODE>/png32/<CODE><ANIM>_32bit.png`. `manifest.json` lists every code, its animation codes, action names, fps, frames per direction, and file paths.
 - PNG sheet layout: fixed 56×88 px cells; columns = frames left to right; rows = 6 directions top to bottom (SE, E, NE, NW, W, SW); sheet height always 528.
@@ -82,6 +87,11 @@ Pixel-scale audit against the ~63 px Maine Guard (`MFGRDM`) found 2 mismatches; 
 - `assets/art-32bit/items/`: 11 oversized ground-loot items rescaled from hi-res 32-bit masters (premultiplied-alpha LANCZOS, aspect preserved, tight bounds, no halos): `mi_gnd_09` 28×25, `mi_gnd_10` 23×28, `mi_gnd_11` 17×28, `mi_gnd_12` 26×28, `mi_gnd_13` 13×28, `mi_gnd_15` 28×26, `mi_gnd_20` 42×36, `mi_gnd_21` 28×21, `mi_gnd_22` 15×28, `mi_gnd_23` 28×19, `mi_gnd_24` 27×28. The other 13 items are unchanged. All 24 verified.
 - `assets/art-32bit/indoor-furniture/` (25 files: 24 32-bit RGBA PNGs + `manifest.json`) is **LIVE NOW as pack #7**. 21 oversized pieces rescaled to ~65% (target visible heights from the audit): `in_bed01` 59×62, `in_bunk1` 53×65, `in_table` 59×55, `in_chair` 23×40, `in_couch` 56×52, `in_chest` 39×48, `in_booth` 57×55, `in_stool` 21×40, `in_count` 66×80, `in_shelf` 45×80, `in_grill` 74×80, `in_bench` 69×65, `in_toolc` 43×60, `in_lockr` 43×80, `in_gunrk` 32×80, `in_radio` 59×68, `in_desk1` 59×62, `in_filec` 41×80, `in_medcb` 55×80, `in_cot01` 58×50, `in_books` 38×80. The bakery pastry display case (80×80), `in_woodb` (52×79) and `in_rug01` (54×37) already passed and are unchanged. Widths follow each sprite's true aspect ratio, so a few differ slightly from the audit's approximate widths. If the engine still loads the older 8-bit `in_*.frm` files from the Drive pack, those are the old oversized size; load these PNGs instead.
 - All files sit directly in their folders; `manifest.json` paths are plain filenames.
+
+### B4. Environment & inventory packs (Dec 24, 2026) — LIVE NOW
+Justin chose "C then A" (Dec 24, 2026): the 5 approved, scale-verified environment & inventory packs from the `NEWEST-Maine-32bit-Art-2026-12-21` set are now live as packs #8–#12 (see B rows 8–12). Only the clean 1x game-ready 32-bit RGBA PNGs and one `manifest.json` per folder are included; the 8-bit `.frm` fallbacks, hi-res masters, `_work/`, and preview sheets were left out. All PNGs verified `mode == RGBA` and non-empty, and every `manifest.json` path resolves.
+- `assets/art-32bit/southern-coast/`, `central-north-props/`, `nature-vehicles/`, `inventory-icons/`: files sit directly in the folder; `manifest.json` paths are plain filenames. Each PNG is named after its matching art slot (e.g. `sc_kytbl.png`, `cn_pulpw.png`, `nv_spruc.png`, `mi_syrup.png`), and `source_png` records the original descriptive source filename.
+- `assets/art-32bit/shared-walls-tiles/`: `walls/` and `tiles/` subfolders; `manifest.json` has `walls` and `tiles` lists with paths relative to the folder.
 
 ### C. Earlier local work (pending Justin's go-ahead)
 - **All 197 Maine Town Maps Dressed & Verified:** 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.
