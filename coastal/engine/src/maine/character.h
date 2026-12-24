@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include "maine_adventure.h"
 namespace maine {
-inline constexpr std::array<const char*,6> backgrounds={"York native","Refugee","Caravan traveler","Vault survivor","Northern exile","Wandering adventurer"};
+inline constexpr std::array<const char*,6> backgrounds={"York native","Refugee","Caravan traveler","Camp raised","Northern exile","Wandering adventurer"};
 inline constexpr std::array<const char*,12> professions={"Mechanic","Medic","Scientist","Explorer","Trader","Farmer","Scavenger","Engineer","Naturalist","Diplomat","Survivalist","Technician"};
 struct Character {
  std::array<int,7> special{}; int background=0, level=1; std::array<int,12> ranks{}; Adventure quest;

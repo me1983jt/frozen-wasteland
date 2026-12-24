@@ -15,7 +15,7 @@ inline constexpr Rect storyRow(int i){return {10+290*(i%2),165+32*(i/2),270,28};
 inline constexpr bool inside(Rect r,int h){return r.x>=0&&r.y>=0&&r.w>0&&r.h>0&&r.x+r.w<=width&&r.y+r.h<=h;}
 inline constexpr bool intersects(Rect a,Rect b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;}
 inline constexpr bool ready(int b,int p){return b>=0&&b<6&&p>=0&&p<12;}
-inline constexpr std::array<const char*,6> originNotes={"A local with roots in southern Maine.","Displaced, looking for a place to settle.","A traveler familiar with life on the road.","Raised in the shelter of a vault.","A newcomer from the frozen north.","A wanderer searching for a new beginning."};
+inline constexpr std::array<const char*,6> originNotes={"A local with roots in southern Maine.","Displaced, looking for a place to settle.","A traveler familiar with life on the road.","Raised in a winter camp.","A newcomer from the frozen north.","A wanderer searching for a new beginning."};
 inline constexpr std::array<const char*,4> skillNames={"Repair","Speech","Barter","Outdoorsman"};
 // Palette-index texture, with bounds checks; row padding is never modified.
 inline void fill(unsigned char* b,int pitch,int w,int h,Rect r,unsigned char c){
