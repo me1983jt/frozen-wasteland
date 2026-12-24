@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 24, 2026 (12:52 PM ET) by RPG Bot*
+*Last updated: December 24, 2026 (1:10 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -55,27 +55,25 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 - `Critter-Press-v3-web.zip` (16.4 MB, no `color.pal`/`.dat`): `1EasK_1h0cMpJJjazESZLveZL9tfplSj3`
 - Dec 21 dressed-town checkpoint `patch001.dat`: `1tuErJjf59kPRpoWeZVszBuEV89SHBNoC` (Drive only; never commit to this repo)
 
-### B. Five brand-new approved 32-bit art packs — ready locally, pending Justin's go-ahead to push/upload
-**Do not commit or upload these until Justin says go.**
+### B. Five approved 32-bit Maine art packs — LIVE in this repo under `assets/art-32bit/` (pushed Dec 24, 2026)
+Justin approved pushing these (Dec 24, 2026). Grok Build can pull `main` and wire them in directly. Only clean game-ready files are included: no hi-res masters, preview sheets, `_work/` folders, Blender `.blend`, `.glb`, scripts, `*.dat`, or `color.pal`.
 
-1. **12 Maine Characters + Core Animations**
-   - `MFGRDM` Armed Guard v2.
-   - 5 Civilians: `MF3DCV` Civilian Man, `MFCIVF` Civilian Woman, `MFBSEM` Elder Man, `MFBSEF` Elder Woman, `MFBSKD` Kid.
-   - 4 Maine Human Roles: `MFLOBS` Lobsterman, `MFMECH` Mechanic, `MFHUNT` Hunter, `MFRAID` Winter Raider.
-   - 3 Wildlife: `MFGOSE` Goose (slim all-black dog, upright pointed ears, curled tail, knee-high), `MFMOOS` Bull Moose, `MFBEAR` Black Bear.
-   - Idle / walk / attack / hit / death animations validated, 0 forbidden palette pixels.
-2. **8 Maine Title/Menu/Loading Screens (`art/backgrnd` & splashes)** — approved by Justin Dec 24, 2026.
-   - **Primary: true 16:9 fullscreen 1920×1080 32-bit RGBA PNGs**: `me_bg_mainmenu`, `me_bg_splash`, `me_bg_coast`, `me_bg_portland`, `me_bg_harmony`, `me_bg_north`, `me_bg_highway`, `me_bg_camp`. No black bars, no stretching, no text.
-   - Fallback: 640×480 8-bit FRMs (validated, 0 forbidden palette pixels) and 640×480 32-bit PNGs.
-3. **24 Maine Ground-Loot Item Sprites (`art/items`)** — approved by Justin Dec 24, 2026.
-   - `mi_gnd_01` .. `mi_gnd_24`: 1x 32-bit RGBA PNGs (primary) + hi-res masters + validated FRMs (0 forbidden palette pixels).
+| # | Folder | Contents | Files | Size |
+|---|--------|----------|-------|------|
+| 1 | `assets/art-32bit/backgrnd-16x9/` | 8 true 16:9 fullscreen **1920×1080 32-bit RGBA** screens: `me_bg_mainmenu`, `me_bg_splash`, `me_bg_coast`, `me_bg_portland`, `me_bg_harmony`, `me_bg_north`, `me_bg_highway`, `me_bg_camp` + `manifest.json` | 9 | 30.45 MB |
+| 2 | `assets/art-32bit/items/` | 24 ground-loot 1x 32-bit RGBA PNGs `mi_gnd_01` .. `mi_gnd_24` + `manifest.json` (names, sizes) | 25 | 67 KB |
+| 3 | `assets/art-32bit/icons/` | 18 Maine 128×128 32-bit RGBA emblem icons `sk_*.png` + `manifest.json`. **Skills are dropped**, so these are **Perk / Trait / Status icons** | 19 | 564 KB |
+| 4 | `assets/art-32bit/intrface/` | 38 HUD v2 PNGs (painted olive-drab steel, chipped paint, wood trim): 3-bar HP/AP/XP dock, chevron + drawer + Stats/Journal/Backpack, minimap, log, right dock + Combat button (centered), portrait + follower frames, 9 survival warning PNGs, 5 modal panels + `manifest.json` (exact 1920×1080 anchors) | 39 | 3.52 MB |
+| 5 | `assets/art-32bit/critters/` | 13 character codes (`MFGRDM`, `MF3DCV`, `MFCIVF`, `MFBSEM`, `MFBSEF`, `MFBSKD`, `MFLOBS`, `MFMECH`, `MFHUNT`, `MFRAID`, `MFGOSE`, `MFMOOS`, `MFBEAR`): 168 validated 8-bit `.FRM` fallbacks (28.5 MB, 0 forbidden palette pixels) + 105 true 32-bit RGBA PNG sheets (8.1 MB) + `manifest.json` + `MAINE-CHARACTER-VISUAL-GUIDE.md` | 275 | 36.66 MB |
+| | **Total** | | **367** | **71.26 MB** |
 
-4. **18 Maine 32-bit emblem icons (`art/skilldex`, `skilldex-v1`)** — approved by Justin Dec 24, 2026.
-   - `sk_barter`, `sk_doctor`, `sk_energy`, `sk_firearms`, `sk_first_aid`, `sk_gambling`, `sk_heavy`, `sk_lockpick`, `sk_melee`, `sk_outdoorsman`, `sk_repair`, `sk_scavenge`, `sk_science`, `sk_sneak`, `sk_speech`, `sk_throwing`, `sk_traps`, `sk_unarmed`: 128×128 32-bit RGBA PNGs + 256×256 masters, no baked text, no Vault Boy.
-   - **Skills are dropped**, so these are repurposed as **Perk / Trait / Status icons**.
-5. **Maine HUD & UI kit v2 (`art/intrface`, `intrface-v2`)** — bold 3D painted olive-drab steel with chipped paint, scratches and dark wood trim; approved direction from Justin Dec 24, 2026, latest material refinement awaiting his review.
-   - 38 files, all 32-bit RGBA PNG, zero baked text: bottom-left 3-bar dock (`hud_left_dock`, HP/AP/XP) + `meter_vert_hp/ap/xp`, log box, right dock + Combat button, top-left chevron (collapsed/open) + drawer + Stats/Journal/Backpack buttons, minimap frame, player portrait frame, follower slot (+selected/active), 9 survival warning PNGs (`surv_cold/hunger/thirst_warn/_crit`, `surv_mini_bar_frame/warn/crit`), blank rect buttons, and 5 modal panels (inventory, character, dialog, map, pause).
-   - `manifest.json` holds exact 1920×1080 anchors, including the survival badge slots.
+Critters layout: `assets/art-32bit/critters/<CODE>/frm/<CODE><ANIM>.FRM` and `assets/art-32bit/critters/<CODE>/png32/<CODE><ANIM>_32bit.png`. `manifest.json` lists every code, its animation codes, action names, fps, frames per direction, and file paths.
+- PNG sheet layout: fixed 56×88 px cells; columns = frames left to right; rows = 6 directions top to bottom (SE, E, NE, NW, W, SW); sheet height always 528.
+- **True 32-bit sheets included:** all 5 civilians (15 anims each), `MFLOBS` and `MFMECH` (13 anims each, all except AA/AB), `MFGRDM` (AA, AB, JH, JJ).
+- **FRM fallback only (no true 32-bit sheet yet):** all wildlife (`MFGOSE`, `MFMOOS`, `MFBEAR`), all of `MFHUNT` and `MFRAID`, `MFGRDM` combat anims, `MFLOBS`/`MFMECH` AA/AB. The palette-decoded preview PNGs for these were left out on purpose because they are not true 32-bit art.
+
+### B2. `art/misc` (cursors, hex markers, combat/winter effects) — NOT in this push
+Justin asked for `art/misc` to be rebuilt **less cartoony and more realistic** before it goes into the repo. It will land next under `assets/art-32bit/misc/` after his review.
 
 ### C. Earlier local work (pending Justin's go-ahead)
 - **All 197 Maine Town Maps Dressed & Verified:** 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.
@@ -83,7 +81,7 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 ### D. Next in the art pipeline (to finish dropping Fallout 2 assets)
 1. ~~True 16:9 fullscreen 32-bit Maine HUD/UI (`art/intrface`)~~ — done as `intrface-v2` (see B5).
 2. ~~32-bit Maine skill/perk icons (`art/skilldex`, no Vault Boy)~~ — done as `skilldex-v1` (see B4; repurposed for Perks/Traits/Status).
-3. **Cursors/effects** (`art/misc`).
+3. **Cursors/effects** (`art/misc`) — built once, now being **rebuilt in a more realistic, less cartoony style** per Justin (Dec 24, 2026); push after his review.
 
 ---
 

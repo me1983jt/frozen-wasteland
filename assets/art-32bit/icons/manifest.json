@@ -1,0 +1,331 @@
+{
+  "pack": "maine-skilldex-v1",
+  "category": "art/skilldex",
+  "game": "Maine: Frozen Wasteland",
+  "replaces": "Fallout 2 skilldex Vault Boy skill illustrations (18 skill slots)",
+  "format": "32-bit RGBA PNG (8 bits per channel), straight alpha; transparent outside the rounded badge",
+  "style": "hand-painted Maine winter woodcraft and survival emblems in a weathered frosted steel rounded badge with thin brass inlay and brass corner rivets, dark pine-slate recessed well (matches maine-intrface-v1 HUD)",
+  "text_policy": "no baked text, numbers, letters or labels inside any icon",
+  "badge": {
+    "shape": "rounded square",
+    "corner_radius_master_px": 44,
+    "corner_radius_game_px": 22,
+    "outer_margin_master_px": 5
+  },
+  "count": 18,
+  "outputs": {
+    "game_ready": "128x128 32-bit RGBA PNG in this folder (256x256 masters stay local)"
+  },
+  "total_icon_png_bytes": 2539433,
+  "status": "approved by Justin Dec 24, 2026; pushed to me1983jt/frozen-wasteland",
+  "files": [
+    {
+      "slot": 0,
+      "file_stem": "sk_firearms",
+      "fo2_skill": "Small Guns",
+      "maine_skill": "Firearms",
+      "description": "scoped wooden-stock hunting rifle and brass cartridges",
+      "game": {
+        "file": "sk_firearms.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 28459,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 1,
+      "file_stem": "sk_heavy",
+      "fo2_skill": "Big Guns",
+      "maine_skill": "Heavy Guns",
+      "description": "rugged pump shotgun and red 12-gauge shells",
+      "game": {
+        "file": "sk_heavy.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 29057,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 2,
+      "file_stem": "sk_energy",
+      "fo2_skill": "Energy Weapons",
+      "maine_skill": "Rigged Tech",
+      "description": "jury-rigged marine battery with blue-amber welding arc and clamp",
+      "game": {
+        "file": "sk_energy.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 31416,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 3,
+      "file_stem": "sk_unarmed",
+      "fo2_skill": "Unarmed",
+      "maine_skill": "Brawl",
+      "description": "heavy insulated leather Maine winter work glove, clenched",
+      "game": {
+        "file": "sk_unarmed.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 31429,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 4,
+      "file_stem": "sk_melee",
+      "fo2_skill": "Melee Weapons",
+      "maine_skill": "Woodcraft",
+      "description": "hand-forged splitting axe embedded in a frosted pine stump",
+      "game": {
+        "file": "sk_melee.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 31942,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 5,
+      "file_stem": "sk_throwing",
+      "fo2_skill": "Throwing",
+      "maine_skill": "Throwing",
+      "description": "balanced camp hatchet and lit red road flare",
+      "game": {
+        "file": "sk_throwing.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 28340,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 6,
+      "file_stem": "sk_first_aid",
+      "fo2_skill": "First Aid",
+      "maine_skill": "First Aid",
+      "description": "red weathered metal first-aid tin with white cross and rolled gauze",
+      "game": {
+        "file": "sk_first_aid.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 32121,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 7,
+      "file_stem": "sk_doctor",
+      "fo2_skill": "Doctor",
+      "maine_skill": "Field Medicine",
+      "description": "worn brass stethoscope and amber glass apothecary bottle",
+      "game": {
+        "file": "sk_doctor.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 31101,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 8,
+      "file_stem": "sk_sneak",
+      "fo2_skill": "Sneak",
+      "maine_skill": "Tracking",
+      "description": "winter bootprints in snow beside dark pine boughs",
+      "game": {
+        "file": "sk_sneak.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 33349,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 9,
+      "file_stem": "sk_lockpick",
+      "fo2_skill": "Lockpick",
+      "maine_skill": "Lockpick",
+      "description": "steel tension wrench and pick beside a frosted brass padlock",
+      "game": {
+        "file": "sk_lockpick.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 30174,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 10,
+      "file_stem": "sk_scavenge",
+      "fo2_skill": "Steal",
+      "maine_skill": "Scavenge",
+      "description": "steel crowbar prying open a weathered wooden supply crate",
+      "game": {
+        "file": "sk_scavenge.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 32541,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 11,
+      "file_stem": "sk_traps",
+      "fo2_skill": "Traps",
+      "maine_skill": "Snaring",
+      "description": "heavy rusted-steel bear trap with coiled snare wire",
+      "game": {
+        "file": "sk_traps.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 31396,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 12,
+      "file_stem": "sk_science",
+      "fo2_skill": "Science",
+      "maine_skill": "Electronics",
+      "description": "rugged handheld field radio with glowing amber dial gauge",
+      "game": {
+        "file": "sk_science.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 26755,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 13,
+      "file_stem": "sk_repair",
+      "fo2_skill": "Repair",
+      "maine_skill": "Small Engine",
+      "description": "spark plug, open-end steel wrench and small-engine gear",
+      "game": {
+        "file": "sk_repair.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 31783,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 14,
+      "file_stem": "sk_speech",
+      "fo2_skill": "Speech",
+      "maine_skill": "Local Talk",
+      "description": "warm glowing brass storm lantern on a wooden table",
+      "game": {
+        "file": "sk_speech.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 28912,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 15,
+      "file_stem": "sk_barter",
+      "fo2_skill": "Barter",
+      "maine_skill": "Trade",
+      "description": "weathered brass balance scale holding a maple syrup jug and brass shells",
+      "game": {
+        "file": "sk_barter.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 31194,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 16,
+      "file_stem": "sk_gambling",
+      "fo2_skill": "Gambling",
+      "maine_skill": "Luck",
+      "description": "worn spade playing cards (no letters) and carved wooden dice",
+      "game": {
+        "file": "sk_gambling.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 30354,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    },
+    {
+      "slot": 17,
+      "file_stem": "sk_outdoorsman",
+      "fo2_skill": "Outdoorsman",
+      "maine_skill": "Maine Woods",
+      "description": "brass pocket compass, snowshoe and snow-dusted Maine pine",
+      "game": {
+        "file": "sk_outdoorsman.png",
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "bytes": 34073,
+        "corner_alpha": 0,
+        "transparent_pixels": 392,
+        "partial_alpha_pixels": 1738
+      }
+    }
+  ],
+  "repo_folder": "assets/art-32bit/icons/",
+  "usage_note": "SKILLS ARE DROPPED (Justin, Dec 24, 2026). These 18 Maine emblems are repurposed as Perk / Trait / Status icons. Do not build a Skills tab or skill list."
+}

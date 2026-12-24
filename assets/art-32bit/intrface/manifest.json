@@ -1,0 +1,1244 @@
+{
+  "pack": "maine-intrface-v2",
+  "category": "art/intrface",
+  "game": "Maine: Frozen Wasteland",
+  "reference_screen": [
+    1920,
+    1080
+  ],
+  "orientation": "landscape only, true 16:9 fullscreen, floating modular HUD",
+  "format": "32-bit RGBA PNG (8 bits per channel), straight alpha",
+  "style": "matte painted olive-drab military-surplus steel with chipped paint flecks along bevels and edges showing dark gunmetal beneath, fine hand-worn scratch marks, only subtle dark-brown oxidation tucked at corners/bolts/seams, thin oiled dark spruce/walnut wood accent inlay strips, chunky dark steel hex bolts, thick sculpted 3D bevels (bright top-left rim, deep bottom-right shadow), crisp outer drop shadow, deeply recessed dark wells, pale painted-stencil icons",
+  "text_policy": "no baked text, numbers or labels in this folder; Grok Build draws live text. Sample labels appear only in the mockup preview.",
+  "rect_format": "[x, y, width, height] pixels",
+  "count": 38,
+  "total_png32_bytes": 3495780,
+  "files": [
+    {
+      "file": "btn_combat_rect.png",
+      "width": 150,
+      "height": 72,
+      "mode": "RGBA",
+      "bytes": 20497,
+      "alpha_min": 2,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_combat_rect_down.png",
+      "width": 150,
+      "height": 72,
+      "mode": "RGBA",
+      "bytes": 19582,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 2.1,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_rect_normal.png",
+      "width": 280,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 31374,
+      "alpha_min": 2,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_rect_pressed.png",
+      "width": 280,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 29587,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 2.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_top_backpack.png",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "bytes": 12270,
+      "alpha_min": 2,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_top_backpack_down.png",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "bytes": 12112,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 2.1,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_top_journal.png",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "bytes": 12460,
+      "alpha_min": 2,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_top_journal_down.png",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "bytes": 12341,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 2.1,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_top_stats.png",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "bytes": 11939,
+      "alpha_min": 2,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "btn_top_stats_down.png",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "bytes": 11824,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 2.1,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_chevron_drawer.png",
+      "width": 348,
+      "height": 132,
+      "mode": "RGBA",
+      "bytes": 84587,
+      "alpha_min": 56,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_follower_slot.png",
+      "width": 132,
+      "height": 150,
+      "mode": "RGBA",
+      "bytes": 16738,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 49.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_follower_slot_active.png",
+      "width": 132,
+      "height": 150,
+      "mode": "RGBA",
+      "bytes": 16334,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 49.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_follower_slot_selected.png",
+      "width": 132,
+      "height": 150,
+      "mode": "RGBA",
+      "bytes": 16334,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 49.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_left_dock.png",
+      "width": 142,
+      "height": 136,
+      "mode": "RGBA",
+      "bytes": 25231,
+      "alpha_min": 41,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_location_chevron.png",
+      "width": 320,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 21395,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 0.4,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_location_chevron_open.png",
+      "width": 320,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 21695,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 0.4,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_log_box.png",
+      "width": 640,
+      "height": 168,
+      "mode": "RGBA",
+      "bytes": 90395,
+      "alpha_min": 41,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_minimap_frame.png",
+      "width": 240,
+      "height": 240,
+      "mode": "RGBA",
+      "bytes": 34947,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 66.7,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_portrait_frame.png",
+      "width": 200,
+      "height": 200,
+      "mode": "RGBA",
+      "bytes": 26507,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 64.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "hud_right_dock.png",
+      "width": 420,
+      "height": 136,
+      "mode": "RGBA",
+      "bytes": 54061,
+      "alpha_min": 41,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "meter_vert_ap.png",
+      "width": 20,
+      "height": 94,
+      "mode": "RGBA",
+      "bytes": 1625,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 0.2,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "meter_vert_hp.png",
+      "width": 20,
+      "height": 94,
+      "mode": "RGBA",
+      "bytes": 1470,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 0.2,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "meter_vert_xp.png",
+      "width": 20,
+      "height": 94,
+      "mode": "RGBA",
+      "bytes": 1598,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 0.2,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "panel_character.png",
+      "width": 1280,
+      "height": 760,
+      "mode": "RGBA",
+      "bytes": 796685,
+      "alpha_min": 113,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "panel_dialog.png",
+      "width": 1440,
+      "height": 320,
+      "mode": "RGBA",
+      "bytes": 440088,
+      "alpha_min": 113,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "panel_inventory.png",
+      "width": 1280,
+      "height": 760,
+      "mode": "RGBA",
+      "bytes": 795587,
+      "alpha_min": 113,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "panel_map.png",
+      "width": 1440,
+      "height": 820,
+      "mode": "RGBA",
+      "bytes": 421720,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pct": 80.7,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "panel_pause.png",
+      "width": 560,
+      "height": 640,
+      "mode": "RGBA",
+      "bytes": 404848,
+      "alpha_min": 113,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_cold_crit.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 9087,
+      "alpha_min": 46,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_cold_warn.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 9272,
+      "alpha_min": 46,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_hunger_crit.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 7481,
+      "alpha_min": 46,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_hunger_warn.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 7410,
+      "alpha_min": 46,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_mini_bar_crit.png",
+      "width": 54,
+      "height": 4,
+      "mode": "RGBA",
+      "bytes": 150,
+      "alpha_min": 190,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_mini_bar_frame.png",
+      "width": 64,
+      "height": 14,
+      "mode": "RGBA",
+      "bytes": 1139,
+      "alpha_min": 49,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_mini_bar_warn.png",
+      "width": 54,
+      "height": 4,
+      "mode": "RGBA",
+      "bytes": 144,
+      "alpha_min": 190,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_thirst_crit.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 7613,
+      "alpha_min": 46,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    },
+    {
+      "file": "surv_thirst_warn.png",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "bytes": 7653,
+      "alpha_min": 46,
+      "alpha_max": 255,
+      "transparent_pct": 0.0,
+      "white_or_magenta_fringe_px": 0
+    }
+  ],
+  "screen_anchors_1920x1080": {
+    "chevron_collapsed": {
+      "hud_location_chevron": [
+        24,
+        20,
+        320,
+        64
+      ],
+      "hud_minimap_frame": [
+        1656,
+        20,
+        240,
+        240
+      ],
+      "hud_left_dock": [
+        24,
+        920,
+        142,
+        136
+      ],
+      "hud_log_box": [
+        180,
+        888,
+        640,
+        168
+      ],
+      "hud_right_dock": [
+        834,
+        920,
+        420,
+        136
+      ],
+      "hud_portrait_frame": [
+        1696,
+        856,
+        200,
+        200
+      ],
+      "hud_follower_slot": [
+        1552,
+        906,
+        132,
+        150
+      ],
+      "btn_combat_rect": [
+        1088,
+        952,
+        150,
+        72
+      ],
+      "hud_follower_slot_2_suggested": [
+        1408,
+        906,
+        132,
+        150
+      ],
+      "hud_follower_slot_3_suggested": [
+        1264,
+        906,
+        132,
+        150
+      ],
+      "survival_warning_badges": {
+        "cold": {
+          "badge": [
+            24,
+            831,
+            64,
+            64
+          ],
+          "mini_bar": [
+            24,
+            898,
+            64,
+            14
+          ]
+        },
+        "hunger": {
+          "badge": [
+            96,
+            831,
+            64,
+            64
+          ],
+          "mini_bar": [
+            96,
+            898,
+            64,
+            14
+          ]
+        },
+        "thirst": {
+          "badge": [
+            168,
+            831,
+            64,
+            64
+          ],
+          "mini_bar": [
+            168,
+            898,
+            64,
+            14
+          ]
+        }
+      }
+    },
+    "chevron_expanded": {
+      "hud_location_chevron_open": [
+        24,
+        20,
+        320,
+        64
+      ],
+      "hud_chevron_drawer": [
+        24,
+        78,
+        348,
+        132
+      ],
+      "drawer_btn_stats": [
+        42,
+        96,
+        96,
+        96
+      ],
+      "drawer_btn_journal": [
+        150,
+        96,
+        96,
+        96
+      ],
+      "drawer_btn_backpack": [
+        258,
+        96,
+        96,
+        96
+      ],
+      "hud_minimap_frame": [
+        1656,
+        20,
+        240,
+        240
+      ],
+      "hud_left_dock": [
+        24,
+        920,
+        142,
+        136
+      ],
+      "hud_log_box": [
+        180,
+        888,
+        640,
+        168
+      ],
+      "hud_right_dock": [
+        834,
+        920,
+        420,
+        136
+      ],
+      "hud_portrait_frame": [
+        1696,
+        856,
+        200,
+        200
+      ],
+      "hud_follower_slot": [
+        1552,
+        906,
+        132,
+        150
+      ],
+      "btn_combat_rect": [
+        1088,
+        952,
+        150,
+        72
+      ],
+      "hud_follower_slot_2_suggested": [
+        1408,
+        906,
+        132,
+        150
+      ],
+      "hud_follower_slot_3_suggested": [
+        1264,
+        906,
+        132,
+        150
+      ],
+      "survival_warning_badges": {
+        "cold": {
+          "badge": [
+            24,
+            831,
+            64,
+            64
+          ],
+          "mini_bar": [
+            24,
+            898,
+            64,
+            14
+          ]
+        },
+        "hunger": {
+          "badge": [
+            96,
+            831,
+            64,
+            64
+          ],
+          "mini_bar": [
+            96,
+            898,
+            64,
+            14
+          ]
+        },
+        "thirst": {
+          "badge": [
+            168,
+            831,
+            64,
+            64
+          ],
+          "mini_bar": [
+            168,
+            898,
+            64,
+            14
+          ]
+        }
+      }
+    },
+    "note": "screen rects [x, y, width, height] on 1920x1080 landscape; no crouch button; left dock holds only HP/AP/XP; survival warning badges (Cold, Hunger, Thirst) sit in a row right above the left dock and are hidden while the need is healthy, lighting amber (warn) or crimson (crit) with the slim mini bar underneath only when low; followers stack leftward from the player portrait, bottom-aligned, 12 px gaps; hud_follower_slot_selected/_active use the same rects; tapping the top-left chevron toggles collapsed <-> expanded"
+  },
+  "component_slots": {
+    "btn_top_stats": {
+      "size": [
+        96,
+        96
+      ],
+      "icon_area": [
+        18,
+        10,
+        60,
+        56
+      ],
+      "label_area": [
+        10,
+        66,
+        76,
+        22
+      ]
+    },
+    "btn_top_journal": {
+      "size": [
+        96,
+        96
+      ],
+      "icon_area": [
+        18,
+        10,
+        60,
+        56
+      ],
+      "label_area": [
+        10,
+        66,
+        76,
+        22
+      ]
+    },
+    "btn_top_backpack": {
+      "size": [
+        96,
+        96
+      ],
+      "icon_area": [
+        18,
+        10,
+        60,
+        56
+      ],
+      "label_area": [
+        10,
+        66,
+        76,
+        22
+      ]
+    },
+    "hud_location_chevron": {
+      "size": [
+        320,
+        64
+      ],
+      "label_well": [
+        20,
+        18,
+        250,
+        28
+      ],
+      "chevron_tip_x": 314
+    },
+    "hud_minimap_frame": {
+      "size": [
+        240,
+        240
+      ],
+      "viewport_cutout": [
+        20,
+        20,
+        200,
+        200
+      ]
+    },
+    "hud_portrait_frame": {
+      "size": [
+        200,
+        200
+      ],
+      "portrait_cutout": [
+        18,
+        18,
+        164,
+        164
+      ]
+    },
+    "hud_follower_slot": {
+      "size": [
+        132,
+        150
+      ],
+      "portrait_cutout": [
+        15,
+        15,
+        102,
+        103
+      ],
+      "hp_trough": [
+        17,
+        126,
+        98,
+        8
+      ]
+    },
+    "hud_follower_slot_selected": {
+      "size": [
+        132,
+        150
+      ],
+      "portrait_cutout": [
+        15,
+        15,
+        102,
+        103
+      ],
+      "hp_trough": [
+        17,
+        126,
+        98,
+        8
+      ]
+    },
+    "hud_follower_slot_active": {
+      "size": [
+        132,
+        150
+      ],
+      "portrait_cutout": [
+        15,
+        15,
+        102,
+        103
+      ],
+      "hp_trough": [
+        17,
+        126,
+        98,
+        8
+      ]
+    },
+    "btn_combat_rect": {
+      "size": [
+        150,
+        72
+      ],
+      "label_area": [
+        13,
+        15,
+        124,
+        44
+      ]
+    },
+    "btn_rect": {
+      "size": [
+        280,
+        64
+      ],
+      "label_area": [
+        13,
+        15,
+        254,
+        36
+      ]
+    },
+    "hud_left_dock": {
+      "size": [
+        142,
+        136
+      ],
+      "meter_tubes": [
+        {
+          "meter": "hp",
+          "tube": [
+            21,
+            21,
+            20,
+            94
+          ]
+        },
+        {
+          "meter": "ap",
+          "tube": [
+            61,
+            21,
+            20,
+            94
+          ]
+        },
+        {
+          "meter": "xp",
+          "tube": [
+            101,
+            21,
+            20,
+            94
+          ]
+        }
+      ],
+      "meter_label_area": "optional live labels HP/AP/XP can be drawn under each tube or omitted"
+    },
+    "hud_log_box": {
+      "size": [
+        640,
+        168
+      ],
+      "text_well": [
+        26,
+        26,
+        588,
+        116
+      ]
+    },
+    "hud_right_dock": {
+      "size": [
+        420,
+        136
+      ],
+      "weapon_slot": [
+        21,
+        21,
+        216,
+        94
+      ],
+      "ammo_label_area": [
+        21,
+        88,
+        216,
+        24
+      ],
+      "combat_well": [
+        259,
+        23,
+        140,
+        90
+      ],
+      "combat_button_rect": [
+        254,
+        28,
+        150,
+        72
+      ]
+    },
+    "meter_vert_hp": {
+      "size": [
+        20,
+        94
+      ],
+      "fill_direction": "bottom-up; crop from bottom by value fraction"
+    },
+    "meter_vert_ap": {
+      "size": [
+        20,
+        94
+      ],
+      "fill_direction": "bottom-up; crop from bottom by value fraction"
+    },
+    "meter_vert_xp": {
+      "size": [
+        20,
+        94
+      ],
+      "fill_direction": "bottom-up; crop from bottom by value fraction"
+    },
+    "hud_chevron_drawer": {
+      "size": [
+        348,
+        132
+      ],
+      "button_slots": {
+        "stats": [
+          18,
+          18,
+          96,
+          96
+        ],
+        "journal": [
+          126,
+          18,
+          96,
+          96
+        ],
+        "backpack": [
+          234,
+          18,
+          96,
+          96
+        ]
+      },
+      "note": "slots are relative to drawer top-left; 96x96 buttons sit in them"
+    },
+    "hud_location_chevron_open": {
+      "size": [
+        320,
+        64
+      ],
+      "label_well": [
+        20,
+        18,
+        250,
+        28
+      ],
+      "cue": "downward chevron at right tip (expanded state)"
+    },
+    "surv_cold_warn": {
+      "size": [
+        64,
+        64
+      ],
+      "icon_well": [
+        15,
+        15,
+        34,
+        34
+      ],
+      "state": "warn"
+    },
+    "surv_cold_crit": {
+      "size": [
+        64,
+        64
+      ],
+      "icon_well": [
+        15,
+        15,
+        34,
+        34
+      ],
+      "state": "crit"
+    },
+    "surv_hunger_warn": {
+      "size": [
+        64,
+        64
+      ],
+      "icon_well": [
+        15,
+        15,
+        34,
+        34
+      ],
+      "state": "warn"
+    },
+    "surv_hunger_crit": {
+      "size": [
+        64,
+        64
+      ],
+      "icon_well": [
+        15,
+        15,
+        34,
+        34
+      ],
+      "state": "crit"
+    },
+    "surv_thirst_warn": {
+      "size": [
+        64,
+        64
+      ],
+      "icon_well": [
+        15,
+        15,
+        34,
+        34
+      ],
+      "state": "warn"
+    },
+    "surv_thirst_crit": {
+      "size": [
+        64,
+        64
+      ],
+      "icon_well": [
+        15,
+        15,
+        34,
+        34
+      ],
+      "state": "crit"
+    },
+    "surv_mini_bar_frame": {
+      "size": [
+        64,
+        14
+      ],
+      "fill_area": [
+        5,
+        5,
+        54,
+        4
+      ],
+      "fill_direction": "left-to-right; crop from left by remaining fraction"
+    },
+    "surv_mini_bar_warn": {
+      "size": [
+        54,
+        4
+      ],
+      "fill_direction": "left-to-right; crop from left by remaining fraction"
+    },
+    "surv_mini_bar_crit": {
+      "size": [
+        54,
+        4
+      ],
+      "fill_direction": "left-to-right; crop from left by remaining fraction"
+    },
+    "survival_warning_icons": {
+      "needs": [
+        "cold (warmth)",
+        "hunger",
+        "thirst"
+      ],
+      "files": {
+        "cold": [
+          "surv_cold_warn.png",
+          "surv_cold_crit.png"
+        ],
+        "hunger": [
+          "surv_hunger_warn.png",
+          "surv_hunger_crit.png"
+        ],
+        "thirst": [
+          "surv_thirst_warn.png",
+          "surv_thirst_crit.png"
+        ],
+        "mini_bar": [
+          "surv_mini_bar_frame.png",
+          "surv_mini_bar_warn.png",
+          "surv_mini_bar_crit.png"
+        ]
+      },
+      "behavior": "hidden while the need is healthy; show the _warn badge (amber) when low and the _crit badge (crimson) when critical, with surv_mini_bar_frame + matching fill directly underneath; each badge keeps its fixed slot (cold, hunger, thirst left to right)",
+      "mini_bar_fill_offset_in_frame": [
+        5,
+        5
+      ]
+    }
+  },
+  "panel_slots": {
+    "panel_inventory": {
+      "gear_paperdoll_well": [
+        48,
+        48,
+        418,
+        664
+      ],
+      "item_grid_well": [
+        502,
+        48,
+        730,
+        448
+      ],
+      "item_detail_well": [
+        502,
+        532,
+        730,
+        180
+      ],
+      "interior_alpha": "dark charcoal translucent (alpha ~224)"
+    },
+    "panel_character": {
+      "stats_column_well": [
+        48,
+        48,
+        388,
+        664
+      ],
+      "perks_well": [
+        472,
+        502,
+        760,
+        210
+      ],
+      "interior_alpha": "dark charcoal translucent (alpha ~224)",
+      "status_well": [
+        472,
+        48,
+        760,
+        418
+      ],
+      "note": "Dec 24, 2026 lock: left column = Core Stats, upper right well = Status, lower right well = Perks/Traits"
+    },
+    "panel_dialog": {
+      "npc_portrait_well": [
+        46,
+        46,
+        236,
+        228
+      ],
+      "dialogue_text_well": [
+        316,
+        46,
+        1078,
+        146
+      ],
+      "reply_options_well": [
+        316,
+        216,
+        1078,
+        58
+      ],
+      "interior_alpha": "dark charcoal translucent (alpha ~224)"
+    },
+    "panel_pause": {
+      "menu_seat_1": [
+        68,
+        64,
+        424,
+        78
+      ],
+      "menu_seat_2": [
+        68,
+        174,
+        424,
+        78
+      ],
+      "menu_seat_3": [
+        68,
+        284,
+        424,
+        78
+      ],
+      "menu_seat_4": [
+        68,
+        394,
+        424,
+        78
+      ],
+      "menu_seat_5": [
+        68,
+        504,
+        424,
+        78
+      ],
+      "interior_alpha": "dark charcoal translucent (alpha ~224)"
+    },
+    "panel_map": {
+      "map_viewport_cutout": [
+        52,
+        52,
+        1336,
+        716
+      ],
+      "corner_brackets": "warm bronze L-brackets at 4 corners"
+    }
+  },
+  "follower_states": {
+    "hud_follower_slot_selected.png": "highlighted state",
+    "hud_follower_slot_active.png": "identical copy of _selected (the brief used both names)"
+  },
+  "status": "HUD v2 locked by Justin Dec 24, 2026 (Combat button centered); pushed to me1983jt/frozen-wasteland",
+  "repo_folder": "assets/art-32bit/intrface/",
+  "design_notes": [
+    "Skills dropped: no Skills panel in any menu.",
+    "No Crouch button.",
+    "Bottom-left dock: 3 vertical bars HP / AP / XP.",
+    "Top-left chevron opens Stats / Journal / Backpack drawer.",
+    "Top-right: minimap alone.",
+    "Bottom-right: player portrait + follower frames.",
+    "Survival: Warmth, Hunger, Thirst warning badges hidden until low."
+  ]
+}

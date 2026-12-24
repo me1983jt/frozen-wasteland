@@ -1,0 +1,253 @@
+{
+  "pack": "maine-items-v1",
+  "category": "art/items",
+  "count": 24,
+  "all_validated_frm_workshop": true,
+  "all_decoded_frm2png": true,
+  "total_forbidden_palette_pixels": 0,
+  "items": [
+    {
+      "id": "mi_gnd_01",
+      "name": "Hunting Rifle",
+      "width": 50,
+      "height": 34,
+      "opaque_pixels": 333,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_01.png",
+      "png32_bytes": 1896
+    },
+    {
+      "id": "mi_gnd_02",
+      "name": "Scrap Pipe Rifle",
+      "width": 46,
+      "height": 34,
+      "opaque_pixels": 355,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_02.png",
+      "png32_bytes": 1910
+    },
+    {
+      "id": "mi_gnd_03",
+      "name": "Pump Shotgun",
+      "width": 42,
+      "height": 34,
+      "opaque_pixels": 278,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_03.png",
+      "png32_bytes": 1596
+    },
+    {
+      "id": "mi_gnd_04",
+      "name": "Splitting Axe",
+      "width": 30,
+      "height": 30,
+      "opaque_pixels": 187,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_04.png",
+      "png32_bytes": 1216
+    },
+    {
+      "id": "mi_gnd_05",
+      "name": "Steel Crowbar",
+      "width": 32,
+      "height": 28,
+      "opaque_pixels": 143,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_05.png",
+      "png32_bytes": 1076
+    },
+    {
+      "id": "mi_gnd_06",
+      "name": "Winter Parka",
+      "width": 40,
+      "height": 34,
+      "opaque_pixels": 887,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_06.png",
+      "png32_bytes": 3330
+    },
+    {
+      "id": "mi_gnd_07",
+      "name": "Oilskin Slicker",
+      "width": 38,
+      "height": 34,
+      "opaque_pixels": 831,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_07.png",
+      "png32_bytes": 3292
+    },
+    {
+      "id": "mi_gnd_08",
+      "name": "Utility Vest",
+      "width": 34,
+      "height": 34,
+      "opaque_pixels": 778,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_08.png",
+      "png32_bytes": 3099
+    },
+    {
+      "id": "mi_gnd_09",
+      "name": "First-Aid Box",
+      "width": 34,
+      "height": 30,
+      "opaque_pixels": 718,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_09.png",
+      "png32_bytes": 2676
+    },
+    {
+      "id": "mi_gnd_10",
+      "name": "Baked Beans Can",
+      "width": 25,
+      "height": 30,
+      "opaque_pixels": 573,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_10.png",
+      "png32_bytes": 2135
+    },
+    {
+      "id": "mi_gnd_11",
+      "name": "Maple Syrup Jug",
+      "width": 22,
+      "height": 36,
+      "opaque_pixels": 559,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_11.png",
+      "png32_bytes": 2138
+    },
+    {
+      "id": "mi_gnd_12",
+      "name": "Winter Thermos",
+      "width": 30,
+      "height": 32,
+      "opaque_pixels": 404,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_12.png",
+      "png32_bytes": 1921
+    },
+    {
+      "id": "mi_gnd_13",
+      "name": "Storm Lantern",
+      "width": 18,
+      "height": 40,
+      "opaque_pixels": 543,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_13.png",
+      "png32_bytes": 2323
+    },
+    {
+      "id": "mi_gnd_14",
+      "name": "Firewood Bundle",
+      "width": 41,
+      "height": 34,
+      "opaque_pixels": 874,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_14.png",
+      "png32_bytes": 3572
+    },
+    {
+      "id": "mi_gnd_15",
+      "name": "Ammo Box",
+      "width": 34,
+      "height": 32,
+      "opaque_pixels": 765,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_15.png",
+      "png32_bytes": 2654
+    },
+    {
+      "id": "mi_gnd_16",
+      "name": "Mechanic Toolbox",
+      "width": 37,
+      "height": 34,
+      "opaque_pixels": 899,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_16.png",
+      "png32_bytes": 3142
+    },
+    {
+      "id": "mi_gnd_17",
+      "name": "5-Gal Gas Can",
+      "width": 30,
+      "height": 42,
+      "opaque_pixels": 1016,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_17.png",
+      "png32_bytes": 3379
+    },
+    {
+      "id": "mi_gnd_18",
+      "name": "Survival Pack",
+      "width": 34,
+      "height": 38,
+      "opaque_pixels": 922,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_18.png",
+      "png32_bytes": 3503
+    },
+    {
+      "id": "mi_gnd_19",
+      "name": "Maine Snowshoes",
+      "width": 41,
+      "height": 38,
+      "opaque_pixels": 810,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_19.png",
+      "png32_bytes": 3790
+    },
+    {
+      "id": "mi_gnd_20",
+      "name": "Rod & Tackle Box",
+      "width": 44,
+      "height": 38,
+      "opaque_pixels": 816,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_20.png",
+      "png32_bytes": 3641
+    },
+    {
+      "id": "mi_gnd_21",
+      "name": "Road Flares",
+      "width": 36,
+      "height": 27,
+      "opaque_pixels": 595,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_21.png",
+      "png32_bytes": 2329
+    },
+    {
+      "id": "mi_gnd_22",
+      "name": "Field Radio",
+      "width": 19,
+      "height": 36,
+      "opaque_pixels": 297,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_22.png",
+      "png32_bytes": 1414
+    },
+    {
+      "id": "mi_gnd_23",
+      "name": "Compass & Map",
+      "width": 38,
+      "height": 26,
+      "opaque_pixels": 556,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_23.png",
+      "png32_bytes": 2611
+    },
+    {
+      "id": "mi_gnd_24",
+      "name": "Steel Bear Trap",
+      "width": 31,
+      "height": 32,
+      "opaque_pixels": 486,
+      "forbidden_palette_pixels": 0,
+      "png32": "mi_gnd_24.png",
+      "png32_bytes": 2514
+    }
+  ],
+  "repo_folder": "assets/art-32bit/items/",
+  "status": "approved by Justin Dec 24, 2026; pushed to me1983jt/frozen-wasteland",
+  "note": "Primary 1x 32-bit RGBA PNGs only. Validated 8-bit FRM fallbacks and hi-res masters stay local."
+}

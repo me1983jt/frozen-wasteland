@@ -1,0 +1,2531 @@
+{
+  "pack": "Maine: Frozen Wasteland - 12 Maine characters + core animations (Critter Press v3)",
+  "repo_folder": "assets/art-32bit/critters/",
+  "status": "approved by Justin; pushed to me1983jt/frozen-wasteland Dec 24, 2026",
+  "note_codes": "The guide lists 12 cast entries; elders are two codes (MFBSEM/MFBSEF), so there are 13 character codes.",
+  "directions": "6 directions, order SE, E, NE, NW, W, SW (Fallout 2 convention)",
+  "png32_sheet_layout": "32-bit RGBA sheet rendered from the 3D model (8x supersampled, downscaled to 1x with contact shadow). Fixed cell 56x88 px; columns = frames left to right; rows = 6 directions top to bottom (SE, E, NE, NW, W, SW). Sheet height is always 528 (6 x 88); width = 56 x frames per direction.",
+  "frm_note": "8-bit .FRM files are validated legacy fallback only (0 forbidden palette pixels: never index 54 or 228-255). When a 32-bit PNG sheet exists, load the PNG.",
+  "png32_missing_note": "No true 32-bit rendered sheets exist yet for these animations; only the 8-bit FRM fallback is included. The palette-decoded preview PNGs (armed-character per-frame PNGs and wildlife sheets, ~35-67 colors) were deliberately left out because they are not true 32-bit art. True 32-bit sheets for these can be rendered from the Critter Press v3 models next.",
+  "png32_missing": {
+    "MF3DCV": [],
+    "MFBEAR": [
+      "AA",
+      "AB",
+      "AO",
+      "AQ",
+      "AT",
+      "BK"
+    ],
+    "MFBSEF": [],
+    "MFBSEM": [],
+    "MFBSKD": [],
+    "MFCIVF": [],
+    "MFGOSE": [
+      "AA",
+      "AB",
+      "AO",
+      "AQ",
+      "AT",
+      "BK"
+    ],
+    "MFGRDM": [
+      "AN",
+      "AO",
+      "AP",
+      "AQ",
+      "AT",
+      "BA",
+      "BH",
+      "BK",
+      "CJ",
+      "JC",
+      "JD"
+    ],
+    "MFHUNT": [
+      "AA",
+      "AB",
+      "AN",
+      "AO",
+      "AP",
+      "AQ",
+      "AT",
+      "BA",
+      "BH",
+      "BK",
+      "CJ",
+      "JC",
+      "JD",
+      "JH",
+      "JJ"
+    ],
+    "MFLOBS": [
+      "AA",
+      "AB"
+    ],
+    "MFMECH": [
+      "AA",
+      "AB"
+    ],
+    "MFMOOS": [
+      "AA",
+      "AB",
+      "AO",
+      "AQ",
+      "AT",
+      "BK"
+    ],
+    "MFRAID": [
+      "AA",
+      "AB",
+      "AN",
+      "AO",
+      "AP",
+      "AQ",
+      "AT",
+      "BA",
+      "BH",
+      "BK",
+      "CJ",
+      "JC",
+      "JD",
+      "JH",
+      "JJ"
+    ]
+  },
+  "counts": {
+    "character_codes": 13,
+    "frm_files": 168,
+    "png32_sheets": 105
+  },
+  "visual_guide": "MAINE-CHARACTER-VISUAL-GUIDE.md",
+  "characters": {
+    "MF3DCV": {
+      "name": "Maine Civilian Man (townsfolk / player base)",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AK",
+        "AL",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BB",
+        "CH",
+        "CJ",
+        "RA",
+        "RB"
+      ],
+      "png32_count": 15,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MF3DCV/frm/MF3DCVAA.FRM",
+          "frm_bytes": 15015,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": "MF3DCV/png32/MF3DCVAA_32bit.png",
+          "png32_bytes": 13238,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "AB": {
+          "frm": "MF3DCV/frm/MF3DCVAB.FRM",
+          "frm_bytes": 153150,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": "MF3DCV/png32/MF3DCVAB_32bit.png",
+          "png32_bytes": 108112,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AK": {
+          "frm": "MF3DCV/frm/MF3DCVAK.FRM",
+          "frm_bytes": 160118,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "pick up",
+          "png32": "MF3DCV/png32/MF3DCVAK_32bit.png",
+          "png32_bytes": 95621,
+          "png32_size": [
+            504,
+            528
+          ],
+          "png32_frames_per_direction": 9
+        },
+        "AL": {
+          "frm": "MF3DCV/frm/MF3DCVAL.FRM",
+          "frm_bytes": 196566,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "use item",
+          "png32": "MF3DCV/png32/MF3DCVAL_32bit.png",
+          "png32_bytes": 96969,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AN": {
+          "frm": "MF3DCV/frm/MF3DCVAN.FRM",
+          "frm_bytes": 145102,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": "MF3DCV/png32/MF3DCVAN_32bit.png",
+          "png32_bytes": 93696,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AO": {
+          "frm": "MF3DCV/frm/MF3DCVAO.FRM",
+          "frm_bytes": 123596,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": "MF3DCV/png32/MF3DCVAO_32bit.png",
+          "png32_bytes": 71255,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AP": {
+          "frm": "MF3DCV/frm/MF3DCVAP.FRM",
+          "frm_bytes": 120458,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": "MF3DCV/png32/MF3DCVAP_32bit.png",
+          "png32_bytes": 70694,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AQ": {
+          "frm": "MF3DCV/frm/MF3DCVAQ.FRM",
+          "frm_bytes": 222922,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": "MF3DCV/png32/MF3DCVAQ_32bit.png",
+          "png32_bytes": 130314,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AT": {
+          "frm": "MF3DCV/frm/MF3DCVAT.FRM",
+          "frm_bytes": 218452,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": "MF3DCV/png32/MF3DCVAT_32bit.png",
+          "png32_bytes": 138256,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BA": {
+          "frm": "MF3DCV/frm/MF3DCVBA.FRM",
+          "frm_bytes": 230382,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": "MF3DCV/png32/MF3DCVBA_32bit.png",
+          "png32_bytes": 83152,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BB": {
+          "frm": "MF3DCV/frm/MF3DCVBB.FRM",
+          "frm_bytes": 135578,
+          "fps": 8,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "knockdown fall front (death fall)",
+          "png32": "MF3DCV/png32/MF3DCVBB_32bit.png",
+          "png32_bytes": 61180,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "CH": {
+          "frm": "MF3DCV/frm/MF3DCVCH.FRM",
+          "frm_bytes": 253436,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "get up from front",
+          "png32": "MF3DCV/png32/MF3DCVCH_32bit.png",
+          "png32_bytes": 128759,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "CJ": {
+          "frm": "MF3DCV/frm/MF3DCVCJ.FRM",
+          "frm_bytes": 396383,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": "MF3DCV/png32/MF3DCVCJ_32bit.png",
+          "png32_bytes": 198717,
+          "png32_size": [
+            952,
+            528
+          ],
+          "png32_frames_per_direction": 17
+        },
+        "RA": {
+          "frm": "MF3DCV/frm/MF3DCVRA.FRM",
+          "frm_bytes": 10102,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (front)",
+          "png32": "MF3DCV/png32/MF3DCVRA_32bit.png",
+          "png32_bytes": 11878,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "RB": {
+          "frm": "MF3DCV/frm/MF3DCVRB.FRM",
+          "frm_bytes": 9263,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (back)",
+          "png32": "MF3DCV/png32/MF3DCVRB_32bit.png",
+          "png32_bytes": 10390,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        }
+      }
+    },
+    "MFBEAR": {
+      "name": "Maine Black Bear",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AO",
+        "AQ",
+        "AT",
+        "BK"
+      ],
+      "png32_count": 0,
+      "frm_count": 6,
+      "animations": {
+        "AA": {
+          "frm": "MFBEAR/frm/MFBEARAA.FRM",
+          "frm_bytes": 27486,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": null
+        },
+        "AB": {
+          "frm": "MFBEAR/frm/MFBEARAB.FRM",
+          "frm_bytes": 233598,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": null
+        },
+        "AO": {
+          "frm": "MFBEAR/frm/MFBEARAO.FRM",
+          "frm_bytes": 178142,
+          "fps": 10,
+          "frames_per_direction": 5,
+          "directions": 6,
+          "action": "hit / flinch",
+          "png32": null
+        },
+        "AQ": {
+          "frm": "MFBEAR/frm/MFBEARAQ.FRM",
+          "frm_bytes": 329558,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "attack",
+          "png32": null
+        },
+        "AT": {
+          "frm": "MFBEAR/frm/MFBEARAT.FRM",
+          "frm_bytes": 261934,
+          "fps": 12,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "run / charge",
+          "png32": null
+        },
+        "BK": {
+          "frm": "MFBEAR/frm/MFBEARBK.FRM",
+          "frm_bytes": 310670,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "death / collapse",
+          "png32": null
+        }
+      }
+    },
+    "MFBSEF": {
+      "name": "Maine Elder Woman",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AK",
+        "AL",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BB",
+        "CH",
+        "CJ",
+        "RA",
+        "RB"
+      ],
+      "png32_count": 15,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFBSEF/frm/MFBSEFAA.FRM",
+          "frm_bytes": 11782,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": "MFBSEF/png32/MFBSEFAA_32bit.png",
+          "png32_bytes": 10725,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "AB": {
+          "frm": "MFBSEF/frm/MFBSEFAB.FRM",
+          "frm_bytes": 134950,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": "MFBSEF/png32/MFBSEFAB_32bit.png",
+          "png32_bytes": 85915,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AK": {
+          "frm": "MFBSEF/frm/MFBSEFAK.FRM",
+          "frm_bytes": 132200,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "pick up",
+          "png32": "MFBSEF/png32/MFBSEFAK_32bit.png",
+          "png32_bytes": 77638,
+          "png32_size": [
+            504,
+            528
+          ],
+          "png32_frames_per_direction": 9
+        },
+        "AL": {
+          "frm": "MFBSEF/frm/MFBSEFAL.FRM",
+          "frm_bytes": 164578,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "use item",
+          "png32": "MFBSEF/png32/MFBSEFAL_32bit.png",
+          "png32_bytes": 76802,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AN": {
+          "frm": "MFBSEF/frm/MFBSEFAN.FRM",
+          "frm_bytes": 120574,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": "MFBSEF/png32/MFBSEFAN_32bit.png",
+          "png32_bytes": 74635,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AO": {
+          "frm": "MFBSEF/frm/MFBSEFAO.FRM",
+          "frm_bytes": 112340,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": "MFBSEF/png32/MFBSEFAO_32bit.png",
+          "png32_bytes": 55450,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AP": {
+          "frm": "MFBSEF/frm/MFBSEFAP.FRM",
+          "frm_bytes": 108002,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": "MFBSEF/png32/MFBSEFAP_32bit.png",
+          "png32_bytes": 55851,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AQ": {
+          "frm": "MFBSEF/frm/MFBSEFAQ.FRM",
+          "frm_bytes": 196918,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": "MFBSEF/png32/MFBSEFAQ_32bit.png",
+          "png32_bytes": 103887,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AT": {
+          "frm": "MFBSEF/frm/MFBSEFAT.FRM",
+          "frm_bytes": 199972,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": "MFBSEF/png32/MFBSEFAT_32bit.png",
+          "png32_bytes": 109260,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BA": {
+          "frm": "MFBSEF/frm/MFBSEFBA.FRM",
+          "frm_bytes": 218652,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": "MFBSEF/png32/MFBSEFBA_32bit.png",
+          "png32_bytes": 63737,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BB": {
+          "frm": "MFBSEF/frm/MFBSEFBB.FRM",
+          "frm_bytes": 126842,
+          "fps": 8,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "knockdown fall front (death fall)",
+          "png32": "MFBSEF/png32/MFBSEFBB_32bit.png",
+          "png32_bytes": 48235,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "CH": {
+          "frm": "MFBSEF/frm/MFBSEFCH.FRM",
+          "frm_bytes": 238025,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "get up from front",
+          "png32": "MFBSEF/png32/MFBSEFCH_32bit.png",
+          "png32_bytes": 100976,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "CJ": {
+          "frm": "MFBSEF/frm/MFBSEFCJ.FRM",
+          "frm_bytes": 373535,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": "MFBSEF/png32/MFBSEFCJ_32bit.png",
+          "png32_bytes": 154543,
+          "png32_size": [
+            952,
+            528
+          ],
+          "png32_frames_per_direction": 17
+        },
+        "RA": {
+          "frm": "MFBSEF/frm/MFBSEFRA.FRM",
+          "frm_bytes": 9265,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (front)",
+          "png32": "MFBSEF/png32/MFBSEFRA_32bit.png",
+          "png32_bytes": 9130,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "RB": {
+          "frm": "MFBSEF/frm/MFBSEFRB.FRM",
+          "frm_bytes": 8479,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (back)",
+          "png32": "MFBSEF/png32/MFBSEFRB_32bit.png",
+          "png32_bytes": 8242,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        }
+      }
+    },
+    "MFBSEM": {
+      "name": "Maine Elder Man",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AK",
+        "AL",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BB",
+        "CH",
+        "CJ",
+        "RA",
+        "RB"
+      ],
+      "png32_count": 15,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFBSEM/frm/MFBSEMAA.FRM",
+          "frm_bytes": 12588,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": "MFBSEM/png32/MFBSEMAA_32bit.png",
+          "png32_bytes": 11274,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "AB": {
+          "frm": "MFBSEM/frm/MFBSEMAB.FRM",
+          "frm_bytes": 136606,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": "MFBSEM/png32/MFBSEMAB_32bit.png",
+          "png32_bytes": 91128,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AK": {
+          "frm": "MFBSEM/frm/MFBSEMAK.FRM",
+          "frm_bytes": 138653,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "pick up",
+          "png32": "MFBSEM/png32/MFBSEMAK_32bit.png",
+          "png32_bytes": 82661,
+          "png32_size": [
+            504,
+            528
+          ],
+          "png32_frames_per_direction": 9
+        },
+        "AL": {
+          "frm": "MFBSEM/frm/MFBSEMAL.FRM",
+          "frm_bytes": 170716,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "use item",
+          "png32": "MFBSEM/png32/MFBSEMAL_32bit.png",
+          "png32_bytes": 79604,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AN": {
+          "frm": "MFBSEM/frm/MFBSEMAN.FRM",
+          "frm_bytes": 123646,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": "MFBSEM/png32/MFBSEMAN_32bit.png",
+          "png32_bytes": 77814,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AO": {
+          "frm": "MFBSEM/frm/MFBSEMAO.FRM",
+          "frm_bytes": 114026,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": "MFBSEM/png32/MFBSEMAO_32bit.png",
+          "png32_bytes": 58843,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AP": {
+          "frm": "MFBSEM/frm/MFBSEMAP.FRM",
+          "frm_bytes": 109934,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": "MFBSEM/png32/MFBSEMAP_32bit.png",
+          "png32_bytes": 58886,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AQ": {
+          "frm": "MFBSEM/frm/MFBSEMAQ.FRM",
+          "frm_bytes": 199602,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": "MFBSEM/png32/MFBSEMAQ_32bit.png",
+          "png32_bytes": 108330,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AT": {
+          "frm": "MFBSEM/frm/MFBSEMAT.FRM",
+          "frm_bytes": 201362,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": "MFBSEM/png32/MFBSEMAT_32bit.png",
+          "png32_bytes": 113376,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BA": {
+          "frm": "MFBSEM/frm/MFBSEMBA.FRM",
+          "frm_bytes": 219182,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": "MFBSEM/png32/MFBSEMBA_32bit.png",
+          "png32_bytes": 70016,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BB": {
+          "frm": "MFBSEM/frm/MFBSEMBB.FRM",
+          "frm_bytes": 126830,
+          "fps": 8,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "knockdown fall front (death fall)",
+          "png32": "MFBSEM/png32/MFBSEMBB_32bit.png",
+          "png32_bytes": 53442,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "CH": {
+          "frm": "MFBSEM/frm/MFBSEMCH.FRM",
+          "frm_bytes": 242326,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "get up from front",
+          "png32": "MFBSEM/png32/MFBSEMCH_32bit.png",
+          "png32_bytes": 110113,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "CJ": {
+          "frm": "MFBSEM/frm/MFBSEMCJ.FRM",
+          "frm_bytes": 375473,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": "MFBSEM/png32/MFBSEMCJ_32bit.png",
+          "png32_bytes": 164448,
+          "png32_size": [
+            952,
+            528
+          ],
+          "png32_frames_per_direction": 17
+        },
+        "RA": {
+          "frm": "MFBSEM/frm/MFBSEMRA.FRM",
+          "frm_bytes": 9377,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (front)",
+          "png32": "MFBSEM/png32/MFBSEMRA_32bit.png",
+          "png32_bytes": 10203,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "RB": {
+          "frm": "MFBSEM/frm/MFBSEMRB.FRM",
+          "frm_bytes": 8701,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (back)",
+          "png32": "MFBSEM/png32/MFBSEMRB_32bit.png",
+          "png32_bytes": 9488,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        }
+      }
+    },
+    "MFBSKD": {
+      "name": "Maine Kid",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AK",
+        "AL",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BB",
+        "CH",
+        "CJ",
+        "RA",
+        "RB"
+      ],
+      "png32_count": 15,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFBSKD/frm/MFBSKDAA.FRM",
+          "frm_bytes": 7977,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": "MFBSKD/png32/MFBSKDAA_32bit.png",
+          "png32_bytes": 8123,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "AB": {
+          "frm": "MFBSKD/frm/MFBSKDAB.FRM",
+          "frm_bytes": 97542,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": "MFBSKD/png32/MFBSKDAB_32bit.png",
+          "png32_bytes": 66172,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AK": {
+          "frm": "MFBSKD/frm/MFBSKDAK.FRM",
+          "frm_bytes": 94013,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "pick up",
+          "png32": "MFBSKD/png32/MFBSKDAK_32bit.png",
+          "png32_bytes": 57866,
+          "png32_size": [
+            504,
+            528
+          ],
+          "png32_frames_per_direction": 9
+        },
+        "AL": {
+          "frm": "MFBSKD/frm/MFBSKDAL.FRM",
+          "frm_bytes": 116046,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "use item",
+          "png32": "MFBSKD/png32/MFBSKDAL_32bit.png",
+          "png32_bytes": 60172,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AN": {
+          "frm": "MFBSKD/frm/MFBSKDAN.FRM",
+          "frm_bytes": 81878,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": "MFBSKD/png32/MFBSKDAN_32bit.png",
+          "png32_bytes": 56061,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AO": {
+          "frm": "MFBSKD/frm/MFBSKDAO.FRM",
+          "frm_bytes": 80660,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": "MFBSKD/png32/MFBSKDAO_32bit.png",
+          "png32_bytes": 42088,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AP": {
+          "frm": "MFBSKD/frm/MFBSKDAP.FRM",
+          "frm_bytes": 73880,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": "MFBSKD/png32/MFBSKDAP_32bit.png",
+          "png32_bytes": 41348,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AQ": {
+          "frm": "MFBSKD/frm/MFBSKDAQ.FRM",
+          "frm_bytes": 140444,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": "MFBSKD/png32/MFBSKDAQ_32bit.png",
+          "png32_bytes": 77043,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AT": {
+          "frm": "MFBSKD/frm/MFBSKDAT.FRM",
+          "frm_bytes": 146822,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": "MFBSKD/png32/MFBSKDAT_32bit.png",
+          "png32_bytes": 76804,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BA": {
+          "frm": "MFBSKD/frm/MFBSKDBA.FRM",
+          "frm_bytes": 186172,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": "MFBSKD/png32/MFBSKDBA_32bit.png",
+          "png32_bytes": 48831,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BB": {
+          "frm": "MFBSKD/frm/MFBSKDBB.FRM",
+          "frm_bytes": 109700,
+          "fps": 8,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "knockdown fall front (death fall)",
+          "png32": "MFBSKD/png32/MFBSKDBB_32bit.png",
+          "png32_bytes": 37178,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "CH": {
+          "frm": "MFBSKD/frm/MFBSKDCH.FRM",
+          "frm_bytes": 205993,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "get up from front",
+          "png32": "MFBSKD/png32/MFBSKDCH_32bit.png",
+          "png32_bytes": 77742,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "CJ": {
+          "frm": "MFBSKD/frm/MFBSKDCJ.FRM",
+          "frm_bytes": 319322,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": "MFBSKD/png32/MFBSKDCJ_32bit.png",
+          "png32_bytes": 116391,
+          "png32_size": [
+            952,
+            528
+          ],
+          "png32_frames_per_direction": 17
+        },
+        "RA": {
+          "frm": "MFBSKD/frm/MFBSKDRA.FRM",
+          "frm_bytes": 7416,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (front)",
+          "png32": "MFBSKD/png32/MFBSKDRA_32bit.png",
+          "png32_bytes": 6517,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "RB": {
+          "frm": "MFBSKD/frm/MFBSKDRB.FRM",
+          "frm_bytes": 7190,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (back)",
+          "png32": "MFBSKD/png32/MFBSKDRB_32bit.png",
+          "png32_bytes": 6273,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        }
+      }
+    },
+    "MFCIVF": {
+      "name": "Maine Civilian Woman",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AK",
+        "AL",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BB",
+        "CH",
+        "CJ",
+        "RA",
+        "RB"
+      ],
+      "png32_count": 15,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFCIVF/frm/MFCIVFAA.FRM",
+          "frm_bytes": 12891,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": "MFCIVF/png32/MFCIVFAA_32bit.png",
+          "png32_bytes": 11370,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "AB": {
+          "frm": "MFCIVF/frm/MFCIVFAB.FRM",
+          "frm_bytes": 140870,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": "MFCIVF/png32/MFCIVFAB_32bit.png",
+          "png32_bytes": 93677,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AK": {
+          "frm": "MFCIVF/frm/MFCIVFAK.FRM",
+          "frm_bytes": 143360,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "pick up",
+          "png32": "MFCIVF/png32/MFCIVFAK_32bit.png",
+          "png32_bytes": 83610,
+          "png32_size": [
+            504,
+            528
+          ],
+          "png32_frames_per_direction": 9
+        },
+        "AL": {
+          "frm": "MFCIVF/frm/MFCIVFAL.FRM",
+          "frm_bytes": 177954,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "use item",
+          "png32": "MFCIVF/png32/MFCIVFAL_32bit.png",
+          "png32_bytes": 83514,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AN": {
+          "frm": "MFCIVF/frm/MFCIVFAN.FRM",
+          "frm_bytes": 130046,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": "MFCIVF/png32/MFCIVFAN_32bit.png",
+          "png32_bytes": 80867,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AO": {
+          "frm": "MFCIVF/frm/MFCIVFAO.FRM",
+          "frm_bytes": 118430,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": "MFCIVF/png32/MFCIVFAO_32bit.png",
+          "png32_bytes": 60313,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AP": {
+          "frm": "MFCIVF/frm/MFCIVFAP.FRM",
+          "frm_bytes": 113426,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": "MFCIVF/png32/MFCIVFAP_32bit.png",
+          "png32_bytes": 60767,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AQ": {
+          "frm": "MFCIVF/frm/MFCIVFAQ.FRM",
+          "frm_bytes": 209964,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": "MFCIVF/png32/MFCIVFAQ_32bit.png",
+          "png32_bytes": 113728,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AT": {
+          "frm": "MFCIVF/frm/MFCIVFAT.FRM",
+          "frm_bytes": 205942,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": "MFCIVF/png32/MFCIVFAT_32bit.png",
+          "png32_bytes": 117578,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BA": {
+          "frm": "MFCIVF/frm/MFCIVFBA.FRM",
+          "frm_bytes": 227612,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": "MFCIVF/png32/MFCIVFBA_32bit.png",
+          "png32_bytes": 70236,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BB": {
+          "frm": "MFCIVF/frm/MFCIVFBB.FRM",
+          "frm_bytes": 132878,
+          "fps": 8,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "knockdown fall front (death fall)",
+          "png32": "MFCIVF/png32/MFCIVFBB_32bit.png",
+          "png32_bytes": 53586,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "CH": {
+          "frm": "MFCIVF/frm/MFCIVFCH.FRM",
+          "frm_bytes": 250323,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "get up from front",
+          "png32": "MFCIVF/png32/MFCIVFCH_32bit.png",
+          "png32_bytes": 111294,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "CJ": {
+          "frm": "MFCIVF/frm/MFCIVFCJ.FRM",
+          "frm_bytes": 390705,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": "MFCIVF/png32/MFCIVFCJ_32bit.png",
+          "png32_bytes": 167513,
+          "png32_size": [
+            952,
+            528
+          ],
+          "png32_frames_per_direction": 17
+        },
+        "RA": {
+          "frm": "MFCIVF/frm/MFCIVFRA.FRM",
+          "frm_bytes": 9212,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (front)",
+          "png32": "MFCIVF/png32/MFCIVFRA_32bit.png",
+          "png32_bytes": 9801,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "RB": {
+          "frm": "MFCIVF/frm/MFCIVFRB.FRM",
+          "frm_bytes": 8870,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (back)",
+          "png32": "MFCIVF/png32/MFCIVFRB_32bit.png",
+          "png32_bytes": 9175,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        }
+      }
+    },
+    "MFGOSE": {
+      "name": "Goose (companion dog)",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AO",
+        "AQ",
+        "AT",
+        "BK"
+      ],
+      "png32_count": 0,
+      "frm_count": 6,
+      "animations": {
+        "AA": {
+          "frm": "MFGOSE/frm/MFGOSEAA.FRM",
+          "frm_bytes": 6022,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": null
+        },
+        "AB": {
+          "frm": "MFGOSE/frm/MFGOSEAB.FRM",
+          "frm_bytes": 53278,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": null
+        },
+        "AO": {
+          "frm": "MFGOSE/frm/MFGOSEAO.FRM",
+          "frm_bytes": 40912,
+          "fps": 10,
+          "frames_per_direction": 5,
+          "directions": 6,
+          "action": "hit / flinch",
+          "png32": null
+        },
+        "AQ": {
+          "frm": "MFGOSE/frm/MFGOSEAQ.FRM",
+          "frm_bytes": 82854,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "attack",
+          "png32": null
+        },
+        "AT": {
+          "frm": "MFGOSE/frm/MFGOSEAT.FRM",
+          "frm_bytes": 62542,
+          "fps": 12,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "run / charge",
+          "png32": null
+        },
+        "BK": {
+          "frm": "MFGOSE/frm/MFGOSEBK.FRM",
+          "frm_bytes": 73894,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "death / collapse",
+          "png32": null
+        }
+      }
+    },
+    "MFGRDM": {
+      "name": "Armed Maine Guard / Ranger",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BH",
+        "BK",
+        "CJ",
+        "JC",
+        "JD",
+        "JH",
+        "JJ"
+      ],
+      "png32_count": 4,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFGRDM/frm/MFGRDMAA.FRM",
+          "frm_bytes": 17002,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": "MFGRDM/png32/MFGRDMAA_32bit.png",
+          "png32_bytes": 14335,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "AB": {
+          "frm": "MFGRDM/frm/MFGRDMAB.FRM",
+          "frm_bytes": 159718,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": "MFGRDM/png32/MFGRDMAB_32bit.png",
+          "png32_bytes": 112451,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AN": {
+          "frm": "MFGRDM/frm/MFGRDMAN.FRM",
+          "frm_bytes": 155126,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": null
+        },
+        "AO": {
+          "frm": "MFGRDM/frm/MFGRDMAO.FRM",
+          "frm_bytes": 123404,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": null
+        },
+        "AP": {
+          "frm": "MFGRDM/frm/MFGRDMAP.FRM",
+          "frm_bytes": 122654,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": null
+        },
+        "AQ": {
+          "frm": "MFGRDM/frm/MFGRDMAQ.FRM",
+          "frm_bytes": 234340,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": null
+        },
+        "AT": {
+          "frm": "MFGRDM/frm/MFGRDMAT.FRM",
+          "frm_bytes": 224322,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": null
+        },
+        "BA": {
+          "frm": "MFGRDM/frm/MFGRDMBA.FRM",
+          "frm_bytes": 232642,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": null
+        },
+        "BH": {
+          "frm": "MFGRDM/frm/MFGRDMBH.FRM",
+          "frm_bytes": 333458,
+          "fps": 8,
+          "frames_per_direction": 14,
+          "directions": 6,
+          "action": "death (requested slot; engine electrify death)",
+          "png32": null
+        },
+        "BK": {
+          "frm": "MFGRDM/frm/MFGRDMBK.FRM",
+          "frm_bytes": 501940,
+          "fps": 10,
+          "frames_per_direction": 26,
+          "directions": 6,
+          "action": "death",
+          "png32": null
+        },
+        "CJ": {
+          "frm": "MFGRDM/frm/MFGRDMCJ.FRM",
+          "frm_bytes": 397352,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": null
+        },
+        "JC": {
+          "frm": "MFGRDM/frm/MFGRDMJC.FRM",
+          "frm_bytes": 167705,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "rifle draw",
+          "png32": null
+        },
+        "JD": {
+          "frm": "MFGRDM/frm/MFGRDMJD.FRM",
+          "frm_bytes": 167705,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "rifle holster",
+          "png32": null
+        },
+        "JH": {
+          "frm": "MFGRDM/frm/MFGRDMJH.FRM",
+          "frm_bytes": 94262,
+          "fps": 10,
+          "frames_per_direction": 5,
+          "directions": 6,
+          "action": "rifle aim / ready",
+          "png32": "MFGRDM/png32/MFGRDMJH_32bit.png",
+          "png32_bytes": 69823,
+          "png32_size": [
+            280,
+            528
+          ],
+          "png32_frames_per_direction": 5
+        },
+        "JJ": {
+          "frm": "MFGRDM/frm/MFGRDMJJ.FRM",
+          "frm_bytes": 78026,
+          "fps": 10,
+          "frames_per_direction": 4,
+          "directions": 6,
+          "action": "rifle fire",
+          "png32": "MFGRDM/png32/MFGRDMJJ_32bit.png",
+          "png32_bytes": 44291,
+          "png32_size": [
+            224,
+            528
+          ],
+          "png32_frames_per_direction": 4
+        }
+      }
+    },
+    "MFHUNT": {
+      "name": "Maine Hunter / Trapper",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BH",
+        "BK",
+        "CJ",
+        "JC",
+        "JD",
+        "JH",
+        "JJ"
+      ],
+      "png32_count": 0,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFHUNT/frm/MFHUNTAA.FRM",
+          "frm_bytes": 17043,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": null
+        },
+        "AB": {
+          "frm": "MFHUNT/frm/MFHUNTAB.FRM",
+          "frm_bytes": 159718,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": null
+        },
+        "AN": {
+          "frm": "MFHUNT/frm/MFHUNTAN.FRM",
+          "frm_bytes": 159286,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": null
+        },
+        "AO": {
+          "frm": "MFHUNT/frm/MFHUNTAO.FRM",
+          "frm_bytes": 124184,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": null
+        },
+        "AP": {
+          "frm": "MFHUNT/frm/MFHUNTAP.FRM",
+          "frm_bytes": 122654,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": null
+        },
+        "AQ": {
+          "frm": "MFHUNT/frm/MFHUNTAQ.FRM",
+          "frm_bytes": 232734,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": null
+        },
+        "AT": {
+          "frm": "MFHUNT/frm/MFHUNTAT.FRM",
+          "frm_bytes": 224322,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": null
+        },
+        "BA": {
+          "frm": "MFHUNT/frm/MFHUNTBA.FRM",
+          "frm_bytes": 232642,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": null
+        },
+        "BH": {
+          "frm": "MFHUNT/frm/MFHUNTBH.FRM",
+          "frm_bytes": 333458,
+          "fps": 8,
+          "frames_per_direction": 14,
+          "directions": 6,
+          "action": "death (requested slot; engine electrify death)",
+          "png32": null
+        },
+        "BK": {
+          "frm": "MFHUNT/frm/MFHUNTBK.FRM",
+          "frm_bytes": 501940,
+          "fps": 10,
+          "frames_per_direction": 26,
+          "directions": 6,
+          "action": "death",
+          "png32": null
+        },
+        "CJ": {
+          "frm": "MFHUNT/frm/MFHUNTCJ.FRM",
+          "frm_bytes": 397352,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": null
+        },
+        "JC": {
+          "frm": "MFHUNT/frm/MFHUNTJC.FRM",
+          "frm_bytes": 170414,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "rifle draw",
+          "png32": null
+        },
+        "JD": {
+          "frm": "MFHUNT/frm/MFHUNTJD.FRM",
+          "frm_bytes": 170414,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "rifle holster",
+          "png32": null
+        },
+        "JH": {
+          "frm": "MFHUNT/frm/MFHUNTJH.FRM",
+          "frm_bytes": 95747,
+          "fps": 10,
+          "frames_per_direction": 5,
+          "directions": 6,
+          "action": "rifle aim / ready",
+          "png32": null
+        },
+        "JJ": {
+          "frm": "MFHUNT/frm/MFHUNTJJ.FRM",
+          "frm_bytes": 80386,
+          "fps": 10,
+          "frames_per_direction": 4,
+          "directions": 6,
+          "action": "rifle fire",
+          "png32": null
+        }
+      }
+    },
+    "MFLOBS": {
+      "name": "Maine Lobsterman / Fisherman",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AK",
+        "AL",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BB",
+        "CH",
+        "CJ",
+        "RA",
+        "RB"
+      ],
+      "png32_count": 13,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFLOBS/frm/MFLOBSAA.FRM",
+          "frm_bytes": 14684,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": null
+        },
+        "AB": {
+          "frm": "MFLOBS/frm/MFLOBSAB.FRM",
+          "frm_bytes": 153934,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": null
+        },
+        "AK": {
+          "frm": "MFLOBS/frm/MFLOBSAK.FRM",
+          "frm_bytes": 158615,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "pick up",
+          "png32": "MFLOBS/png32/MFLOBSAK_32bit.png",
+          "png32_bytes": 100737,
+          "png32_size": [
+            504,
+            528
+          ],
+          "png32_frames_per_direction": 9
+        },
+        "AL": {
+          "frm": "MFLOBS/frm/MFLOBSAL.FRM",
+          "frm_bytes": 196566,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "use item",
+          "png32": "MFLOBS/png32/MFLOBSAL_32bit.png",
+          "png32_bytes": 102721,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AN": {
+          "frm": "MFLOBS/frm/MFLOBSAN.FRM",
+          "frm_bytes": 143510,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": "MFLOBS/png32/MFLOBSAN_32bit.png",
+          "png32_bytes": 98536,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AO": {
+          "frm": "MFLOBS/frm/MFLOBSAO.FRM",
+          "frm_bytes": 122390,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": "MFLOBS/png32/MFLOBSAO_32bit.png",
+          "png32_bytes": 75127,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AP": {
+          "frm": "MFLOBS/frm/MFLOBSAP.FRM",
+          "frm_bytes": 120458,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": "MFLOBS/png32/MFLOBSAP_32bit.png",
+          "png32_bytes": 74744,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AQ": {
+          "frm": "MFLOBS/frm/MFLOBSAQ.FRM",
+          "frm_bytes": 223527,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": "MFLOBS/png32/MFLOBSAQ_32bit.png",
+          "png32_bytes": 137788,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AT": {
+          "frm": "MFLOBS/frm/MFLOBSAT.FRM",
+          "frm_bytes": 219452,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": "MFLOBS/png32/MFLOBSAT_32bit.png",
+          "png32_bytes": 144533,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BA": {
+          "frm": "MFLOBS/frm/MFLOBSBA.FRM",
+          "frm_bytes": 232072,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": "MFLOBS/png32/MFLOBSBA_32bit.png",
+          "png32_bytes": 86832,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BB": {
+          "frm": "MFLOBS/frm/MFLOBSBB.FRM",
+          "frm_bytes": 135578,
+          "fps": 8,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "knockdown fall front (death fall)",
+          "png32": "MFLOBS/png32/MFLOBSBB_32bit.png",
+          "png32_bytes": 64482,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "CH": {
+          "frm": "MFLOBS/frm/MFLOBSCH.FRM",
+          "frm_bytes": 254041,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "get up from front",
+          "png32": "MFLOBS/png32/MFLOBSCH_32bit.png",
+          "png32_bytes": 135749,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "CJ": {
+          "frm": "MFLOBS/frm/MFLOBSCJ.FRM",
+          "frm_bytes": 397352,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": "MFLOBS/png32/MFLOBSCJ_32bit.png",
+          "png32_bytes": 208833,
+          "png32_size": [
+            952,
+            528
+          ],
+          "png32_frames_per_direction": 17
+        },
+        "RA": {
+          "frm": "MFLOBS/frm/MFLOBSRA.FRM",
+          "frm_bytes": 9935,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (front)",
+          "png32": "MFLOBS/png32/MFLOBSRA_32bit.png",
+          "png32_bytes": 12653,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "RB": {
+          "frm": "MFLOBS/frm/MFLOBSRB.FRM",
+          "frm_bytes": 9263,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (back)",
+          "png32": "MFLOBS/png32/MFLOBSRB_32bit.png",
+          "png32_bytes": 11130,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        }
+      }
+    },
+    "MFMECH": {
+      "name": "Shopkeeper / Garage Mechanic",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AK",
+        "AL",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BB",
+        "CH",
+        "CJ",
+        "RA",
+        "RB"
+      ],
+      "png32_count": 13,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFMECH/frm/MFMECHAA.FRM",
+          "frm_bytes": 14768,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": null
+        },
+        "AB": {
+          "frm": "MFMECH/frm/MFMECHAB.FRM",
+          "frm_bytes": 152806,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": null
+        },
+        "AK": {
+          "frm": "MFMECH/frm/MFMECHAK.FRM",
+          "frm_bytes": 158957,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "pick up",
+          "png32": "MFMECH/png32/MFMECHAK_32bit.png",
+          "png32_bytes": 96389,
+          "png32_size": [
+            504,
+            528
+          ],
+          "png32_frames_per_direction": 9
+        },
+        "AL": {
+          "frm": "MFMECH/frm/MFMECHAL.FRM",
+          "frm_bytes": 195554,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "use item",
+          "png32": "MFMECH/png32/MFMECHAL_32bit.png",
+          "png32_bytes": 99137,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AN": {
+          "frm": "MFMECH/frm/MFMECHAN.FRM",
+          "frm_bytes": 144302,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": "MFMECH/png32/MFMECHAN_32bit.png",
+          "png32_bytes": 94977,
+          "png32_size": [
+            448,
+            528
+          ],
+          "png32_frames_per_direction": 8
+        },
+        "AO": {
+          "frm": "MFMECH/frm/MFMECHAO.FRM",
+          "frm_bytes": 122936,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": "MFMECH/png32/MFMECHAO_32bit.png",
+          "png32_bytes": 72711,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AP": {
+          "frm": "MFMECH/frm/MFMECHAP.FRM",
+          "frm_bytes": 120458,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": "MFMECH/png32/MFMECHAP_32bit.png",
+          "png32_bytes": 71700,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "AQ": {
+          "frm": "MFMECH/frm/MFMECHAQ.FRM",
+          "frm_bytes": 221283,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": "MFMECH/png32/MFMECHAQ_32bit.png",
+          "png32_bytes": 132749,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "AT": {
+          "frm": "MFMECH/frm/MFMECHAT.FRM",
+          "frm_bytes": 218452,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": "MFMECH/png32/MFMECHAT_32bit.png",
+          "png32_bytes": 138660,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BA": {
+          "frm": "MFMECH/frm/MFMECHBA.FRM",
+          "frm_bytes": 229832,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": "MFMECH/png32/MFMECHBA_32bit.png",
+          "png32_bytes": 84906,
+          "png32_size": [
+            560,
+            528
+          ],
+          "png32_frames_per_direction": 10
+        },
+        "BB": {
+          "frm": "MFMECH/frm/MFMECHBB.FRM",
+          "frm_bytes": 135236,
+          "fps": 8,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "knockdown fall front (death fall)",
+          "png32": "MFMECH/png32/MFMECHBB_32bit.png",
+          "png32_bytes": 61785,
+          "png32_size": [
+            336,
+            528
+          ],
+          "png32_frames_per_direction": 6
+        },
+        "CH": {
+          "frm": "MFMECH/frm/MFMECHCH.FRM",
+          "frm_bytes": 251577,
+          "fps": 8,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "get up from front",
+          "png32": "MFMECH/png32/MFMECHCH_32bit.png",
+          "png32_bytes": 129541,
+          "png32_size": [
+            616,
+            528
+          ],
+          "png32_frames_per_direction": 11
+        },
+        "CJ": {
+          "frm": "MFMECH/frm/MFMECHCJ.FRM",
+          "frm_bytes": 393544,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": "MFMECH/png32/MFMECHCJ_32bit.png",
+          "png32_bytes": 201217,
+          "png32_size": [
+            952,
+            528
+          ],
+          "png32_frames_per_direction": 17
+        },
+        "RA": {
+          "frm": "MFMECH/frm/MFMECHRA.FRM",
+          "frm_bytes": 10159,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (front)",
+          "png32": "MFMECH/png32/MFMECHRA_32bit.png",
+          "png32_bytes": 12288,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        },
+        "RB": {
+          "frm": "MFMECH/frm/MFMECHRB.FRM",
+          "frm_bytes": 9206,
+          "fps": 10,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "dead body (back)",
+          "png32": "MFMECH/png32/MFMECHRB_32bit.png",
+          "png32_bytes": 10524,
+          "png32_size": [
+            56,
+            528
+          ],
+          "png32_frames_per_direction": 1
+        }
+      }
+    },
+    "MFMOOS": {
+      "name": "Maine Bull Moose",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AO",
+        "AQ",
+        "AT",
+        "BK"
+      ],
+      "png32_count": 0,
+      "frm_count": 6,
+      "animations": {
+        "AA": {
+          "frm": "MFMOOS/frm/MFMOOSAA.FRM",
+          "frm_bytes": 51420,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": null
+        },
+        "AB": {
+          "frm": "MFMOOS/frm/MFMOOSAB.FRM",
+          "frm_bytes": 429246,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": null
+        },
+        "AO": {
+          "frm": "MFMOOS/frm/MFMOOSAO.FRM",
+          "frm_bytes": 295037,
+          "fps": 10,
+          "frames_per_direction": 5,
+          "directions": 6,
+          "action": "hit / flinch",
+          "png32": null
+        },
+        "AQ": {
+          "frm": "MFMOOS/frm/MFMOOSAQ.FRM",
+          "frm_bytes": 563590,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "attack",
+          "png32": null
+        },
+        "AT": {
+          "frm": "MFMOOS/frm/MFMOOSAT.FRM",
+          "frm_bytes": 489846,
+          "fps": 12,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "run / charge",
+          "png32": null
+        },
+        "BK": {
+          "frm": "MFMOOS/frm/MFMOOSBK.FRM",
+          "frm_bytes": 540822,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "death / collapse",
+          "png32": null
+        }
+      }
+    },
+    "MFRAID": {
+      "name": "Winter Raider / Scavenger",
+      "animation_codes": [
+        "AA",
+        "AB",
+        "AN",
+        "AO",
+        "AP",
+        "AQ",
+        "AT",
+        "BA",
+        "BH",
+        "BK",
+        "CJ",
+        "JC",
+        "JD",
+        "JH",
+        "JJ"
+      ],
+      "png32_count": 0,
+      "frm_count": 15,
+      "animations": {
+        "AA": {
+          "frm": "MFRAID/frm/MFRAIDAA.FRM",
+          "frm_bytes": 16919,
+          "fps": 8,
+          "frames_per_direction": 1,
+          "directions": 6,
+          "action": "stand / idle",
+          "png32": null
+        },
+        "AB": {
+          "frm": "MFRAID/frm/MFRAIDAB.FRM",
+          "frm_bytes": 159718,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "walk",
+          "png32": null
+        },
+        "AN": {
+          "frm": "MFRAID/frm/MFRAIDAN.FRM",
+          "frm_bytes": 157206,
+          "fps": 10,
+          "frames_per_direction": 8,
+          "directions": 6,
+          "action": "dodge",
+          "png32": null
+        },
+        "AO": {
+          "frm": "MFRAID/frm/MFRAIDAO.FRM",
+          "frm_bytes": 124184,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from front",
+          "png32": null
+        },
+        "AP": {
+          "frm": "MFRAID/frm/MFRAIDAP.FRM",
+          "frm_bytes": 122654,
+          "fps": 10,
+          "frames_per_direction": 6,
+          "directions": 6,
+          "action": "hit from back",
+          "png32": null
+        },
+        "AQ": {
+          "frm": "MFRAID/frm/MFRAIDAQ.FRM",
+          "frm_bytes": 232734,
+          "fps": 10,
+          "frames_per_direction": 11,
+          "directions": 6,
+          "action": "unarmed attack (punch) / wildlife attack",
+          "png32": null
+        },
+        "AT": {
+          "frm": "MFRAID/frm/MFRAIDAT.FRM",
+          "frm_bytes": 224322,
+          "fps": 20,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "run",
+          "png32": null
+        },
+        "BA": {
+          "frm": "MFRAID/frm/MFRAIDBA.FRM",
+          "frm_bytes": 232642,
+          "fps": 8,
+          "frames_per_direction": 10,
+          "directions": 6,
+          "action": "knockdown fall back",
+          "png32": null
+        },
+        "BH": {
+          "frm": "MFRAID/frm/MFRAIDBH.FRM",
+          "frm_bytes": 332688,
+          "fps": 8,
+          "frames_per_direction": 14,
+          "directions": 6,
+          "action": "death (requested slot; engine electrify death)",
+          "png32": null
+        },
+        "BK": {
+          "frm": "MFRAID/frm/MFRAIDBK.FRM",
+          "frm_bytes": 504774,
+          "fps": 10,
+          "frames_per_direction": 26,
+          "directions": 6,
+          "action": "death",
+          "png32": null
+        },
+        "CJ": {
+          "frm": "MFRAID/frm/MFRAIDCJ.FRM",
+          "frm_bytes": 397352,
+          "fps": 8,
+          "frames_per_direction": 17,
+          "directions": 6,
+          "action": "get up from back",
+          "png32": null
+        },
+        "JC": {
+          "frm": "MFRAID/frm/MFRAIDJC.FRM",
+          "frm_bytes": 168218,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "rifle draw",
+          "png32": null
+        },
+        "JD": {
+          "frm": "MFRAID/frm/MFRAIDJD.FRM",
+          "frm_bytes": 168218,
+          "fps": 8,
+          "frames_per_direction": 9,
+          "directions": 6,
+          "action": "rifle holster",
+          "png32": null
+        },
+        "JH": {
+          "frm": "MFRAID/frm/MFRAIDJH.FRM",
+          "frm_bytes": 95747,
+          "fps": 10,
+          "frames_per_direction": 5,
+          "directions": 6,
+          "action": "rifle aim / ready",
+          "png32": null
+        },
+        "JJ": {
+          "frm": "MFRAID/frm/MFRAIDJJ.FRM",
+          "frm_bytes": 79126,
+          "fps": 10,
+          "frames_per_direction": 4,
+          "directions": 6,
+          "action": "rifle fire",
+          "png32": null
+        }
+      }
+    }
+  }
+}
