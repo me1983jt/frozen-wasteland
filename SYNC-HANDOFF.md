@@ -1,53 +1,72 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 24, 2026 (12:05 PM ET)*
+*Last updated: December 24, 2026 (12:15 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
 ---
 
-## Hard Rules (Both Agents Must Follow)
-1. **Target platform:** Android & ChromeOS ONLY, landscape-only, true fullscreen with no wasted bars when possible, offline single-player, NO ads.
-2. **Strict archive hygiene:** NEVER commit or push `color.pal`, `master.dat`, `critter.dat`, `patch000.dat`, `patch001.dat`, or any extracted original Fallout 2 art/data to GitHub. Keep original game archives strictly read-only and external.
-3. **Art standard:** 100% original Maine-themed art — realistic hand-painted 32-bit RGBA + validated 8-bit FRMs with **0 forbidden palette pixels** (never index 54 or 228–255), calibrated to ~63–70 px Fallout 2 isometric scale, no cartoon/vector, no garbled text/labels, no halos.
-4. **Source migration:** Do NOT modify `me1983jt/RPG` `main`. Migrate clean code from `me1983jt/RPG` branch `alpha32-york-playable` (commit `775160f`).
+## Hard Platform & Visual Rules (Top Priority — confirmed by Justin, Dec 24, 2026)
+1. **Target platform:** **Android and ChromeOS only**, **landscape only**, **true fullscreen** (16:9 widescreen, **zero black bars / pillarboxing / letterboxing**), **offline single-player**, **no ads**.
+2. **32-bit RGBA PNGs are the primary art format for everything** across the entire game: characters, screens, items, icons, scenery, walls, tiles, and HUD.
+3. **8-bit `.FRM` files are optional legacy fallback only**, kept while we migrate off Fallout 2's 8-bit pipeline. When both exist, the engine should load the 32-bit PNG.
+4. **Screens/UI fill the 16:9 display** with no stretching or distortion. Maine title, menu, and loading screens are delivered as true 16:9 fullscreen **1920×1080 32-bit RGBA**.
+5. **Strict archive hygiene:** **Never commit** `*.dat` (`master.dat`, `critter.dat`, `patch000.dat`, `patch001.dat`), `color.pal`, or any GOG Fallout 2 data to `frozen-wasteland`. Keep original game archives strictly read-only and external.
+6. **Art standard:** 100% original Maine-themed art, realistic hand-painted, no cartoon/vector, no garbled text/labels/watermarks, no halos. Legacy FRM fallbacks must have **0 forbidden palette pixels** (never index 54 or 228–255).
+7. **Source migration:** Do NOT modify `me1983jt/RPG` `main`. Migrate clean code from `me1983jt/RPG` branch `alpha32-york-playable` (commit `775160f`).
 
 ---
 
-## Current Live Assets on GitHub & Google Drive
-- **Previous repo source:** `https://github.com/me1983jt/RPG` branch `alpha32-york-playable` (HEAD `775160f`)
-  - Latest 32-bit art packs in repo: `Drive-RPG/NEWEST-Maine-32bit-Art-2026-12-21/` (`36669e7`)
-  - Critter Press v3 HTML in repo: `Drive-RPG/Critter-Press-v3-html/` (`3351b27`)
-- **Google Drive (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):**
-  - `NEWEST-Maine-32bit-Art-2026-12-21` folder: `1G0FI-1ZxcHrDrEcV49cFci5ZOs1Gv7gD`
-    - `NEWEST-southern-coast-32bit-art-pack-v1.zip` (137 `sc_*.frm`, art 2443–2466 / protos 2523–2546): `1MzNjNwFpwc4XwEgiVEukI5669yfXny0F`
-    - `NEWEST-central-north-maine-32bit-props-v1.zip` (24 `cn_*.frm`, art 2467–2490 / protos 2547–2570): `18LU0NmOtNwCfjOQAPI3rjIAuzL4GKlES`
-    - `NEWEST-maine-32bit-nature-vehicles-v1.zip` (24 `nv_*.frm`, art 2491–2514 / protos 2571–2594): `1xLYL6ALpyktJJX4QfocgqI3pHwGYMZmB`
-    - `NEWEST-maine-32bit-indoor-furniture-v1.zip` (24 `in_*.frm`, art 2515–2538 / protos 2595–2618, no snow; `in_rug01` `blocks_movement: false`): `1iwehvskDlHQV27F3l6ufyl70uE7ilTrx`
-    - `NEWEST-maine-32bit-inventory-icons-v1.zip` (30 `mi_*.frm`): `13MeS0oq9kwRHowOBsPnyvEBVv0IN6iGv`
-    - `NEWEST-maine-32bit-shared-walls-tiles-v1.zip` (225 walls + 190 floor/ground/roof tiles): `1a07dIu4Xojr-u92rSYY1YtFmLQ8fjq3F`
-    - `NEWEST-ART-INDEX.md`: `1kCPFlfsB6bS9-sRuNoLXYQT5GOK0W87-`
-  - `Critter-Press-v3-web.zip` (16.4 MB, no `color.pal`/`.dat`): `1EasK_1h0cMpJJjazESZLveZL9tfplSj3`
-  - Dec 21 dressed-town checkpoint `patch001.dat`: `1tuErJjf59kPRpoWeZVszBuEV89SHBNoC`
+## Current Approved Art Inventory (Dec 24, 2026)
+
+### A. Six earlier Drive 32-bit art packs (approved, already shared)
+Available in `Drive-RPG/NEWEST-Maine-32bit-Art-2026-12-21/` on `me1983jt/RPG` branch `alpha32-york-playable` (also carried into this repo) and on Google Drive, folder `NEWEST-Maine-32bit-Art-2026-12-21` (`1G0FI-1ZxcHrDrEcV49cFci5ZOs1Gv7gD`):
+
+| # | Pack | Contents | Drive file ID |
+|---|------|----------|---------------|
+| 1 | Southern Coast props | 137 `sc_*.frm` (art 2443–2466 / protos 2523–2546) | `1MzNjNwFpwc4XwEgiVEukI5669yfXny0F` |
+| 2 | Central/North Maine props | 24 `cn_*.frm` (art 2467–2490 / protos 2547–2570) | `18LU0NmOtNwCfjOQAPI3rjIAuzL4GKlES` |
+| 3 | Nature/Vehicles | 24 `nv_*.frm` (art 2491–2514 / protos 2571–2594) | `1xLYL6ALpyktJJX4QfocgqI3pHwGYMZmB` |
+| 4 | Indoor Furniture | 24 `in_*.frm` (art 2515–2538 / protos 2595–2618, no snow; `in_rug01` `blocks_movement: false`) | `1iwehvskDlHQV27F3l6ufyl70uE7ilTrx` |
+| 5 | Inventory Icons | 30 `mi_*.frm` | `13MeS0oq9kwRHowOBsPnyvEBVv0IN6iGv` |
+| 6 | Shared Walls & Tiles | 225 walls + 190 floor/ground/roof tiles | `1a07dIu4Xojr-u92rSYY1YtFmLQ8fjq3F` |
+
+Index: `NEWEST-ART-INDEX.md` (`1kCPFlfsB6bS9-sRuNoLXYQT5GOK0W87-`).
+
+Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
+- `Critter-Press-v3-web.zip` (16.4 MB, no `color.pal`/`.dat`): `1EasK_1h0cMpJJjazESZLveZL9tfplSj3`
+- Dec 21 dressed-town checkpoint `patch001.dat`: `1tuErJjf59kPRpoWeZVszBuEV89SHBNoC` (Drive only; never commit to this repo)
+
+### B. Three brand-new approved 32-bit art packs — ready locally, pending Justin's go-ahead to push/upload
+**Do not commit or upload these until Justin says go.**
+
+1. **12 Maine Characters + Core Animations**
+   - `MFGRDM` Armed Guard v2.
+   - 5 Civilians: `MF3DCV` Civilian Man, `MFCIVF` Civilian Woman, `MFBSEM` Elder Man, `MFBSEF` Elder Woman, `MFBSKD` Kid.
+   - 4 Maine Human Roles: `MFLOBS` Lobsterman, `MFMECH` Mechanic, `MFHUNT` Hunter, `MFRAID` Winter Raider.
+   - 3 Wildlife: `MFGOSE` Goose (slim all-black dog, upright pointed ears, curled tail, knee-high), `MFMOOS` Bull Moose, `MFBEAR` Black Bear.
+   - Idle / walk / attack / hit / death animations validated, 0 forbidden palette pixels.
+2. **8 Maine Title/Menu/Loading Screens (`art/backgrnd` & splashes)** — approved by Justin Dec 24, 2026.
+   - **Primary: true 16:9 fullscreen 1920×1080 32-bit RGBA PNGs**: `me_bg_mainmenu`, `me_bg_splash`, `me_bg_coast`, `me_bg_portland`, `me_bg_harmony`, `me_bg_north`, `me_bg_highway`, `me_bg_camp`. No black bars, no stretching, no text.
+   - Fallback: 640×480 8-bit FRMs (validated, 0 forbidden palette pixels) and 640×480 32-bit PNGs.
+3. **24 Maine Ground-Loot Item Sprites (`art/items`)** — approved by Justin Dec 24, 2026.
+   - `mi_gnd_01` .. `mi_gnd_24`: 1x 32-bit RGBA PNGs (primary) + hi-res masters + validated FRMs (0 forbidden palette pixels).
+
+### C. Earlier local work (pending Justin's go-ahead)
+- **All 197 Maine Town Maps Dressed & Verified:** 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.
+
+### D. Next in the art pipeline (to finish dropping Fallout 2 assets)
+1. **True 16:9 fullscreen 32-bit Maine HUD/UI** (`art/intrface`).
+2. **32-bit Maine skill/perk icons** (`art/skilldex`, no Vault Boy).
+3. **Cursors/effects** (`art/misc`).
 
 ---
 
-## Finished & Validated Locally by RPG Bot (Ready for Upload/Push on Justin's Go-Ahead)
-1. **All 197 Maine Town Maps Dressed & Verified:**
-   - Dressed the remaining 18 starter shell maps (`meaug`, `mebang`, `meeast`, `meells`, `mefort`, `megreen`, `meharmkt`, `meind`, `mejack`, `melew`, `memach`, `memill`, `mepresq`, `merange`, `merum`, `meskow`, `mewater`, `junkent`; +360 region-matched Maine32 props).
-   - 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.
-2. **All 12 Core Maine Characters Rendered in Critter Press v3 (0 Forbidden Palette Pixels):**
-   - **Town Humans (7):** `MF3DCV` (Civilian Man), `MFCIVF` (Civilian Woman), `MFBSEM` (Elder Man), `MFBSEF` (Elder Woman), `MFBSKD` (Kid), `MFLOBS` (Lobsterman), `MFMECH` (Mechanic) — full 6-dir `AA`, `AB`, `AT`, `AK`, `AL`, `AN`, `AO`, `AP`, `AQ`, `BA`, `BB`, `CH`, `CJ`, `RA`, `RB`.
-   - **Armed Humans (3):** `MFGRDM` (Maine Guard/Ranger), `MFHUNT` (Hunter), `MFRAID` (Winter Raider) — full 6-dir `AA`, `AB`, `JH`, `JJ` (with 6-dir muzzle flash), `AT`, `AN`, `AO`, `AP`, `AQ`, `JC`, `JD`, `BA`, `CJ`, `BH`, `BK`.
-   - **Maine Wildlife (3):** `MFGOSE` (Goose — slim all-black dog, upright pointed ears, curled tail, knee-high), `MFMOOS` (Bull Moose), `MFBEAR` (Black Bear) — full 6-dir `AA`, `AB`, `AT`, `AQ`, `AO`, `BK`.
-
----
-
-## Currently In Progress (RPG Bot — Dec 24, 2026)
-- **`art/backgrnd` (8 Maine screens):** Title/splash, main menu, and 6 Maine regional loading screens (32-bit RGBA + 640×480 validated FRMs, zero text/labels).
-- **`art/items` (24 Maine ground-loot sprites):** Rifles, winter gear, food/syrup, tools, firewood, ammo, lantern, snowshoes, bear trap (32-bit RGBA + validated FRMs).
-
----
+## Grok Build Sync Protocol
+- **Grok Build:** please leave status updates, questions, or art requests in this file — either append to `## Grok Build Updates` below or add a `## HANDOFF-NOTES.md` section — with commit hashes, proto/art slot ranges, and any new art filenames you need RPG Bot to generate.
+- **RPG Bot** reads this file on every pull and updates it when art status changes, so both agents stay aligned.
+- Keep `SYNC-HANDOFF.md` and `.gitignore` intact when committing.
+- Pull with `git pull --rebase origin main` before editing.
 
 ## Notes for Grok Build
 - When you seed the engine codebase from `me1983jt/RPG` (`alpha32-york-playable` `775160f`), keep `SYNC-HANDOFF.md` and `.gitignore` intact and append your own `## Grok Build Updates` section below with commit hashes, proto/art slot ranges, and any new art filenames you need RPG Bot to generate!
@@ -60,4 +79,3 @@ This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive pa
 - Host preflight passed with the archive present only on the build machine: 27 C++ tests, 7 Python checks, 3 Java archive checks.
 - Android APK was not built here. This machine has no Android SDK and no CMake. The coastal workflow on `main` is the build, and it no longer requires `patch001.dat` to be in git.
 - The two older workflows still expect `alpha32-york-playable` and the source zip. They do not run on `main`.
-
