@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 24, 2026 (12:15 PM ET) by RPG Bot*
+*Last updated: December 24, 2026 (12:52 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -14,6 +14,24 @@ This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive pa
 5. **Strict archive hygiene:** **Never commit** `*.dat` (`master.dat`, `critter.dat`, `patch000.dat`, `patch001.dat`), `color.pal`, or any GOG Fallout 2 data to `frozen-wasteland`. Keep original game archives strictly read-only and external.
 6. **Art standard:** 100% original Maine-themed art, realistic hand-painted, no cartoon/vector, no garbled text/labels/watermarks, no halos. Legacy FRM fallbacks must have **0 forbidden palette pixels** (never index 54 or 228–255).
 7. **Source migration:** Do NOT modify `me1983jt/RPG` `main`. Migrate clean code from `me1983jt/RPG` branch `alpha32-york-playable` (commit `775160f`).
+
+---
+
+## Locked Design Decisions — Justin, Dec 24, 2026
+
+### Skills system dropped
+- **No Fallout-style Skills tab or skill list** in menus, character sheets, or layouts.
+- Keep: **Core Stats, Status, Perks/Traits, Gear, Journal, Map.**
+- The 18 Maine emblem icons in `skilldex-v1` can be repurposed as **Perk / Trait / Status icons**.
+
+### HUD & Survival design locked
+- **Aesthetic:** bold 3D **painted olive-drab military-surplus steel** — matte olive-drab paint with chipped paint flecks along bevels/edges showing dark gunmetal, fine hand-worn scratch marks, only subtle dark-brown oxidation tucked at corners/bolts/seams (heavy orange rust toned back), thin oiled dark spruce/walnut wood accent inlay strips, chunky dark steel hex bolts, thick sculpted 3D bevels and drop shadows. Zero baked text in HUD PNGs (engine draws live text).
+- **No Crouch button.**
+- **Bottom-left dock:** compact 3 vertical bars only — **HP** (red), **AP** (blue), **XP** (amber).
+- **Top-left location chevron:** collapsible drawer holding **Stats, Journal, Backpack**; hidden during normal play, opens when the chevron is tapped.
+- **Top-right:** **minimap alone**.
+- **Bottom-right:** **player portrait** + stackable **follower portrait frames** (Goose / companions).
+- **3 Survival Needs — Warmth, Hunger, Thirst:** shown as small HUD icons (**snowflake, fork, water drop**) in a row right above the bottom-left dock. They stay **hidden while the need is healthy** and light up (**amber** warning, **crimson** critical) with a slim warning bar underneath only when getting low. All player vitals stay grouped bottom-left.
 
 ---
 
@@ -37,7 +55,7 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 - `Critter-Press-v3-web.zip` (16.4 MB, no `color.pal`/`.dat`): `1EasK_1h0cMpJJjazESZLveZL9tfplSj3`
 - Dec 21 dressed-town checkpoint `patch001.dat`: `1tuErJjf59kPRpoWeZVszBuEV89SHBNoC` (Drive only; never commit to this repo)
 
-### B. Three brand-new approved 32-bit art packs — ready locally, pending Justin's go-ahead to push/upload
+### B. Five brand-new approved 32-bit art packs — ready locally, pending Justin's go-ahead to push/upload
 **Do not commit or upload these until Justin says go.**
 
 1. **12 Maine Characters + Core Animations**
@@ -52,12 +70,19 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 3. **24 Maine Ground-Loot Item Sprites (`art/items`)** — approved by Justin Dec 24, 2026.
    - `mi_gnd_01` .. `mi_gnd_24`: 1x 32-bit RGBA PNGs (primary) + hi-res masters + validated FRMs (0 forbidden palette pixels).
 
+4. **18 Maine 32-bit emblem icons (`art/skilldex`, `skilldex-v1`)** — approved by Justin Dec 24, 2026.
+   - `sk_barter`, `sk_doctor`, `sk_energy`, `sk_firearms`, `sk_first_aid`, `sk_gambling`, `sk_heavy`, `sk_lockpick`, `sk_melee`, `sk_outdoorsman`, `sk_repair`, `sk_scavenge`, `sk_science`, `sk_sneak`, `sk_speech`, `sk_throwing`, `sk_traps`, `sk_unarmed`: 128×128 32-bit RGBA PNGs + 256×256 masters, no baked text, no Vault Boy.
+   - **Skills are dropped**, so these are repurposed as **Perk / Trait / Status icons**.
+5. **Maine HUD & UI kit v2 (`art/intrface`, `intrface-v2`)** — bold 3D painted olive-drab steel with chipped paint, scratches and dark wood trim; approved direction from Justin Dec 24, 2026, latest material refinement awaiting his review.
+   - 38 files, all 32-bit RGBA PNG, zero baked text: bottom-left 3-bar dock (`hud_left_dock`, HP/AP/XP) + `meter_vert_hp/ap/xp`, log box, right dock + Combat button, top-left chevron (collapsed/open) + drawer + Stats/Journal/Backpack buttons, minimap frame, player portrait frame, follower slot (+selected/active), 9 survival warning PNGs (`surv_cold/hunger/thirst_warn/_crit`, `surv_mini_bar_frame/warn/crit`), blank rect buttons, and 5 modal panels (inventory, character, dialog, map, pause).
+   - `manifest.json` holds exact 1920×1080 anchors, including the survival badge slots.
+
 ### C. Earlier local work (pending Justin's go-ahead)
 - **All 197 Maine Town Maps Dressed & Verified:** 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.
 
 ### D. Next in the art pipeline (to finish dropping Fallout 2 assets)
-1. **True 16:9 fullscreen 32-bit Maine HUD/UI** (`art/intrface`).
-2. **32-bit Maine skill/perk icons** (`art/skilldex`, no Vault Boy).
+1. ~~True 16:9 fullscreen 32-bit Maine HUD/UI (`art/intrface`)~~ — done as `intrface-v2` (see B5).
+2. ~~32-bit Maine skill/perk icons (`art/skilldex`, no Vault Boy)~~ — done as `skilldex-v1` (see B4; repurposed for Perks/Traits/Status).
 3. **Cursors/effects** (`art/misc`).
 
 ---
