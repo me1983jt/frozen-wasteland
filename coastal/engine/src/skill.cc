@@ -547,6 +547,18 @@ char* skillGetName(int skill)
         static char name[] = "Medicine";
         return name;
     }
+    case SKILL_STEAL: {
+        static char name[] = "Theft";
+        return name;
+    }
+    case SKILL_TRAPS: {
+        static char name[] = "Traps";
+        return name;
+    }
+    case SKILL_SCIENCE: {
+        static char name[] = "Books";
+        return name;
+    }
     case SKILL_REPAIR: {
         static char name[] = "Repair";
         return name;
@@ -557,6 +569,10 @@ char* skillGetName(int skill)
     }
     case SKILL_BARTER: {
         static char name[] = "Trade";
+        return name;
+    }
+    case SKILL_GAMBLING: {
+        static char name[] = "Gambling";
         return name;
     }
     case SKILL_OUTDOORSMAN: {

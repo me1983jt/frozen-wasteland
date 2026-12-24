@@ -533,16 +533,12 @@ static bool mainePerkOffered(int perk)
     case PERK_FORTUNE_FINDER:
     case PERK_MENTAL_BLOCK:
     case PERK_SNAKEATER:
-    case PERK_MASTER_THIEF:
-    case PERK_PICKPOCKET:
     case PERK_SCROUNGER:
     case PERK_FLOWER_CHILD:
     case PERK_MYSTERIOUS_STRANGER:
     case PERK_CULT_OF_PERSONALITY:
-    case PERK_GAMBLER:
     case PERK_DEMOLITION_EXPERT:
     case PERK_KARMA_BEACON:
-    case PERK_THIEF:
     case PERK_GECKO_SKINNING:
     case PERK_POWERED_ARMOR:
     case PERK_JINXED:
