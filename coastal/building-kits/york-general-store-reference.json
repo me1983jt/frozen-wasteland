@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "york_general_store_reference",
+  "status": "partial_reference_not_placeable",
+  "reference": {
+    "map": "y1vill",
+    "map_id": 181,
+    "elevation": 0,
+    "roof_bounds_inclusive": [
+      57,
+      37,
+      67,
+      44
+    ],
+    "source": "coastal/engine/src/maine/york-roof.h",
+    "wall_art_candidates": [
+      395,
+      396,
+      248,
+      393,
+      394
+    ],
+    "door_art_candidate": 408
+  },
+  "kit": {
+    "wall_segments": null,
+    "floor_cells": null,
+    "roof_cells": null,
+    "doors": null,
+    "furniture": null,
+    "blocked_hexes": null,
+    "walkable_hexes": null
+  },
+  "requirements": [
+    "Extract exact native object anchors and orientations from map",
+    "Verify wall and doorway alignment",
+    "Use original or licensed assets for standalone export",
+    "Validate roof coverage and collision before placement"
+  ],
+  "export_allowed": false
+}

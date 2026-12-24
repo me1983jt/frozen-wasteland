@@ -1,0 +1,79 @@
+name: Build Alpha 32 York APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [alpha32-york-playable]
+    paths:
+      - 'build-inputs/maine-alpha32-york-delta.zip'
+      - '.github/workflows/maine-alpha32-york.yml'
+      - 'build-inputs/maine-ui-delta.zip'
+      - 'build-inputs/maine-york-main.cc'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Maine source
+        run: |
+          SOURCE=Maine-Alpha30-York-Build-Source.zip
+          echo '2cc75a3284d8ca20d313971ef7a0ddee021c3472ac98e7d89adacc52faac7325  Maine-Alpha30-York-Build-Source.zip' | sha256sum -c -
+          echo '211d918deac36556f5c8b0b4978871ad26a751b369f0ee6b4af492ccc8caeee9  build-inputs/maine-alpha32-york-delta.zip' | sha256sum -c -
+          test -f "$SOURCE"
+          echo "MAINE_VERSION=32" >> "$GITHUB_ENV"
+          unzip -q "$SOURCE" -d maine-source
+          unzip -oq build-inputs/maine-alpha32-york-delta.zip -d maine-source
+          echo 'aa3e26466d8cd2b6c93b1fe9eb0d201341c82e3f9405c46c4cd27d7a8da4aff4  build-inputs/maine-ui-delta.zip' | sha256sum -c -
+          unzip -oq build-inputs/maine-ui-delta.zip -d maine-source
+          cp build-inputs/MaineData.java maine-source/engine/os/android/app/src/main/java/com/alexbatalov/fallout2ce/MaineData.java
+          cp build-inputs/maine-touch-mouse.cc maine-source/engine/src/mouse.cc
+          cp build-inputs/maine-york-main.cc maine-source/engine/src/main.cc
+          test -f maine-source/CMakeLists.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Android tools
+        run: |
+          java -version
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+          "$SDKMANAGER" --version
+          "$SDKMANAGER" 'platforms;android-32' 'build-tools;32.0.0' 'ndk;23.1.7779620' 'cmake;3.22.1'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - name: Regression tests
+        working-directory: maine-source
+        run: |
+          cmake -S . -B build-tests -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build-tests --parallel 2
+          ctest --test-dir build-tests --output-on-failure
+      - name: Prepare dependencies
+        working-directory: maine-source
+        run: python3 tools/prepare-native.py "$RUNNER_TEMP/maine-deps" --fetch
+      - name: Build APK
+        working-directory: maine-source/engine/os/android
+        run: bash gradlew --no-daemon -PmaineDeps="$RUNNER_TEMP/maine-deps" assembleDebug
+      - name: Verify APK
+        run: |
+          APK=maine-source/engine/os/android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/32.0.0/apksigner" verify --verbose "$APK"
+          unzip -l "$APK" | grep 'lib/arm64-v8a/libfallout2-ce.so'
+          python3 - "$APK" <<'PY'
+          import sys
+          from zipfile import ZipFile
+          with ZipFile(sys.argv[1]) as apk:
+              assert any(b"bf2a9d8d5244dea52bdd66d8b761c8e1648899300c112b5b25e55a4278f0c160" in apk.read(name) for name in apk.namelist() if name.endswith(".dex"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Maine-Alpha-${{ env.MAINE_VERSION }}-APK
+          path: maine-source/engine/os/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

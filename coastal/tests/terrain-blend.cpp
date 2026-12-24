@@ -1,0 +1,4 @@
+#include "maine/floor-library.h"
+#include <cassert>
+#include <cstdio>
+int main(){using namespace maine::floor_library;int blended=0,coast=0,north=0;for(unsigned y=0;y<100;y++)for(unsigned x=0;x<100;x++){auto a=terrainBlend(0,2289,false,false,x,y,42,0,y*100+x);assert(a.first>=0&&a.first<600);assert(a.weight>=0&&a.weight<=256);blended+=a.second>=0;assert(terrainBlend(8,2289,true,false,x,y,42,0,y*100+x).second==-1);assert(terrainBlend(2,2289,false,true,x,y,42,0,y*100+x).second==(snowField(x,y,42)>150?variant(1,y*100+x ,2289):variant(4,0,18)));coast+=snowField(x,y,42)+regionalBias("oob1")>=190;north+=snowField(x,y,42)+regionalBias("gvlake")>=190;}assert(blended>0&&north>coast);assert(mixColor(0,32767,256)==32767);assert(mixColor(0,32767,0)==0);printf("10000 cells: %d blended; full snow coast %d north %d\n",blended,coast,north);}

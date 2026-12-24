@@ -1,0 +1,4 @@
+600 texture palette/mask and variant tests passed
+967 DAT entries, 69 areas, 217 entrances, 68 script/dialogue pairs validated
+265 candidate prototypes validated (registry test does not verify activation)
+Full engine compilation blocked: SDL.h unavailable

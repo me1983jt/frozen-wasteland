@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Critter Press">
+  <rect width="32" height="32" rx="7" fill="#12110e"/>
+  <path d="M16 4.5 27.5 10.5 16 16.5 4.5 10.5Z" fill="#e6dcc4"/>
+  <path d="M4.5 10.5 16 16.5v11L4.5 21.5Z" fill="#6d7a52"/>
+  <path d="M27.5 10.5 16 16.5v11l11.5-6Z" fill="#c4962e"/>
+  <path d="M11.2 7.6h2.2v2.4h-2.2zM18.6 7.6h2.2v2.4h-2.2z" fill="#e2b340"/>
+  <path d="M12.6 9.2h6.8v4.2h-6.8z" fill="#e2b340"/>
+  <path d="M13.6 10.4h1.5v1.5h-1.5zM16.9 10.4h1.5v1.5h-1.5z" fill="#12110e"/>
+</svg>

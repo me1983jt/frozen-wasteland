@@ -1,0 +1,38 @@
+y1vill objects 1378 types {2: 110, 5: 710, 3: 558} exit destinations {(-2, 0): 5, (182, 0): 5}
+y2beach objects 1346 types {2: 113, 5: 715, 3: 518} exit destinations {(183, 0): 5, (181, 0): 5, (-2, 0): 5}
+y3rtext objects 1327 types {2: 112, 5: 715, 3: 500} exit destinations {(182, 0): 5, (184, 0): 5, (-2, 0): 5}
+y4cape objects 1341 types {2: 120, 5: 715, 3: 506} exit destinations {(185, 0): 5, (183, 0): 5, (-2, 0): 5}
+y5out objects 1317 types {2: 124, 5: 710, 3: 483} exit destinations {(184, 0): 5, (-2, 0): 5}
+k1yard objects 1112 types {2: 43, 5: 722, 3: 347} exit destinations {(-2, 0): 5, (205, 0): 5, (207, 0): 3, (208, 0): 3, (209, 0): 3, (210, 0): 3}
+k2town objects 1047 types {2: 37, 5: 722, 3: 288} exit destinations {(206, 0): 5, (204, 0): 5, (211, 0): 3, (212, 0): 3, (213, 0): 3, (214, 0): 3}
+k3rtext objects 987 types {2: 34, 5: 717, 3: 236} exit destinations {(215, 0): 3, (216, 0): 3, (217, 0): 3, (218, 0): 3, (205, 0): 5}
+p1port objects 1112 types {2: 43, 5: 722, 3: 347} exit destinations {(-2, 0): 5, (220, 0): 5, (223, 0): 3, (224, 0): 3, (225, 0): 3, (226, 0): 3}
+p2cong objects 1112 types {2: 43, 5: 722, 3: 347} exit destinations {(221, 0): 5, (219, 0): 5, (227, 0): 3, (228, 0): 3, (229, 0): 3, (230, 0): 3}
+p3west objects 1047 types {2: 37, 5: 722, 3: 288} exit destinations {(222, 0): 5, (220, 0): 5, (231, 0): 3, (232, 0): 3, (233, 0): 3, (234, 0): 3}
+p4east objects 1042 types {2: 37, 5: 717, 3: 288} exit destinations {(221, 0): 5, (235, 0): 3, (236, 0): 3, (237, 0): 3, (238, 0): 3}
+bid1 objects 1029 types {2: 39, 5: 722, 3: 268} exit destinations {(-2, 0): 5, (294, 0): 5, (295, 0): 3, (296, 0): 3, (297, 0): 3, (298, 0): 3}
+bid2 objects 1043 types {2: 38, 5: 717, 3: 288} exit destinations {(293, 0): 5, (299, 0): 3, (300, 0): 3, (301, 0): 3, (302, 0): 3}
+wells1 objects 1024 types {2: 39, 5: 717, 3: 268} exit destinations {(-2, 0): 5, (337, 0): 3, (338, 0): 3, (339, 0): 3, (340, 0): 3}
+og1 objects 1106 types {2: 42, 5: 717, 3: 347} exit destinations {(-2, 0): 5, (240, 0): 3, (241, 0): 3, (242, 0): 3, (243, 0): 3}
+oob1 objects 1346 types {2: 113, 5: 715, 3: 518} exit destinations {(347, 0): 5, (-2, 0): 10}
+oob2 objects 1317 types {2: 124, 5: 710, 3: 483} exit destinations {(346, 0): 5, (-2, 0): 5}
+harmst objects 865 types {3: 132, 2: 16, 5: 717} exit destinations {(-2, 0): 5, (245, 0): 3, (246, 0): 3, (247, 0): 3, (248, 0): 3}
+wa1dt objects 870 types {3: 132, 2: 16, 5: 722} exit destinations {(-2, 0): 5, (250, 0): 5, (252, 0): 3, (253, 0): 3, (254, 0): 3, (255, 0): 3}
+wa2ind objects 870 types {3: 132, 2: 16, 5: 722} exit destinations {(251, 0): 5, (249, 0): 5, (256, 0): 3, (257, 0): 3, (258, 0): 3, (259, 0): 3}
+wa3res objects 865 types {3: 132, 2: 16, 5: 717} exit destinations {(250, 0): 5, (260, 0): 3, (261, 0): 3, (262, 0): 3, (263, 0): 3}
+sk1dt objects 870 types {3: 132, 2: 16, 5: 722} exit destinations {(-2, 0): 5, (265, 0): 5, (266, 0): 3, (267, 0): 3, (268, 0): 3, (269, 0): 3}
+sk2riv objects 824 types {3: 95, 2: 15, 5: 714} exit destinations {(264, 0): 5, (270, 0): 3, (271, 0): 3, (272, 0): 3}
+lew1 objects 870 types {3: 132, 2: 16, 5: 722} exit destinations {(-2, 0): 5, (274, 0): 5, (277, 0): 3, (278, 0): 3, (279, 0): 3, (280, 0): 3}
+lew2 objects 870 types {3: 132, 2: 16, 5: 722} exit destinations {(275, 0): 5, (273, 0): 5, (281, 0): 3, (282, 0): 3, (283, 0): 3, (284, 0): 3}
+aub1 objects 870 types {3: 132, 2: 16, 5: 722} exit destinations {(276, 0): 5, (274, 0): 5, (285, 0): 3, (286, 0): 3, (287, 0): 3, (288, 0): 3}
+aub2 objects 865 types {3: 132, 2: 16, 5: 717} exit destinations {(275, 0): 5, (289, 0): 3, (290, 0): 3, (291, 0): 3, (292, 0): 3}
+aug1 objects 865 types {3: 132, 2: 16, 5: 717} exit destinations {(-2, 0): 5, (342, 0): 3, (343, 0): 3, (344, 0): 3, (345, 0): 3}
+fk1 objects 870 types {3: 132, 2: 16, 5: 722} exit destinations {(-2, 0): 5, (304, 0): 5, (307, 0): 3, (308, 0): 3, (309, 0): 3, (310, 0): 3}
+fk2 objects 829 types {3: 95, 2: 15, 5: 719} exit destinations {(305, 0): 5, (303, 0): 5, (311, 0): 3, (312, 0): 3, (313, 0): 3}
+fk3 objects 796 types {3: 66, 2: 14, 5: 716} exit destinations {(306, 0): 5, (304, 0): 5, (314, 0): 3, (315, 0): 3}
+fk4 objects 824 types {3: 95, 2: 15, 5: 714} exit destinations {(305, 0): 5, (316, 0): 3, (317, 0): 3, (318, 0): 3}
+gvcross objects 870 types {3: 132, 2: 16, 5: 722} exit destinations {(-2, 0): 5, (320, 0): 5, (323, 0): 3, (324, 0): 3, (325, 0): 3, (326, 0): 3}
+gvlake objects 829 types {3: 95, 2: 15, 5: 719} exit destinations {(321, 0): 5, (319, 0): 5, (327, 0): 3, (328, 0): 3, (329, 0): 3}
+gvlily objects 824 types {3: 95, 2: 15, 5: 714} exit destinations {(321, 0): 5, (333, 0): 3, (334, 0): 3, (335, 0): 3}
+gvwest objects 829 types {3: 95, 2: 15, 5: 719} exit destinations {(322, 0): 5, (320, 0): 5, (330, 0): 3, (331, 0): 3, (332, 0): 3}
+Parsed 37 of 37

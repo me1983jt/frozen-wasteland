@@ -1,0 +1,17 @@
+#pragma once
+#include "world.h"
+#include <sstream>
+#include <iomanip>
+namespace maine {
+inline void save(std::ostream& o,const World& w){
+ o<<"MAINE 1\n"; auto n=[&](auto x){o<<x<<' ';}; auto arr=[&](const auto& a){for(auto x:a)n(x);}; auto strings=[&](const auto& a){n(a.size());for(auto& x:a)o<<std::quoted(x)<<' ';}; auto ints=[&](const auto& a){n(a.size());arr(a);};
+ arr(w.player.special);n(w.player.background);n(w.player.level);arr(w.player.ranks);auto& q=w.player.quest;n(int(q.stage));n(q.clues);n(q.reputation);arr(q.practice);arr(q.pending);n(q.used);
+ for(int x:{w.hour,w.day,w.location,w.hunger,w.thirst,w.fatigue,w.cold,w.illness,w.injury,w.warmth,w.wear,w.money,int(w.passage),int(w.harmony),int(w.hardcore),int(w.modernUI),w.survivalRate,w.weather})n(x);
+ arr(w.reputation);arr(w.stock);arr(w.currency);arr(w.practice);arr(w.training);arr(w.experience);n(w.rng);n(w.vehicles.size());for(auto& v:w.vehicles)for(int x:{v.type,v.fuel,v.condition,v.cargo,v.upgrades})n(x);n(w.npcs.size());for(auto& p:w.npcs){n(p.faction);n(p.trust);n(p.home);n(p.companion);strings(p.memories);}ints(w.discovered);ints(w.houses);ints(w.businesses);n(w.rentals.size());for(auto [k,v]:w.rentals){n(k);n(v);}strings(w.flags);o<<"\nEND\n";if(!o)throw std::runtime_error("save write");
+}
+inline World load(std::istream& i){
+ auto fail=[](){throw std::runtime_error("invalid Maine save");}; auto read=[&](auto& x){if(!(i>>x))fail();};auto arr=[&](auto& a){for(auto& x:a)read(x);};auto count=[&](){int x;read(x);if(x<0||x>10000)fail();return x;};auto strings=[&](auto& a){for(int k=count();k--;){std::string s;if(!(i>>std::quoted(s))||s.size()>4096)fail();a.insert(s);}};auto ints=[&](auto& a){a.clear();for(int k=count();k--;){int x;read(x);a.insert(x);}};
+ std::string magic;int version;read(magic);read(version);if(magic!="MAINE"||version!=1)fail();std::array<int,7>s;arr(s);int b,l;read(b);read(l);std::array<int,12>r;arr(r);if(l<1||l>50||std::any_of(r.begin(),r.end(),[](int x){return x<0||x>5;})||std::count_if(r.begin(),r.end(),[](int x){return x>0;})>3)fail();auto p=std::find_if(r.begin(),r.end(),[](int x){return x>0;});if(p==r.end())fail();World w(Character(s,b,int(p-r.begin())));w.player.level=l;w.player.ranks=r;auto& q=w.player.quest;int stage;read(stage);if(stage<0||stage>3)fail();q.stage=Stage(stage);read(q.clues);read(q.reputation);arr(q.practice);arr(q.pending);read(q.used);
+ for(int* x:{&w.hour,&w.day,&w.location,&w.hunger,&w.thirst,&w.fatigue,&w.cold,&w.illness,&w.injury,&w.warmth,&w.wear,&w.money}){read(*x);}read(w.passage);read(w.harmony);read(w.hardcore);read(w.modernUI);read(w.survivalRate);read(w.weather);if(w.hour<0||w.hour>23||w.day<0||w.location<0||w.location>4||w.weather<0||w.weather>3||w.survivalRate<0||w.survivalRate>10)fail();arr(w.reputation);arr(w.stock);arr(w.currency);arr(w.practice);arr(w.training);arr(w.experience);read(w.rng);for(int k=count();k--;){Vehicle v;for(int* x:{&v.type,&v.fuel,&v.condition,&v.cargo,&v.upgrades})read(*x);if(v.type<0||v.type>3||v.fuel<0||v.condition<0||v.cargo<0||v.upgrades<0||v.upgrades>100)fail();w.vehicles.push_back(v);}w.npcs.clear();for(int k=count();k--;){NPC p;read(p.faction);read(p.trust);read(p.home);read(p.companion);strings(p.memories);w.npcs.push_back(p);}ints(w.discovered);ints(w.houses);ints(w.businesses);w.rentals.clear();for(int k=count();k--;){int a,b;read(a);read(b);w.rentals.emplace(a,b);}strings(w.flags);read(magic);if(magic!="END")fail();return w;
+}
+}

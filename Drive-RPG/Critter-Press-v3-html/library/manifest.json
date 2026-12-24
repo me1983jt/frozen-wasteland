@@ -1,0 +1,52 @@
+{
+  "characters": [
+    {
+      "id": "hmmmetl",
+      "title": "Male metal",
+      "sheets": [
+        {
+          "code": "AA",
+          "file": "/library/hmmmetl/aa.png",
+          "meta": "/library/hmmmetl/aa.json"
+        },
+        {
+          "code": "AB",
+          "file": "/library/hmmmetl/ab.png",
+          "meta": "/library/hmmmetl/ab.json"
+        }
+      ]
+    },
+    {
+      "id": "hmflan",
+      "title": "Male flannel",
+      "sheets": [
+        {
+          "code": "AA",
+          "file": "/library/hmflan/aa.png",
+          "meta": "/library/hmflan/aa.json"
+        },
+        {
+          "code": "AB",
+          "file": "/library/hmflan/ab.png",
+          "meta": "/library/hmflan/ab.json"
+        }
+      ]
+    },
+    {
+      "id": "hfflan",
+      "title": "Female flannel",
+      "sheets": [
+        {
+          "code": "AA",
+          "file": "/library/hfflan/aa.png",
+          "meta": "/library/hfflan/aa.json"
+        },
+        {
+          "code": "AB",
+          "file": "/library/hfflan/ab.png",
+          "meta": "/library/hfflan/ab.json"
+        }
+      ]
+    }
+  ]
+}

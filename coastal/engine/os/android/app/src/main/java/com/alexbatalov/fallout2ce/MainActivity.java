@@ -1,0 +1,21 @@
+package com.alexbatalov.fallout2ce;
+
+import android.view.KeyEvent;
+import org.libsdl.app.SDLActivity;
+
+public class MainActivity extends SDLActivity {
+    @Override public void onBackPressed() {
+        if (!isFinishing()) {
+            onNativeKeyDown(KeyEvent.KEYCODE_ESCAPE);
+            onNativeKeyUp(KeyEvent.KEYCODE_ESCAPE);
+        }
+    }
+    @Override protected void onDestroy() {
+        super.onDestroy();
+        // Original CE behavior: release native resources via exit handlers.
+        System.exit(0);
+    }
+    @Override protected String[] getLibraries() {
+        return new String[]{"fallout2-ce"};
+    }
+}

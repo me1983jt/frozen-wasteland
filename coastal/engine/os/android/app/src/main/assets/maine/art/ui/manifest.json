@@ -1,0 +1,804 @@
+{
+  "format": "RGBA8, row-major top-down, straight alpha, 2x logical dimensions",
+  "slice_insets_order": "left, top, right, bottom",
+  "assets": {
+    "field-skills.rgba": {
+      "logical": [
+        414,
+        282
+      ],
+      "physical": [
+        828,
+        564
+      ],
+      "bytes": 1867968,
+      "sha256": "a71a4ea8ff0ca015e93f09b449be59b4ea0c17904114497d5e350b604dcecfef"
+    },
+    "main-menu.rgba": {
+      "logical": [
+        640,
+        480
+      ],
+      "physical": [
+        1280,
+        960
+      ],
+      "bytes": 4915200,
+      "sha256": "092b4b5949b3b3f391dd4304184dd1ddfd0dc3228713e67d0d721871dce3fee7"
+    },
+    "panels/window.rgba": {
+      "logical": [
+        320,
+        210
+      ],
+      "physical": [
+        640,
+        420
+      ],
+      "bytes": 1075200,
+      "sha256": "539cdce37efabd5f3b77bbade80712366fded59ef4df60f9674a1ecf890ba977",
+      "slice_insets_logical": [
+        19,
+        17,
+        19,
+        17
+      ]
+    },
+    "panels/modal.rgba": {
+      "logical": [
+        260,
+        136
+      ],
+      "physical": [
+        520,
+        272
+      ],
+      "bytes": 565760,
+      "sha256": "25332b24562c5b676615f877fc845bd40e19620ca7af73e2421e718e51e58b56",
+      "slice_insets_logical": [
+        16,
+        10,
+        16,
+        10
+      ]
+    },
+    "panels/vitals.rgba": {
+      "logical": [
+        150,
+        74
+      ],
+      "physical": [
+        300,
+        148
+      ],
+      "bytes": 177600,
+      "sha256": "a55f90142bfef8672a1da63999f92faaf579a8ce22a32d321b3c4c268d8491a1",
+      "slice_insets_logical": [
+        14,
+        10,
+        14,
+        10
+      ]
+    },
+    "panels/activity-log.rgba": {
+      "logical": [
+        200,
+        60
+      ],
+      "physical": [
+        400,
+        120
+      ],
+      "bytes": 192000,
+      "sha256": "0a2d5132872ab2d4216c56507048f631373f31d760842d901956c6531edd4e5a",
+      "slice_insets_logical": [
+        19,
+        9,
+        19,
+        9
+      ]
+    },
+    "panels/equipment.rgba": {
+      "logical": [
+        76,
+        54
+      ],
+      "physical": [
+        152,
+        108
+      ],
+      "bytes": 65664,
+      "sha256": "d8abfc7d689814fd97accbea5d138ded74fbe6118335e5b7693ed6f19b78be89",
+      "slice_insets_logical": [
+        10,
+        8,
+        10,
+        8
+      ]
+    },
+    "panels/context-action.rgba": {
+      "logical": [
+        72,
+        54
+      ],
+      "physical": [
+        144,
+        108
+      ],
+      "bytes": 62208,
+      "sha256": "9fd90ed3a6c9df48d1308536098868aad589c5f1ffbf9f17d74c65c516213c62",
+      "slice_insets_logical": [
+        10,
+        8,
+        10,
+        8
+      ]
+    },
+    "panels/conditions.rgba": {
+      "logical": [
+        80,
+        52
+      ],
+      "physical": [
+        160,
+        104
+      ],
+      "bytes": 66560,
+      "sha256": "9fce4d0f6f5ffd13aae789973b2b191b23c2f50f117bc8ef6bd95df91a8351a5",
+      "slice_insets_logical": [
+        10,
+        8,
+        10,
+        8
+      ]
+    },
+    "panels/minimap.rgba": {
+      "logical": [
+        125,
+        106
+      ],
+      "physical": [
+        250,
+        212
+      ],
+      "bytes": 212000,
+      "sha256": "9cff26d4782e2832020564b42085910bb467e6163aa378c66c7dc0e87d18bf4c",
+      "slice_insets_logical": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "panels/companion.rgba": {
+      "logical": [
+        64,
+        66
+      ],
+      "physical": [
+        128,
+        132
+      ],
+      "bytes": 67584,
+      "sha256": "d164f3f4974baeb08de1ff8bf577daaaa41dccde0ebc10fa06ec2e0e32597667",
+      "slice_insets_logical": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "panels/inset.rgba": {
+      "logical": [
+        112,
+        56
+      ],
+      "physical": [
+        224,
+        112
+      ],
+      "bytes": 100352,
+      "sha256": "b4d652af126eb1b9a72727c8ebd0ee6c8b2bddf4e1e49d5d7681900e8280ba7a",
+      "slice_insets_logical": [
+        12,
+        8,
+        12,
+        8
+      ]
+    },
+    "controls/normal.rgba": {
+      "logical": [
+        160,
+        40
+      ],
+      "physical": [
+        320,
+        80
+      ],
+      "bytes": 102400,
+      "sha256": "867599c90e52e276cfd960433b1ab3233de4b1e2cd8f3109074007ff3a1e8ae9",
+      "slice_insets_logical": [
+        18,
+        8,
+        18,
+        8
+      ]
+    },
+    "controls/icon-normal.rgba": {
+      "logical": [
+        36,
+        36
+      ],
+      "physical": [
+        72,
+        72
+      ],
+      "bytes": 20736,
+      "sha256": "34c1e6aa8d2349459dfd8e1b8bf3c31b51a8e4bdc84adf8bed84748b294cc96a",
+      "slice_insets_logical": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "controls/pressed.rgba": {
+      "logical": [
+        160,
+        40
+      ],
+      "physical": [
+        320,
+        80
+      ],
+      "bytes": 102400,
+      "sha256": "1ef0f38770f3f77fcd925cc287c86d2dbc070706dd67960a56d6174f22330106",
+      "slice_insets_logical": [
+        18,
+        8,
+        18,
+        8
+      ]
+    },
+    "controls/icon-pressed.rgba": {
+      "logical": [
+        36,
+        36
+      ],
+      "physical": [
+        72,
+        72
+      ],
+      "bytes": 20736,
+      "sha256": "7c08f1c2e1f3a76013e4e896fb345e0b115df993f58a45f9414fcaeba7c3e764",
+      "slice_insets_logical": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "controls/selected.rgba": {
+      "logical": [
+        160,
+        40
+      ],
+      "physical": [
+        320,
+        80
+      ],
+      "bytes": 102400,
+      "sha256": "863815318f490b9c163f18ab227b323fd418e136d685d407fab36cd389ec02b1",
+      "slice_insets_logical": [
+        18,
+        8,
+        18,
+        8
+      ]
+    },
+    "controls/icon-selected.rgba": {
+      "logical": [
+        36,
+        36
+      ],
+      "physical": [
+        72,
+        72
+      ],
+      "bytes": 20736,
+      "sha256": "395570517bacfb95292332a07b465e4f0f8d6d11bd270ddcbff2f586093b4073",
+      "slice_insets_logical": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "controls/disabled.rgba": {
+      "logical": [
+        160,
+        40
+      ],
+      "physical": [
+        320,
+        80
+      ],
+      "bytes": 102400,
+      "sha256": "d1454dcee6078ad0a5fb67bb0d1937489337a2fc44d7333c491e3b8712eb32f6",
+      "slice_insets_logical": [
+        18,
+        8,
+        18,
+        8
+      ]
+    },
+    "controls/icon-disabled.rgba": {
+      "logical": [
+        36,
+        36
+      ],
+      "physical": [
+        72,
+        72
+      ],
+      "bytes": 20736,
+      "sha256": "98bdeefee0cebf6b7a04e1227b28f891135e4f9be98887cf612dd41ef2b27873",
+      "slice_insets_logical": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "meters/health.rgba": {
+      "logical": [
+        128,
+        12
+      ],
+      "physical": [
+        256,
+        24
+      ],
+      "bytes": 24576,
+      "sha256": "243bff7ef1d225eea3376917a9ebd723087b52294dfe9fbcec5b157e136d427a",
+      "slice_insets_logical": [
+        5,
+        3,
+        5,
+        3
+      ]
+    },
+    "meters/action.rgba": {
+      "logical": [
+        128,
+        12
+      ],
+      "physical": [
+        256,
+        24
+      ],
+      "bytes": 24576,
+      "sha256": "a38e3ebfc9c4c2e0c516ddfc5bfdf47f96e8b87000a9421607ab8f56bfcd02ef",
+      "slice_insets_logical": [
+        5,
+        3,
+        5,
+        3
+      ]
+    },
+    "meters/experience.rgba": {
+      "logical": [
+        128,
+        12
+      ],
+      "physical": [
+        256,
+        24
+      ],
+      "bytes": 24576,
+      "sha256": "8fd58ba99af18e7394bae72aae90b53ea77435e0ec908d4ea14808c993b54398",
+      "slice_insets_logical": [
+        5,
+        3,
+        5,
+        3
+      ]
+    },
+    "meters/empty.rgba": {
+      "logical": [
+        128,
+        12
+      ],
+      "physical": [
+        256,
+        24
+      ],
+      "bytes": 24576,
+      "sha256": "c733b45255fc59b465accf7c4d479a9d7022dab575f62d598bacfd4ca9b63418",
+      "slice_insets_logical": [
+        5,
+        3,
+        5,
+        3
+      ]
+    },
+    "icons/close.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "9b9f6dd06a9b63170ad8e57d6afbb076c01ec90999672bb492cd8140f01fdbb4"
+    },
+    "icons/accept.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "8f9820aaec16ccd6860076908745c703f5896e3d779997abf1aa53cf8734fa72"
+    },
+    "icons/back.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "659c2bca484b4dd3cc47420685391660b15a29c4baa7cef0aa62072b86a4f952"
+    },
+    "icons/forward.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "e92d6300e462b0668f599eeaae65339b4095fc1976644ff0ffe6801b33b22da1"
+    },
+    "icons/up.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "da0a6dd7c58e614c5ecb1937ff5c250e48a2615c22ad2d86f92ef4f2301686b8"
+    },
+    "icons/down.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "6dd476ce2193477b8930816bfcec01f484b8dadc84ad74a6e32d2c1768c1057b"
+    },
+    "icons/plus.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "625a985b98072da9e9cb156d0b780f5cf139da370630a365c8bd47a007ec037e"
+    },
+    "icons/minus.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "b83344f3fa08d36afa550dc1c342fb8a9d01bd74fd7cb8cc986136690919e97d"
+    },
+    "icons/menu.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "537d9e23c0cb1ae57123c9843f646ebd0784cc03f57d1099b3ead9715b4b1e7d"
+    },
+    "icons/health.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "f65f00a5dbec21c3925744afab117d71a8014797de9d15e9f44ccdb23d1b67e3"
+    },
+    "icons/action.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "5f2d6906e43b3fa0d270be8ed22403aa1f4f03d2fef524af635669469b9c975c"
+    },
+    "icons/experience.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "3fd91475b47c711a479ffc88b12bae6afa7a601fd0b7b893ec6f375d0d76c90c"
+    },
+    "icons/inventory.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "481ff1bcfc12bb3d029f919b040239bf4e01f596589f1656be2bedb5160325be"
+    },
+    "icons/equipment.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "1566854db952db8a70ae3b24f4e04d09dc8c786184389f6a51bff7ccd3ce049e"
+    },
+    "icons/skills.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "06fb735cf19692b4c2090db0dfba8395af5f46445b0af65e18142708ddd11982"
+    },
+    "icons/record.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "03947a5a485c89b9db1ef8e7b96b88a0a96351faf2b3e6c31c3f327a2cbd5e2b"
+    },
+    "icons/journal.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "2ba2ab8a00c34812d0ea409b74eae42d13db5e6ca9f37646e6805ce4cccfef2b"
+    },
+    "icons/dialogue.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "3d4199afa51463212241654287ba8c6fddff6bc5683b9d9aa238b50d03a247d1"
+    },
+    "icons/trade.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "6cdc53899036d3b16fb87f65cd47a3598a9e5f9f05b7a2dd90043ad8b6849483"
+    },
+    "icons/companion.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "1e52d83e9bdb75beaa63765ff54f2fcc21068ef2492b8dbe09c867c52c12f274"
+    },
+    "icons/local-map.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "5153b4b9939b358fc0e7c1587a69c88d6795e47d9f38f2db0b29c5d989465382"
+    },
+    "icons/world-map.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "096032d431f20da0977f681cc9a420f7cf06430f68f0e40df37f80892a4fba7d"
+    },
+    "icons/marker.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "a4c1d395e85f8a791af2d54235144b8fd4cd3a238a8501a5e08f87bd957f5991"
+    },
+    "icons/save.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "7a7fd0968314d1032cb01c8c662ad04ee8e9ae23cef9f53e23a717caaae0504d"
+    },
+    "icons/load.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "456b6df98fa91e2d27e3fa5be04c9b5cb459175b9b014c0c1a12cae644c7bf61"
+    },
+    "icons/settings.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "abc7cad78048659644d81f8ecb62907bd843dca3dca9238518ac65b77c2775b6"
+    },
+    "icons/warning.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "a30b1a83c54b0cb0cc3e7888374c4b2ccd92ab32c8cb08a8da11074c0f54818b"
+    },
+    "icons/clock.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "026ae60c439acf452375def206e3f056cbf21f3ecdf39278ca6e834a08b59188"
+    },
+    "icons/temperature.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "1dbc62d0c03222b1d922041ddab2a0834fd4c611c01821157df04530dc637b74"
+    },
+    "icons/target.rgba": {
+      "logical": [
+        24,
+        24
+      ],
+      "physical": [
+        48,
+        48
+      ],
+      "bytes": 9216,
+      "sha256": "847e0e0db0f95222c68d65613b9fcbc7cdb655b6da8490b23fc987fd1c21344c"
+    },
+    "panels/wood-heading.rgba": {
+      "logical": [
+        160,
+        32
+      ],
+      "physical": [
+        320,
+        64
+      ],
+      "bytes": 81920,
+      "sha256": "b42fdd329010b3cac8165ebb140f9775e18b4e277782bd8a71447baa4ecd00bb",
+      "slice_insets_logical": [
+        16,
+        6,
+        16,
+        6
+      ]
+    }
+  }
+}

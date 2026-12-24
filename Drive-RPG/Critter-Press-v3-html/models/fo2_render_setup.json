@@ -1,0 +1,110 @@
+{
+ "note": "Fallout 2 iso render setup exported from the Blender pipeline (civlib.setup_scene), glTF Y-up coords",
+ "ppm": 35,
+ "ss": 8,
+ "sprite_w": 56,
+ "sprite_h": 88,
+ "res": [
+  448,
+  704
+ ],
+ "ortho_height": 2.5142858028411865,
+ "cam_pos": [
+  -0.014285714365541935,
+  9.38403606414795,
+  18.064172744750977
+ ],
+ "cam_forward": [
+  0.0,
+  -0.428935170173645,
+  -0.9033352732658386
+ ],
+ "cam_up": [
+  0.0,
+  0.9033352732658386,
+  -0.428935170173645
+ ],
+ "anchor_px": [
+  228.0000114440918,
+  555.9999837875366
+ ],
+ "elev_deg": 25.4,
+ "dir_names": [
+  "NE",
+  "E",
+  "SE",
+  "SW",
+  "W",
+  "NW"
+ ],
+ "dir_yaw_deg": [
+  150,
+  90,
+  30,
+  -30,
+  270,
+  210
+ ],
+ "key": {
+  "dir": [
+   0.5009777545928955,
+   -0.8115841746330261,
+   -0.3005867302417755
+  ],
+  "energy": 3.799999952316284,
+  "angle_deg": 8
+ },
+ "fill": {
+  "dir": [
+   -0.5170878171920776,
+   -0.36196112632751465,
+   -0.7756316065788269
+  ],
+  "energy": 1.100000023841858,
+  "angle_deg": 40
+ },
+ "world": {
+  "color": [
+   0.42,
+   0.42,
+   0.4
+  ],
+  "strength": 0.55
+ },
+ "shadow_sun": {
+  "dir": [
+   0.22007682919502258,
+   -0.9703397154808044,
+   -0.10003522038459778
+  ],
+  "angle_deg": 4
+ },
+ "post": {
+  "sharpen": 0.8,
+  "alpha_thr": 0.5,
+  "shadow_thr": 0.42,
+  "lab_weights": [
+   0.8,
+   1.15,
+   1.15
+  ],
+  "usable": "1..227",
+  "shadow_rgb": [
+   26,
+   23,
+   20
+  ]
+ },
+ "actions": {
+  "AA": {
+   "fps": 8,
+   "frames": 1,
+   "offsets": null
+  },
+  "AB": {
+   "fps": 10,
+   "frames": 8,
+   "offsets": "vanilla HMJMPSAB (timing reference only)"
+  }
+ }
+}

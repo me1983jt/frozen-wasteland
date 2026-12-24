@@ -1,0 +1,2387 @@
+[
+  {
+    "npc_id": "york-village-01",
+    "name": "Avery Ames",
+    "prototype_id": 16777705,
+    "map_id": 181,
+    "role": "council liaison",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-village-02",
+    "name": "Morgan Ames",
+    "prototype_id": 16777706,
+    "map_id": 181,
+    "role": "village guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-village-03",
+    "name": "Casey Ames",
+    "prototype_id": 16777707,
+    "map_id": 181,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-village-04",
+    "name": "Robin Ames",
+    "prototype_id": 16777708,
+    "map_id": 181,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-village-05",
+    "name": "Taylor Ames",
+    "prototype_id": 16777709,
+    "map_id": 181,
+    "role": "medic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-village-06",
+    "name": "Jordan Ames",
+    "prototype_id": 16777710,
+    "map_id": 181,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-exchange-01",
+    "name": "Riley Ames",
+    "prototype_id": 16777711,
+    "map_id": 183,
+    "role": "exchange broker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-exchange-02",
+    "name": "Quinn Ames",
+    "prototype_id": 16777712,
+    "map_id": 183,
+    "role": "caravan guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-exchange-03",
+    "name": "Jamie Ames",
+    "prototype_id": 16777713,
+    "map_id": 183,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-exchange-04",
+    "name": "Cameron Ames",
+    "prototype_id": 16777714,
+    "map_id": 183,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-council-01",
+    "name": "Drew Ames",
+    "prototype_id": 16777715,
+    "map_id": 181,
+    "role": "council clerk",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-council-02",
+    "name": "Reese Ames",
+    "prototype_id": 16777716,
+    "map_id": 181,
+    "role": "council guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-council-03",
+    "name": "Parker Ames",
+    "prototype_id": 16777717,
+    "map_id": 181,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-001",
+    "name": "Alex Ames",
+    "prototype_id": 16777718,
+    "map_id": 182,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-002",
+    "name": "Rowan Ames",
+    "prototype_id": 16777719,
+    "map_id": 184,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-003",
+    "name": "Ellis Ames",
+    "prototype_id": 16777720,
+    "map_id": 185,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-004",
+    "name": "Blair Ames",
+    "prototype_id": 16777721,
+    "map_id": 182,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-005",
+    "name": "Avery Bennett",
+    "prototype_id": 16777722,
+    "map_id": 184,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-006",
+    "name": "Morgan Bennett",
+    "prototype_id": 16777723,
+    "map_id": 185,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-007",
+    "name": "Casey Bennett",
+    "prototype_id": 16777724,
+    "map_id": 182,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-008",
+    "name": "Robin Bennett",
+    "prototype_id": 16777725,
+    "map_id": 184,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-009",
+    "name": "Taylor Bennett",
+    "prototype_id": 16777726,
+    "map_id": 185,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-010",
+    "name": "Jordan Bennett",
+    "prototype_id": 16777727,
+    "map_id": 182,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-011",
+    "name": "Riley Bennett",
+    "prototype_id": 16777728,
+    "map_id": 184,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-012",
+    "name": "Quinn Bennett",
+    "prototype_id": 16777729,
+    "map_id": 185,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-013",
+    "name": "Jamie Bennett",
+    "prototype_id": 16777730,
+    "map_id": 182,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-014",
+    "name": "Cameron Bennett",
+    "prototype_id": 16777731,
+    "map_id": 183,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-015",
+    "name": "Drew Bennett",
+    "prototype_id": 16777732,
+    "map_id": 184,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-016",
+    "name": "Reese Bennett",
+    "prototype_id": 16777733,
+    "map_id": 185,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-017",
+    "name": "Parker Bennett",
+    "prototype_id": 16777734,
+    "map_id": 182,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-018",
+    "name": "Alex Bennett",
+    "prototype_id": 16777735,
+    "map_id": 183,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-019",
+    "name": "Rowan Bennett",
+    "prototype_id": 16777736,
+    "map_id": 184,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-020",
+    "name": "Ellis Bennett",
+    "prototype_id": 16777737,
+    "map_id": 185,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-021",
+    "name": "Blair Bennett",
+    "prototype_id": 16777738,
+    "map_id": 182,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-022",
+    "name": "Avery Clarke",
+    "prototype_id": 16777739,
+    "map_id": 183,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-023",
+    "name": "Morgan Clarke",
+    "prototype_id": 16777740,
+    "map_id": 184,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-024",
+    "name": "Casey Clarke",
+    "prototype_id": 16777741,
+    "map_id": 185,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-025",
+    "name": "Robin Clarke",
+    "prototype_id": 16777742,
+    "map_id": 182,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-026",
+    "name": "Taylor Clarke",
+    "prototype_id": 16777743,
+    "map_id": 183,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-027",
+    "name": "Jordan Clarke",
+    "prototype_id": 16777744,
+    "map_id": 184,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-028",
+    "name": "Riley Clarke",
+    "prototype_id": 16777745,
+    "map_id": 185,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-029",
+    "name": "Quinn Clarke",
+    "prototype_id": 16777746,
+    "map_id": 182,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-030",
+    "name": "Jamie Clarke",
+    "prototype_id": 16777747,
+    "map_id": 183,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-031",
+    "name": "Cameron Clarke",
+    "prototype_id": 16777748,
+    "map_id": 184,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-032",
+    "name": "Drew Clarke",
+    "prototype_id": 16777749,
+    "map_id": 185,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-033",
+    "name": "Reese Clarke",
+    "prototype_id": 16777750,
+    "map_id": 181,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-034",
+    "name": "Parker Clarke",
+    "prototype_id": 16777751,
+    "map_id": 182,
+    "role": "baker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-035",
+    "name": "Alex Clarke",
+    "prototype_id": 16777752,
+    "map_id": 183,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-036",
+    "name": "Rowan Clarke",
+    "prototype_id": 16777753,
+    "map_id": 184,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "york-expansion-037",
+    "name": "Ellis Clarke",
+    "prototype_id": 16777754,
+    "map_id": 185,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-the-yard-01",
+    "name": "Blair Clarke",
+    "prototype_id": 16777755,
+    "map_id": 204,
+    "role": "yard foreman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-the-yard-02",
+    "name": "Avery Dyer",
+    "prototype_id": 16777756,
+    "map_id": 204,
+    "role": "yard guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-the-yard-03",
+    "name": "Morgan Dyer",
+    "prototype_id": 16777757,
+    "map_id": 204,
+    "role": "yard guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-the-yard-04",
+    "name": "Casey Dyer",
+    "prototype_id": 16777758,
+    "map_id": 204,
+    "role": "salvager",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-the-yard-05",
+    "name": "Robin Dyer",
+    "prototype_id": 16777759,
+    "map_id": 204,
+    "role": "mechanic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-the-yard-06",
+    "name": "Taylor Dyer",
+    "prototype_id": 16777760,
+    "map_id": 204,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-town-center-01",
+    "name": "Jordan Dyer",
+    "prototype_id": 16777761,
+    "map_id": 205,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-town-center-02",
+    "name": "Riley Dyer",
+    "prototype_id": 16777762,
+    "map_id": 205,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-town-center-03",
+    "name": "Quinn Dyer",
+    "prototype_id": 16777763,
+    "map_id": 205,
+    "role": "innkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-town-center-04",
+    "name": "Jamie Dyer",
+    "prototype_id": 16777764,
+    "map_id": 205,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-town-center-05",
+    "name": "Cameron Dyer",
+    "prototype_id": 16777765,
+    "map_id": 205,
+    "role": "watch guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-trading-company-01",
+    "name": "Drew Dyer",
+    "prototype_id": 16777766,
+    "map_id": 206,
+    "role": "company representative",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-trading-company-02",
+    "name": "Reese Dyer",
+    "prototype_id": 16777767,
+    "map_id": 206,
+    "role": "company guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-trading-company-03",
+    "name": "Parker Dyer",
+    "prototype_id": 16777768,
+    "map_id": 206,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-trading-company-04",
+    "name": "Alex Dyer",
+    "prototype_id": 16777769,
+    "map_id": 206,
+    "role": "caravan worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-001",
+    "name": "Rowan Dyer",
+    "prototype_id": 16777770,
+    "map_id": 206,
+    "role": "mechanic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-002",
+    "name": "Ellis Dyer",
+    "prototype_id": 16777771,
+    "map_id": 205,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-003",
+    "name": "Blair Dyer",
+    "prototype_id": 16777772,
+    "map_id": 206,
+    "role": "salvager",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-004",
+    "name": "Avery Ellsworth",
+    "prototype_id": 16777773,
+    "map_id": 204,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-005",
+    "name": "Morgan Ellsworth",
+    "prototype_id": 16777774,
+    "map_id": 205,
+    "role": "mechanic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-006",
+    "name": "Casey Ellsworth",
+    "prototype_id": 16777775,
+    "map_id": 206,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-007",
+    "name": "Robin Ellsworth",
+    "prototype_id": 16777776,
+    "map_id": 204,
+    "role": "salvager",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-008",
+    "name": "Taylor Ellsworth",
+    "prototype_id": 16777777,
+    "map_id": 205,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-009",
+    "name": "Jordan Ellsworth",
+    "prototype_id": 16777778,
+    "map_id": 206,
+    "role": "mechanic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-010",
+    "name": "Riley Ellsworth",
+    "prototype_id": 16777779,
+    "map_id": 204,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-011",
+    "name": "Quinn Ellsworth",
+    "prototype_id": 16777780,
+    "map_id": 205,
+    "role": "salvager",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-012",
+    "name": "Jamie Ellsworth",
+    "prototype_id": 16777781,
+    "map_id": 206,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-013",
+    "name": "Cameron Ellsworth",
+    "prototype_id": 16777782,
+    "map_id": 204,
+    "role": "mechanic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-014",
+    "name": "Drew Ellsworth",
+    "prototype_id": 16777783,
+    "map_id": 205,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-015",
+    "name": "Reese Ellsworth",
+    "prototype_id": 16777784,
+    "map_id": 206,
+    "role": "salvager",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-016",
+    "name": "Parker Ellsworth",
+    "prototype_id": 16777785,
+    "map_id": 204,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-017",
+    "name": "Alex Ellsworth",
+    "prototype_id": 16777786,
+    "map_id": 205,
+    "role": "mechanic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-018",
+    "name": "Rowan Ellsworth",
+    "prototype_id": 16777787,
+    "map_id": 206,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-019",
+    "name": "Ellis Ellsworth",
+    "prototype_id": 16777788,
+    "map_id": 204,
+    "role": "salvager",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "kittery-expansion-020",
+    "name": "Blair Ellsworth",
+    "prototype_id": 16777789,
+    "map_id": 205,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-old-port-waterfront-01",
+    "name": "Avery Frost",
+    "prototype_id": 16777790,
+    "map_id": 219,
+    "role": "port authority officer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-old-port-waterfront-02",
+    "name": "Morgan Frost",
+    "prototype_id": 16777791,
+    "map_id": 219,
+    "role": "port guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-old-port-waterfront-03",
+    "name": "Casey Frost",
+    "prototype_id": 16777792,
+    "map_id": 219,
+    "role": "dock trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-old-port-waterfront-04",
+    "name": "Robin Frost",
+    "prototype_id": 16777793,
+    "map_id": 219,
+    "role": "caravan merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-old-port-waterfront-05",
+    "name": "Taylor Frost",
+    "prototype_id": 16777794,
+    "map_id": 219,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-old-port-waterfront-06",
+    "name": "Jordan Frost",
+    "prototype_id": 16777795,
+    "map_id": 219,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-downtown-congress-01",
+    "name": "Riley Frost",
+    "prototype_id": 16777796,
+    "map_id": 220,
+    "role": "port authority clerk",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-downtown-congress-02",
+    "name": "Quinn Frost",
+    "prototype_id": 16777797,
+    "map_id": 220,
+    "role": "hospital medic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-downtown-congress-03",
+    "name": "Jamie Frost",
+    "prototype_id": 16777798,
+    "map_id": 220,
+    "role": "hospital medic",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-downtown-congress-04",
+    "name": "Cameron Frost",
+    "prototype_id": 16777799,
+    "map_id": 220,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-downtown-congress-05",
+    "name": "Drew Frost",
+    "prototype_id": 16777800,
+    "map_id": 220,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-downtown-congress-06",
+    "name": "Reese Frost",
+    "prototype_id": 16777801,
+    "map_id": 220,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-downtown-congress-07",
+    "name": "Parker Frost",
+    "prototype_id": 16777802,
+    "map_id": 220,
+    "role": "pump maintainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-west-end-01",
+    "name": "Alex Frost",
+    "prototype_id": 16777803,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-west-end-02",
+    "name": "Rowan Frost",
+    "prototype_id": 16777804,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-west-end-03",
+    "name": "Ellis Frost",
+    "prototype_id": 16777805,
+    "map_id": 221,
+    "role": "neighborhood guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-west-end-04",
+    "name": "Blair Frost",
+    "prototype_id": 16777806,
+    "map_id": 221,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-east-end-munjoy-hill-01",
+    "name": "Avery Gray",
+    "prototype_id": 16777807,
+    "map_id": 222,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-east-end-munjoy-hill-02",
+    "name": "Morgan Gray",
+    "prototype_id": 16777808,
+    "map_id": 222,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-east-end-munjoy-hill-03",
+    "name": "Casey Gray",
+    "prototype_id": 16777809,
+    "map_id": 222,
+    "role": "neighborhood guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-east-end-munjoy-hill-04",
+    "name": "Robin Gray",
+    "prototype_id": 16777810,
+    "map_id": 222,
+    "role": "water carrier",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-001",
+    "name": "Taylor Gray",
+    "prototype_id": 16777811,
+    "map_id": 221,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-002",
+    "name": "Jordan Gray",
+    "prototype_id": 16777812,
+    "map_id": 222,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-003",
+    "name": "Riley Gray",
+    "prototype_id": 16777813,
+    "map_id": 221,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-004",
+    "name": "Quinn Gray",
+    "prototype_id": 16777814,
+    "map_id": 222,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-005",
+    "name": "Jamie Gray",
+    "prototype_id": 16777815,
+    "map_id": 219,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-006",
+    "name": "Cameron Gray",
+    "prototype_id": 16777816,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-007",
+    "name": "Drew Gray",
+    "prototype_id": 16777817,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-008",
+    "name": "Reese Gray",
+    "prototype_id": 16777818,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-009",
+    "name": "Parker Gray",
+    "prototype_id": 16777819,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-010",
+    "name": "Alex Gray",
+    "prototype_id": 16777820,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-011",
+    "name": "Rowan Gray",
+    "prototype_id": 16777821,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-012",
+    "name": "Ellis Gray",
+    "prototype_id": 16777822,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-013",
+    "name": "Blair Gray",
+    "prototype_id": 16777823,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-014",
+    "name": "Avery Hale",
+    "prototype_id": 16777824,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-015",
+    "name": "Morgan Hale",
+    "prototype_id": 16777825,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-016",
+    "name": "Casey Hale",
+    "prototype_id": 16777826,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-017",
+    "name": "Robin Hale",
+    "prototype_id": 16777827,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-018",
+    "name": "Taylor Hale",
+    "prototype_id": 16777828,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-019",
+    "name": "Jordan Hale",
+    "prototype_id": 16777829,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-020",
+    "name": "Riley Hale",
+    "prototype_id": 16777830,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-021",
+    "name": "Quinn Hale",
+    "prototype_id": 16777831,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-022",
+    "name": "Jamie Hale",
+    "prototype_id": 16777832,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-023",
+    "name": "Cameron Hale",
+    "prototype_id": 16777833,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-024",
+    "name": "Drew Hale",
+    "prototype_id": 16777834,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-025",
+    "name": "Reese Hale",
+    "prototype_id": 16777835,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-026",
+    "name": "Parker Hale",
+    "prototype_id": 16777836,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-027",
+    "name": "Alex Hale",
+    "prototype_id": 16777837,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-028",
+    "name": "Rowan Hale",
+    "prototype_id": 16777838,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-029",
+    "name": "Ellis Hale",
+    "prototype_id": 16777839,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-030",
+    "name": "Blair Hale",
+    "prototype_id": 16777840,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-031",
+    "name": "Avery Irving",
+    "prototype_id": 16777841,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-032",
+    "name": "Morgan Irving",
+    "prototype_id": 16777842,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-033",
+    "name": "Casey Irving",
+    "prototype_id": 16777843,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-034",
+    "name": "Robin Irving",
+    "prototype_id": 16777844,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-035",
+    "name": "Taylor Irving",
+    "prototype_id": 16777845,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-036",
+    "name": "Jordan Irving",
+    "prototype_id": 16777846,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-037",
+    "name": "Riley Irving",
+    "prototype_id": 16777847,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-038",
+    "name": "Quinn Irving",
+    "prototype_id": 16777848,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-039",
+    "name": "Jamie Irving",
+    "prototype_id": 16777849,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-040",
+    "name": "Cameron Irving",
+    "prototype_id": 16777850,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-041",
+    "name": "Drew Irving",
+    "prototype_id": 16777851,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-042",
+    "name": "Reese Irving",
+    "prototype_id": 16777852,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-043",
+    "name": "Parker Irving",
+    "prototype_id": 16777853,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-044",
+    "name": "Alex Irving",
+    "prototype_id": 16777854,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-045",
+    "name": "Rowan Irving",
+    "prototype_id": 16777855,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-046",
+    "name": "Ellis Irving",
+    "prototype_id": 16777856,
+    "map_id": 221,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-047",
+    "name": "Blair Irving",
+    "prototype_id": 16777857,
+    "map_id": 222,
+    "role": "merchant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-048",
+    "name": "Avery Jones",
+    "prototype_id": 16777858,
+    "map_id": 219,
+    "role": "tailor",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "portland-expansion-049",
+    "name": "Morgan Jones",
+    "prototype_id": 16777859,
+    "map_id": 220,
+    "role": "dockworker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-gang-district-01",
+    "name": "Casey Jones",
+    "prototype_id": 16777860,
+    "map_id": 293,
+    "role": "gang leader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-gang-district-02",
+    "name": "Robin Jones",
+    "prototype_id": 16777861,
+    "map_id": 293,
+    "role": "gang lookout",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-gang-district-03",
+    "name": "Taylor Jones",
+    "prototype_id": 16777862,
+    "map_id": 293,
+    "role": "gang guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-gang-district-04",
+    "name": "Jordan Jones",
+    "prototype_id": 16777863,
+    "map_id": 293,
+    "role": "gang guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-gang-district-05",
+    "name": "Riley Jones",
+    "prototype_id": 16777864,
+    "map_id": 293,
+    "role": "scavenger",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-gang-district-06",
+    "name": "Quinn Jones",
+    "prototype_id": 16777865,
+    "map_id": 293,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-gang-district-07",
+    "name": "Jamie Jones",
+    "prototype_id": 16777866,
+    "map_id": 293,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-gang-district-08",
+    "name": "Cameron Jones",
+    "prototype_id": 16777867,
+    "map_id": 293,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-derelict-district-01",
+    "name": "Drew Jones",
+    "prototype_id": 16777868,
+    "map_id": 294,
+    "role": "scavenger",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-derelict-district-02",
+    "name": "Reese Jones",
+    "prototype_id": 16777869,
+    "map_id": 294,
+    "role": "squatter",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-derelict-district-03",
+    "name": "Parker Jones",
+    "prototype_id": 16777870,
+    "map_id": 294,
+    "role": "squatter",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-001",
+    "name": "Alex Jones",
+    "prototype_id": 16777871,
+    "map_id": 294,
+    "role": "craftsman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-002",
+    "name": "Rowan Jones",
+    "prototype_id": 16777872,
+    "map_id": 294,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-003",
+    "name": "Ellis Jones",
+    "prototype_id": 16777873,
+    "map_id": 294,
+    "role": "factory worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-004",
+    "name": "Blair Jones",
+    "prototype_id": 16777874,
+    "map_id": 294,
+    "role": "craftsman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-005",
+    "name": "Avery Knight",
+    "prototype_id": 16777875,
+    "map_id": 294,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-006",
+    "name": "Morgan Knight",
+    "prototype_id": 16777876,
+    "map_id": 293,
+    "role": "factory worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-007",
+    "name": "Casey Knight",
+    "prototype_id": 16777877,
+    "map_id": 294,
+    "role": "craftsman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-008",
+    "name": "Robin Knight",
+    "prototype_id": 16777878,
+    "map_id": 293,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-009",
+    "name": "Taylor Knight",
+    "prototype_id": 16777879,
+    "map_id": 294,
+    "role": "factory worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-010",
+    "name": "Jordan Knight",
+    "prototype_id": 16777880,
+    "map_id": 293,
+    "role": "craftsman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-011",
+    "name": "Riley Knight",
+    "prototype_id": 16777881,
+    "map_id": 294,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-012",
+    "name": "Quinn Knight",
+    "prototype_id": 16777882,
+    "map_id": 293,
+    "role": "factory worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-013",
+    "name": "Jamie Knight",
+    "prototype_id": 16777883,
+    "map_id": 294,
+    "role": "craftsman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-014",
+    "name": "Cameron Knight",
+    "prototype_id": 16777884,
+    "map_id": 293,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-015",
+    "name": "Drew Knight",
+    "prototype_id": 16777885,
+    "map_id": 294,
+    "role": "factory worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-016",
+    "name": "Reese Knight",
+    "prototype_id": 16777886,
+    "map_id": 293,
+    "role": "craftsman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-017",
+    "name": "Parker Knight",
+    "prototype_id": 16777887,
+    "map_id": 294,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-018",
+    "name": "Alex Knight",
+    "prototype_id": 16777888,
+    "map_id": 293,
+    "role": "factory worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-019",
+    "name": "Rowan Knight",
+    "prototype_id": 16777889,
+    "map_id": 294,
+    "role": "craftsman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-020",
+    "name": "Ellis Knight",
+    "prototype_id": 16777890,
+    "map_id": 293,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-021",
+    "name": "Blair Knight",
+    "prototype_id": 16777891,
+    "map_id": 294,
+    "role": "factory worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-022",
+    "name": "Avery Lane",
+    "prototype_id": 16777892,
+    "map_id": 293,
+    "role": "craftsman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-023",
+    "name": "Morgan Lane",
+    "prototype_id": 16777893,
+    "map_id": 294,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "biddeford-expansion-024",
+    "name": "Casey Lane",
+    "prototype_id": 16777894,
+    "map_id": 293,
+    "role": "factory worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-farms-01",
+    "name": "Robin Lane",
+    "prototype_id": 16777895,
+    "map_id": 336,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-farms-02",
+    "name": "Taylor Lane",
+    "prototype_id": 16777896,
+    "map_id": 336,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-farms-03",
+    "name": "Jordan Lane",
+    "prototype_id": 16777897,
+    "map_id": 336,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-farms-04",
+    "name": "Riley Lane",
+    "prototype_id": 16777898,
+    "map_id": 336,
+    "role": "irrigation worker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-farms-05",
+    "name": "Quinn Lane",
+    "prototype_id": 16777899,
+    "map_id": 336,
+    "role": "field guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-farms-06",
+    "name": "Jamie Lane",
+    "prototype_id": 16777900,
+    "map_id": 336,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-village-01",
+    "name": "Cameron Lane",
+    "prototype_id": 16777901,
+    "map_id": 336,
+    "role": "bar keeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-village-02",
+    "name": "Drew Lane",
+    "prototype_id": 16777902,
+    "map_id": 336,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-village-03",
+    "name": "Reese Lane",
+    "prototype_id": 16777903,
+    "map_id": 336,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-village-04",
+    "name": "Parker Lane",
+    "prototype_id": 16777904,
+    "map_id": 336,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-village-05",
+    "name": "Alex Lane",
+    "prototype_id": 16777905,
+    "map_id": 336,
+    "role": "watch guard",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-001",
+    "name": "Rowan Lane",
+    "prototype_id": 16777906,
+    "map_id": 336,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-002",
+    "name": "Ellis Lane",
+    "prototype_id": 16777907,
+    "map_id": 336,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-003",
+    "name": "Blair Lane",
+    "prototype_id": 16777908,
+    "map_id": 336,
+    "role": "gardener",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-004",
+    "name": "Avery Marsh",
+    "prototype_id": 16777909,
+    "map_id": 336,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-005",
+    "name": "Morgan Marsh",
+    "prototype_id": 16777910,
+    "map_id": 336,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-006",
+    "name": "Casey Marsh",
+    "prototype_id": 16777911,
+    "map_id": 336,
+    "role": "gardener",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-007",
+    "name": "Robin Marsh",
+    "prototype_id": 16777912,
+    "map_id": 336,
+    "role": "farmer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-008",
+    "name": "Taylor Marsh",
+    "prototype_id": 16777913,
+    "map_id": 336,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "wells-expansion-009",
+    "name": "Jordan Marsh",
+    "prototype_id": 16777914,
+    "map_id": 336,
+    "role": "gardener",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-01",
+    "name": "Riley Marsh",
+    "prototype_id": 16777915,
+    "map_id": 239,
+    "role": "Whitcomb family representative",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-02",
+    "name": "Quinn Marsh",
+    "prototype_id": 16777916,
+    "map_id": 239,
+    "role": "trusted cousin",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-03",
+    "name": "Jamie Marsh",
+    "prototype_id": 16777917,
+    "map_id": 239,
+    "role": "mercenary",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-04",
+    "name": "Cameron Marsh",
+    "prototype_id": 16777918,
+    "map_id": 239,
+    "role": "mercenary",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-05",
+    "name": "Drew Marsh",
+    "prototype_id": 16777919,
+    "map_id": 239,
+    "role": "mercenary",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-06",
+    "name": "Reese Marsh",
+    "prototype_id": 16777920,
+    "map_id": 239,
+    "role": "mercenary",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-07",
+    "name": "Parker Marsh",
+    "prototype_id": 16777921,
+    "map_id": 239,
+    "role": "mercenary",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-08",
+    "name": "Alex Marsh",
+    "prototype_id": 16777922,
+    "map_id": 239,
+    "role": "mercenary",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-09",
+    "name": "Rowan Marsh",
+    "prototype_id": 16777923,
+    "map_id": 239,
+    "role": "market trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-10",
+    "name": "Ellis Marsh",
+    "prototype_id": 16777924,
+    "map_id": 239,
+    "role": "market trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-11",
+    "name": "Blair Marsh",
+    "prototype_id": 16777925,
+    "map_id": 239,
+    "role": "innkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-12",
+    "name": "Avery Norton",
+    "prototype_id": 16777926,
+    "map_id": 239,
+    "role": "room attendant",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-13",
+    "name": "Morgan Norton",
+    "prototype_id": 16777927,
+    "map_id": 239,
+    "role": "medical supplies seller",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-14",
+    "name": "Casey Norton",
+    "prototype_id": 16777928,
+    "map_id": 239,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-settlement-15",
+    "name": "Robin Norton",
+    "prototype_id": 16777929,
+    "map_id": 239,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-expansion-001",
+    "name": "Taylor Norton",
+    "prototype_id": 16777930,
+    "map_id": 239,
+    "role": "fisherman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-expansion-002",
+    "name": "Jordan Norton",
+    "prototype_id": 16777931,
+    "map_id": 239,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-expansion-003",
+    "name": "Riley Norton",
+    "prototype_id": 16777932,
+    "map_id": 239,
+    "role": "net maker",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-expansion-004",
+    "name": "Quinn Norton",
+    "prototype_id": 16777933,
+    "map_id": 239,
+    "role": "fisherman",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "ogunquit-expansion-005",
+    "name": "Jamie Norton",
+    "prototype_id": 16777934,
+    "map_id": 239,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-boardwalk-01",
+    "name": "Cameron Norton",
+    "prototype_id": 16777935,
+    "map_id": 346,
+    "role": "salvager",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-boardwalk-02",
+    "name": "Drew Norton",
+    "prototype_id": 16777936,
+    "map_id": 346,
+    "role": "trader",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-boardwalk-03",
+    "name": "Reese Norton",
+    "prototype_id": 16777937,
+    "map_id": 346,
+    "role": "watcher",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-boardwalk-04",
+    "name": "Parker Norton",
+    "prototype_id": 16777938,
+    "map_id": 346,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-inland-01",
+    "name": "Alex Norton",
+    "prototype_id": 16777939,
+    "map_id": 347,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-inland-02",
+    "name": "Rowan Norton",
+    "prototype_id": 16777940,
+    "map_id": 347,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-inland-03",
+    "name": "Ellis Norton",
+    "prototype_id": 16777941,
+    "map_id": 347,
+    "role": "scavenger",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-001",
+    "name": "Blair Norton",
+    "prototype_id": 16777942,
+    "map_id": 347,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-002",
+    "name": "Avery Oakes",
+    "prototype_id": 16777943,
+    "map_id": 346,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-003",
+    "name": "Morgan Oakes",
+    "prototype_id": 16777944,
+    "map_id": 347,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-004",
+    "name": "Casey Oakes",
+    "prototype_id": 16777945,
+    "map_id": 346,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-005",
+    "name": "Robin Oakes",
+    "prototype_id": 16777946,
+    "map_id": 347,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-006",
+    "name": "Taylor Oakes",
+    "prototype_id": 16777947,
+    "map_id": 346,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-007",
+    "name": "Jordan Oakes",
+    "prototype_id": 16777948,
+    "map_id": 347,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-008",
+    "name": "Riley Oakes",
+    "prototype_id": 16777949,
+    "map_id": 346,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-009",
+    "name": "Quinn Oakes",
+    "prototype_id": 16777950,
+    "map_id": 347,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-010",
+    "name": "Jamie Oakes",
+    "prototype_id": 16777951,
+    "map_id": 346,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-011",
+    "name": "Cameron Oakes",
+    "prototype_id": 16777952,
+    "map_id": 347,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-012",
+    "name": "Drew Oakes",
+    "prototype_id": 16777953,
+    "map_id": 346,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-013",
+    "name": "Reese Oakes",
+    "prototype_id": 16777954,
+    "map_id": 347,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-014",
+    "name": "Parker Oakes",
+    "prototype_id": 16777955,
+    "map_id": 346,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-015",
+    "name": "Alex Oakes",
+    "prototype_id": 16777956,
+    "map_id": 347,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-016",
+    "name": "Rowan Oakes",
+    "prototype_id": 16777957,
+    "map_id": 346,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-017",
+    "name": "Ellis Oakes",
+    "prototype_id": 16777958,
+    "map_id": 347,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-018",
+    "name": "Blair Oakes",
+    "prototype_id": 16777959,
+    "map_id": 346,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-019",
+    "name": "Avery Page",
+    "prototype_id": 16777960,
+    "map_id": 347,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-020",
+    "name": "Morgan Page",
+    "prototype_id": 16777961,
+    "map_id": 346,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-021",
+    "name": "Casey Page",
+    "prototype_id": 16777962,
+    "map_id": 347,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-022",
+    "name": "Robin Page",
+    "prototype_id": 16777963,
+    "map_id": 346,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-023",
+    "name": "Taylor Page",
+    "prototype_id": 16777964,
+    "map_id": 347,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-024",
+    "name": "Jordan Page",
+    "prototype_id": 16777965,
+    "map_id": 346,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-025",
+    "name": "Riley Page",
+    "prototype_id": 16777966,
+    "map_id": 347,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-026",
+    "name": "Quinn Page",
+    "prototype_id": 16777967,
+    "map_id": 346,
+    "role": "resident",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-027",
+    "name": "Jamie Page",
+    "prototype_id": 16777968,
+    "map_id": 347,
+    "role": "shopkeeper",
+    "tile": null,
+    "script_id": null
+  },
+  {
+    "npc_id": "old-orchard-beach-expansion-028",
+    "name": "Cameron Page",
+    "prototype_id": 16777969,
+    "map_id": 346,
+    "role": "entertainer",
+    "tile": null,
+    "script_id": null
+  }
+]

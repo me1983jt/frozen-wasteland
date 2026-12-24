@@ -1,0 +1,45 @@
+Maine Frozen Wasteland — reconciliation candidate, 2026-12-04
+Source: Dec 3 Maine-UI-Android-Source.zip. Game-Data: unchanged Dec 2 Maine-Coastal-Loading-Fix.zip (702 entries). No APK included: source changes require rebuild. Do not pair with existing APK without verification.
+Changes: accept exact coastal patch checksum only; expand atlas and native city count to 69 entries/23 destinations; add OOB map IDs 346/347 and provisional atlas coordinates; fix map index upper bound; tighten atlas row spacing.
+Tests: 27 standalone C++ tests from v116 backup passed (not integrated engine tests). New C++ atlas header test passed including passable OOB location and route from Biddeford. Java DAT structure and checksum check passed. DAT comparison found 107 coast-only entries and 169 changed shared entries; retained complete coastal data as coherent candidate rather than mix map/script IDs. 151 smaller map differences remain unclassified; 15 larger coastal maps retained. No claim that all gameplay works. Full Android build/runtime not tested; SDK/NDK and original game DATs not available. Original files unchanged. Old saves may be incompatible with changed city count; use fresh test character. Android source requires f2_res.dat in addition to other original data; this remains to reconcile with installation instructions. OOB coordinates provisional, static atlas artwork not redrawn. Newer schemas and separate artwork not integrated.
+
+Dec 4 importer update: f2_res.dat optional, copied and validated when present. Four host Java validation cases passed using synthetic original archives. Native CMake configuration blocked by absent third-party dependencies (fpattern, SDL2, zlib); Android build remains unverified.
+
+Dec 4 v3: root GitHub Actions workflow added for a manual ARM64 debug build, pinned SDK/NDK/CMake, host tests, APK integrity and matching data packaging. Import the complete source tree at repository root before running. Debug package uses .debug application ID; it is not an in-place release upgrade. Fixed non-executable Gradle wrapper and removed shallow clone restriction for commit-pinned fpattern. Workflow has not been run remotely. Host atlas and four importer tests passed again. Coastal DAT unchanged. Local network cannot resolve GitHub and Android SDK is absent; no APK produced.
+
+Dec 4 v4: guard failed map-to-area lookup and marker art loading before changing world travel state. Added registry regression test: 702 DAT entries, 69 areas, 217 entrance references resolve uniquely. Atlas and four importer tests passed. Native fixes not compiled or runtime tested.
+
+Registry check accepts trailing legacy entrance fields as the engine does; it verifies name resolution, not exit-grid reachability.
+
+Dec 4 v5: added explicit diagnostics for background panel resolution, window and button creation failures instead of silent return to menu. This does not implement a smaller layout or establish the reported startup failure cause. Added CI registry checks for 68 numbered coastal NPC script/dialogue pairs, unique registrations and dialogue IDs. Registry, atlas and four importer tests passed. Native changes not compiled. Game data unchanged. NPC placement and script execution still unverified.
+
+Population audit: logs native critter counts on fresh coastal maps; counts are not identity reconciliation. No spawning implemented. Host target test passed; Android compilation pending.
+
+V8: prototype lookup rejects invalid PID, missing list, empty entry and EOF. Static prototype validation added. No placement or activation; native build pending.
+
+V11: native talk callback displays one occupation-specific greeting for each of 265 generated prototype IDs, without intercepting existing scripted NPCs. Placement enumerates local hexes once and prefers wider spacing. Existing native object serialization includes placed objects unless flagged NO_SAVE; saved-map spawn exclusion retained. Actual persistence, counts, dialogue display, and performance require Android runtime verification. No daily schedules or full dialogue trees implemented. Host population audit, planner, greeting lookup, atlas, registry, prototype and Java importer tests passed. DAT unchanged from v10.
+
+V15: York ground-surface pass (601 tiles); existing roofs, objects, scripts and all other DAT entries unchanged. Visual/runtime validation pending.
+
+V19: Added 156 unscripted scenery records across 11 coastal districts using matching local wall/floor/roof patterns from York. No runtime or visual verification; no new doors or business functionality.
+
+V20: Five conditional original floor replacements, runtime palette matching and exact mask guard. Host unit test passed; Android build and actual original masks untested.
+
+v21 flooring: 600 original projected textures embedded in floor-library-data.h. Floor rendering selects stable variants, maps RGB15 through the loaded palette, preserves original opacity and native lighting, and bypasses HD overlays for replaced floors. Roof rendering is untouched. Unknown names use provisional indoor/outdoor classification; water/exit/grid names, animated colors, special IDs and nonstandard dimensions retain native art. Transition family is included but not automatically placed. No original DAT registry available; classifications and visual seams require review. Host unit tests passed; full engine syntax/build blocked by missing SDL headers; Android runtime not tested. Game-Data unchanged from v20.
+
+V22: coherent map-coordinate snow fields and dirt road shoulders. Host tests only; Android rendering and original tile classification unverified.
+
+V23: regional snow bias and RGB555 terrain blending; host tests only, Android untested.
+
+v24: floor classification regression fixes; original registry and Android rendering still unverified.
+
+V25: road shoulder detection recognizes named road/asphalt tiles, not just ID 18; skips neighbor lookups for indoor and non-ground materials. Host tests passed; Android rendering untested.
+
+V26: stable manufactured surface variants per original tile ID; preserve explicitly named road markings. Host tests passed; Android and visual seams unverified.
+
+V27: 240 manufactured source textures edge-matched and all 600 reprojected. Native Android rendering not tested. Rebuild using tests/seamless_floors.py and tests/project_floor_art.py.
+
+V28: named grass receives coherent blending; roofed grass classified indoors; York Cape and beach coastal recognition. Host tests only, Android untested.
+v29: see HANDOFF-LATEST.md; nine host flooring tests passed.
+
+LATEST: v30 Preflight; read HANDOFF-LATEST.md and run python tests/preflight.py.

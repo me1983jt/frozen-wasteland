@@ -1,0 +1,5 @@
+Named grass: 4255 blended cells; coastal and indoor checks passed
+Floor classification regression tests passed
+Manufactured surface consistency, natural variation and marking protection passed
+10000 cells: 4255 blended; full snow coast 527 north 2734
+10000 cells: mixed=6116 snow=2212 dirt=1672; adjacent same family=88%
