@@ -104,6 +104,6 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 - Host preflight passed with the archive present only on the build machine: 27 C++ tests, 7 Python checks, 3 Java archive checks.
 - Android APK was not built here. This machine has no Android SDK and no CMake. The coastal workflow on `main` is the build, and it no longer requires `patch001.dat` to be in git.
 - The two older workflows still expect `alpha32-york-playable` and the source zip. They do not run on `main`.
-- Sneak and theft now matter. A working sneak is harder to spot, lasts longer, adds to theft, and makes the first unseen blow more likely and harder. York and Harmony can be lifted for jerky or scrap once a day.
+- Outdoorsman slows hunger and cold and can forage in snow. First Aid treats a chill. Doctor cheapens the clinic. Medic trains Doctor and Scientist trains Science. Speech raises trust and can talk down a caught theft. Barter cheapens a house and adds job scrap. Repair rolls the ledger. Lockpick opens a cache. Science can waste the generator battery. Gambling wagers jerky or scrap.
 - Maine names now in play: Meth, steroids, coffee, moonshine, iodine, soda, homebrew. Town pay is goods. Bar Harbor titles are Lab Tech, Watch, Local, and Trader.
 

@@ -9,6 +9,8 @@ struct CareerPlayer {
  virtual int special(int i)=0;
  virtual int skill(int i)=0;
  virtual bool spendSkillPoint(int i)=0;
+ virtual int skillForJob(int job){ return skill(content::professionSkill.at(job)); }
+ virtual bool spendForJob(int job){ return spendSkillPoint(content::professionSkill.at(job)); }
 };
 inline int nativeChance(const Runtime& r,CareerPlayer& player,int skill,int difficulty){
  rules::CheckInput in;
@@ -23,14 +25,14 @@ inline int careerChance(const Runtime& r,CareerPlayer& player,int job){return na
 inline const char* careerAction(Runtime& r,CareerPlayer& player,int job,CareerAction action){
  if(job<0||job>=12)return "Invalid profession.";
  if(r.region<0)return "Career services are available in York or Harmony.";
- auto& p=r.world.professions[job];int k=content::professionSkill[job];
+ auto& p=r.world.professions[job];
  if(action==CareerAction::Personality){r.world.personality=(r.world.personality+1)%3;return "Personality changed.";}
  if(action==CareerAction::Enroll){if(p.rank)return "Already enrolled.";int count=0;for(auto& q:r.world.professions)count+=q.rank>0;if(count>=3)return "Three profession limit reached.";p.rank=1;return "Enrolled as novice.";}
  if(!p.rank)return "Enroll first.";
  if(action==CareerAction::Apprentice){if(p.apprentice)return "Apprenticeship already completed.";p.apprentice=1;p.practice=std::min(10000,p.practice+2);return "Introductory apprenticeship completed.";}
  if(action==CareerAction::Practice){if(r.practiceDay[job]==r.world.day)return "Already practiced this profession today.";r.practiceDay[job]=r.world.day;p.practice=std::min(10000,p.practice+1);return "Professional practice recorded.";}
- if(action==CareerAction::Lesson){if(p.lessons>=100||player.skill(k)>=199)return "Lesson or skill limit reached.";if(!player.spendSkillPoint(k))return "Not enough native skill points.";++p.lessons;return "Native skill trained; lesson recorded.";}
- if(action==CareerAction::Promote){if(p.rank>=5)return "Master rank already reached.";if(!p.apprentice||p.practice<p.rank*5||p.lessons<p.rank||player.skill(k)<20+p.rank*5)return "Need apprenticeship, practice, lessons and native skill.";++p.rank;return "Profession promoted.";}
+ if(action==CareerAction::Lesson){if(p.lessons>=100||player.skillForJob(job)>=199)return "Lesson or skill limit reached.";if(!player.spendForJob(job))return "Not enough native skill points.";++p.lessons;return "Native skill trained; lesson recorded.";}
+ if(action==CareerAction::Promote){if(p.rank>=5)return "Master rank already reached.";if(!p.apprentice||p.practice<p.rank*5||p.lessons<p.rank||player.skillForJob(job)<20+p.rank*5)return "Need apprenticeship, practice, lessons and native skill.";++p.rank;return "Profession promoted.";}
  return "Unknown action.";
 }
 }

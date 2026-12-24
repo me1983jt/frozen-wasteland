@@ -447,7 +447,7 @@ void maineRecordLead(int pid)
         setShipment(Report);
         notify("Avery Frost: The ice forced a late unloading. Take this damaged ledger back to Blair.");
     } else if (pid == 16777755 && shipmentState() == Report) {
-        const bool repaired = gDude != nullptr && skillGetValue(gDude, SKILL_REPAIR) >= 45;
+        const bool repaired = gDude != nullptr && skillRoll(gDude, SKILL_REPAIR, 0, nullptr) >= ROLL_SUCCESS;
         setShipment(repaired ? RepairedLedger : Reported);
         if (pinnedLead() == shipmentPin) togglePin(shipmentPin);
         notify(repaired
@@ -617,7 +617,7 @@ bool maineChooseOrigin(){
         char buf[160];
         snprintf(buf,sizeof(buf),"Background: %s",b<0?"Choose one above":maine::backgrounds[b]);ui.line(269,buf);
         if(b>=0)ui.line(286,originNotes[b]);
-        if(p>=0){snprintf(buf,sizeof(buf),"Profession: %s | Novice rank 1 | Training: %s",maine::professions[p],skillNames[maine::content::professionSkill[p]]);ui.line(308,buf);}
+        if(p>=0){const char* trained=p==1?"Doctor":p==2?"Science":skillNames[maine::content::professionSkill[p]];snprintf(buf,sizeof(buf),"Profession: %s | Novice rank 1 | Training: %s",maine::professions[p],trained);ui.line(308,buf);}
         else ui.line(308,"Profession: Choose a starting career above.");
         ok &= ui.button(confirm,650,"Begin journey",false,ready(b,p));
         ok &= ui.button(cancel,651,"Cancel");
@@ -637,7 +637,7 @@ bool maineChooseOrigin(){
 static long long hour(){return gameTimeGetTime()/GAME_TIME_TICKS_PER_HOUR;}
 void maineReset(){companionFollowOrders.clear();companionOrderMap=-1;trails.clear();travelFlags=0;merchantStockDay.fill(0);currentDistrict=previousDistrict=-1;session.reset();testLab.reset();clockError=false;}
 void maineNewGame(){maineReset();try {session=maine::integration::Runtime::start(origin,profession,hour(),mapGetCurrentMap());}catch(const std::exception& e){debugPrint("Maine init skipped: %s\n",e.what());}}
-void maineUpdate(){trackTravel();updateDeliveryScenery();updateYorkStreetlamp();if(!session||clockError)return;try{auto now=hour();auto map=mapGetCurrentMap();if(now!=session->absoluteHour||maine::integration::knownRegion(map)!=session->region)session->observe(now,map);}catch(const std::exception& e){debugPrint("Maine clock observation disabled: %s\n",e.what());clockError=true;}}
+void maineUpdate(){trackTravel();updateDeliveryScenery();updateYorkStreetlamp();if(!session||clockError)return;try{auto now=hour();auto map=mapGetCurrentMap();if(now!=session->absoluteHour||maine::integration::knownRegion(map)!=session->region)session->observe(now,map,gDude?skillGetValue(gDude,SKILL_OUTDOORSMAN):0);}catch(const std::exception& e){debugPrint("Maine clock observation disabled: %s\n",e.what());clockError=true;}}
 // Write as part of SAVE.DAT so the engine's existing backup/restore covers the extension.
 bool maineWriteSave(File* stream)
 {
@@ -839,7 +839,17 @@ class NativeCareerPlayer final : public maine::integration::CareerPlayer {
 public:
     int special(int i) override {return critterGetStat(gDude,i);}
     int skill(int i) override {return skillGetValue(gDude,skillIds[i]);}
+    int skillForJob(int job) override {
+        if(job==1) return skillGetValue(gDude,SKILL_DOCTOR);
+        if(job==2) return skillGetValue(gDude,SKILL_SCIENCE);
+        return skill(maine::content::professionSkill[job]);
+    }
     bool spendSkillPoint(int i) override {return skillAdd(gDude,skillIds[i])==0;}
+    bool spendForJob(int job) override {
+        if(job==1) return skillAdd(gDude,SKILL_DOCTOR)==0;
+        if(job==2) return skillAdd(gDude,SKILL_SCIENCE)==0;
+        return spendSkillPoint(maine::content::professionSkill[job]);
+    }
 };
 const char* maineCareerAction(int job,int action){
     if(!gDude||isInCombat()||!session||clockError)return "Live career service unavailable.";
@@ -863,6 +873,21 @@ public:
         if (dudeIsSneaking()) value += 45;
         else if (dudeHasState(DUDE_STATE_SNEAKING)) value += 10;
         return value > 95 ? 95 : value;
+    }
+    int fieldSkill(maine::integration::ServicePlayer::Field field) override {
+        int skill = SKILL_OUTDOORSMAN;
+        switch (field) {
+        case maine::integration::ServicePlayer::Field::Outdoors: skill = SKILL_OUTDOORSMAN; break;
+        case maine::integration::ServicePlayer::Field::Aid: skill = SKILL_FIRST_AID; break;
+        case maine::integration::ServicePlayer::Field::Doctor: skill = SKILL_DOCTOR; break;
+        case maine::integration::ServicePlayer::Field::Speech: skill = SKILL_SPEECH; break;
+        case maine::integration::ServicePlayer::Field::Barter: skill = SKILL_BARTER; break;
+        case maine::integration::ServicePlayer::Field::Repair: skill = SKILL_REPAIR; break;
+        case maine::integration::ServicePlayer::Field::Lock: skill = SKILL_LOCKPICK; break;
+        case maine::integration::ServicePlayer::Field::Science: skill = SKILL_SCIENCE; break;
+        case maine::integration::ServicePlayer::Field::Gamble: skill = SKILL_GAMBLING; break;
+        }
+        return skillGetValue(gDude, skill);
     }
     bool changeCaps(int delta) override {
         int before=caps();long long target=static_cast<long long>(before)+delta;
@@ -897,7 +922,7 @@ public:
 };
 const char* maineServiceAction(int action,int faction){
     if(!gDude||isInCombat()||!session||clockError)return "Live services unavailable.";
-    if(action<0||action>15)return "Invalid service.";
+    if(action<0||action>19)return "Invalid service.";
     maineUpdate();if(clockError)return "Clock error; services unavailable.";
     NativeServicePlayer p;
     return maine::integration::serviceAction(*session,p,static_cast<maine::integration::Service>(action),faction);
@@ -939,7 +964,7 @@ void maineLiveServices(){
     int oldFont=fontGetCurrent();fontSetCurrent(101);bool hidden=cursorIsHidden();if(hidden)mouseShowCursor();
     int faction=0;bool done=false;const char* message="Select a live service. Pay with goods, not cash.";
     const char* names[]={"Civic","Trade","Independent"};
-    const char* labels[]={"Toggle survival","Meal (jerky)","Water (scrap)","Rest at lodging","Rent (beans)","House (scrap)","Lift jerky","Lift scrap","Supply job","Talk to contact","Join faction","Leave faction","Community labor","Power (parts)","Clinic (bandages)","Skill project"};
+    const char* labels[]={"Toggle survival","Meal (jerky)","Water (scrap)","Rest at lodging","Rent (beans)","House (scrap)","Lift jerky","Lift scrap","Supply job","Talk to contact","Join faction","Leave faction","Community labor","Power (parts)","Clinic (bandages)","Skill project","Forage (snow)","Field aid","Open cache","Wager goods"};
     while(!done&&!_game_user_wants_to_quit){
         maineUpdate();if(clockError)break;auto&r=*session;
         int win=windowCreate((screenGetWidth()-600)/2,(screenGetHeight()-420)/2,600,420,_colorTable[0],WINDOW_MODAL|WINDOW_MOVE_ON_TOP);if(win<0)break;
@@ -949,12 +974,12 @@ void maineLiveServices(){
         snprintf(b,sizeof(b),"Needs: Hunger %d%% | Thirst %d%% | Cold %d%% | Fatigue %d%%",r.needs[0],r.needs[1],r.needs[2],r.needs[3]);line(52,b);
         if(r.region>=0){auto&t=r.world.towns[r.region];snprintf(b,sizeof(b),"%s | Stock %d | Meal jerky, water scrap | Power %s",r.region==0?"York":"Harmony",t.stock,t.power?"on":"off");line(74,b);snprintf(b,sizeof(b),"Trust %d | Stability %d | Lodging %s | Snow %d%%",t.trust,t.stability,r.house[r.region]?"owned":r.rentUntil[r.region]>r.world.day?"rented":"none",r.world.snow[r.region]);line(96,b);}else line(74,"Unmapped area: travel to York or Harmony for services.");
         snprintf(b,sizeof(b),"Selected faction: %s | Member %s | Reputation %d",names[faction],r.membership[faction]?"yes":"no",r.reputation[faction]);line(118,b);line(140,message);
-        bool ok=true;for(int i=0;i<16;i++)ok &= ui.button(maine::field_ui::serviceRow(i),780+i,labels[i]);
-        for(int i=0;i<3;i++)ok &= ui.button({10+i*190,350,174,23},800+i,names[i],faction==i);
+        bool ok=true;for(int i=0;i<20;i++)ok &= ui.button(maine::field_ui::serviceRow(i),780+i,labels[i]);
+        for(int i=0;i<3;i++)ok &= ui.button({10+i*190,340,174,22},800+i,names[i],faction==i);
         ok &= ui.button({450,388,138,27},804,"Close");
         ok &= ui.button({10,388,250,27},805,"Story and business");
-        line(374,"Needs tracked; no native health penalty yet.");windowRefresh(win);bool refresh=false,story=false;
-        while(ok&&!refresh&&!done&&!_game_user_wants_to_quit){sharedFpsLimiter.mark();int key=inputGetInput();if(key>=780&&key<796){message=maineServiceAction(key-780,faction);refresh=true;}else if(key>=800&&key<803){faction=key-800;refresh=true;}else if(key==805){story=true;done=true;}else if(key==804||key==KEY_ESCAPE)done=true;renderPresent();sharedFpsLimiter.throttle();}
+        line(366,"Needs tracked; no native health penalty yet.");windowRefresh(win);bool refresh=false,story=false;
+        while(ok&&!refresh&&!done&&!_game_user_wants_to_quit){sharedFpsLimiter.mark();int key=inputGetInput();if(key>=780&&key<800){message=maineServiceAction(key-780,faction);refresh=true;}else if(key>=800&&key<803){faction=key-800;refresh=true;}else if(key==805){story=true;done=true;}else if(key==804||key==KEY_ESCAPE)done=true;renderPresent();sharedFpsLimiter.throttle();}
         windowDestroy(win);if(!ok){debugPrint("Maine: background button creation failed.\n");showMesageBox("Could not create character background controls.");done=true;}if(story)maineLiveStory();
     }
     if(hidden)mouseHideCursor();fontSetCurrent(oldFont);
@@ -988,7 +1013,10 @@ void maineLiveCareers(){
         line(8,"MAINE FIELD JOURNAL  /  CAREER RECORD");
         snprintf(b,sizeof(b),"%s | %s | Day %d | Skill points %d",maine::backgrounds[r.world.background],r.region==0?"York":r.region==4?"Harmony":"Unmapped area",r.world.day,pcGetStat(PC_STAT_UNSPENT_SKILL_POINTS));line(30,b);
         snprintf(b,sizeof(b),"%s | Rank %d | Practice %d | Lessons %d | Apprenticeship %s",maine::professions[job],p.rank,p.practice,p.lessons,p.apprentice?"yes":"no");line(52,b);
-        snprintf(b,sizeof(b),"%s %d%% | Example check %d%% | Personality %s",maine::lab::skillNames[maine::content::professionSkill[job]],player.skill(maine::content::professionSkill[job]),maine::integration::careerChance(r,player,job),std::array<const char*,3>{"Diplomatic","Practical","Curious"}[r.world.personality]);line(74,b);
+        const char* trained=job==1?"Doctor":job==2?"Science":maine::lab::skillNames[maine::content::professionSkill[job]];
+        int shown=player.skillForJob(job);
+        int example=(job==1||job==2)?std::clamp(shown,5,95):maine::integration::careerChance(r,player,job);
+        snprintf(b,sizeof(b),"%s %d%% | Example check %d%% | Personality %s",trained,shown,example,std::array<const char*,3>{"Diplomatic","Practical","Curious"}[r.world.personality]);line(74,b);
         line(96,message);line(118,"Lessons spend native skill points; practice is once daily per profession.");
         bool ok=true;for(int i=0;i<12;i++)ok &= ui.button(maine::field_ui::careerRow(i),740+i,maine::professions[i],job==i);
         const char* labels[]={"Enroll","Apprenticeship","Practice","Skill lesson","Promote","Personality"};

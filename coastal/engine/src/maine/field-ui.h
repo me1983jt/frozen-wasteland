@@ -10,7 +10,7 @@ inline constexpr Rect professionRow(int i){return {224+186*(i/6),62+32*(i%6),174
 inline constexpr Rect confirm{12,350,180,32}, cancel{408,350,180,32};
 inline constexpr Rect careerRow(int i){return {10+290*(i/6),145+26*(i%6),270,24};}
 inline constexpr Rect careerAction(int i){return {10+190*(i%3),310+32*(i/3),174,28};}
-inline constexpr Rect serviceRow(int i){return {10+190*(i%3),165+31*(i/3),174,27};}
+inline constexpr Rect serviceRow(int i){return {10+190*(i%3),156+26*(i/3),174,24};}
 inline constexpr Rect storyRow(int i){return {10+290*(i%2),165+32*(i/2),270,28};}
 inline constexpr bool inside(Rect r,int h){return r.x>=0&&r.y>=0&&r.w>0&&r.h>0&&r.x+r.w<=width&&r.y+r.h<=h;}
 inline constexpr bool intersects(Rect a,Rect b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;}
