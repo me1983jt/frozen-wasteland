@@ -1,0 +1,105 @@
+{
+  "pack": "Maine: Frozen Wasteland - 8 Maine title/menu/loading screens (art/backgrnd)",
+  "repo_folder": "assets/art-32bit/backgrnd-16x9/",
+  "status": "approved by Justin Dec 24, 2026; pushed to me1983jt/frozen-wasteland",
+  "format": "PNG 32-bit RGBA, true 16:9 fullscreen 1920x1080, no black bars, no stretching, no baked text",
+  "note": "Only the primary 1920x1080 files are in the repo. Hi-res masters, 640x480 PNGs and 8-bit FRM fallbacks stay local.",
+  "screens": {
+    "me_bg_mainmenu": {
+      "path": "me_bg_mainmenu.png",
+      "bytes": 3644632,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "method": "smart vertical crop, bottom-aligned (rows 216-864 of master): keeps blank sign, both lanterns, cabin, full road foreground; trims only upper sky/tree tops",
+      "width": 1920,
+      "height": 1080
+    },
+    "me_bg_splash": {
+      "path": "me_bg_splash.png",
+      "bytes": 3949319,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "method": "smart vertical crop, centered (rows 108-756): keeps lighthouse lantern tip, aurora, keeper house, rocky shore and surf",
+      "width": 1920,
+      "height": 1080
+    },
+    "me_bg_coast": {
+      "path": "me_bg_coast.png",
+      "bytes": 3918885,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "method": "smart vertical crop, centered (rows 108-756): keeps lobster shacks, traps, pier and marsh",
+      "width": 1920,
+      "height": 1080
+    },
+    "me_bg_portland": {
+      "path": "me_bg_portland.png",
+      "bytes": 3318635,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "method": "smart vertical crop, top-aligned (rows 0-648): keeps brick warehouse rooflines/chimneys and the boat; trims only foreground ice",
+      "width": 1920,
+      "height": 1080
+    },
+    "me_bg_harmony": {
+      "path": "me_bg_harmony.png",
+      "bytes": 3892543,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "method": "smart vertical crop, centered (rows 108-756): keeps cabin roof, chimney with smoke, porch and steps",
+      "width": 1920,
+      "height": 1080
+    },
+    "me_bg_north": {
+      "path": "me_bg_north.png",
+      "bytes": 3720852,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "method": "smart vertical crop, centered (rows 108-756): keeps log cabin, chimney, frozen lake and shoreline",
+      "width": 1920,
+      "height": 1080
+    },
+    "me_bg_highway": {
+      "path": "me_bg_highway.png",
+      "bytes": 3945763,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "method": "smart vertical crop, centered (rows 108-756): keeps both trucks and the full snowplow blade",
+      "width": 1920,
+      "height": 1080
+    },
+    "me_bg_camp": {
+      "path": "me_bg_camp.png",
+      "bytes": 4057632,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "method": "16:9 extension: full master height kept, left/right edges extended by 192 px each (1536x864 canvas) with GenerateImage outpaint, color-matched and feather-blended; approved center kept intact. Needed because the shelter roof reaches the top and the rifle butt reaches the bottom, so any vertical crop clips one of them.",
+      "width": 1920,
+      "height": 1080
+    }
+  }
+}
