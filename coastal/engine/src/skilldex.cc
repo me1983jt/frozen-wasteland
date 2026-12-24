@@ -1,8 +1,8 @@
 #include "skilldex.h"
 
 #include <algorithm>
-#include <array>
 #include <cstdio>
+#include <vector>
 
 #include "color.h"
 #include "cycle.h"
@@ -25,11 +25,27 @@ namespace fallout {
 int skilldexOpen()
 {
     ScopedGameMode mode(GameMode::kSkilldex);
-    // Keep the event order consumed by the game's skill-use dispatcher.
-    constexpr std::array<int, 8> skills{
-        SKILL_SNEAK, SKILL_LOCKPICK, SKILL_STEAL, SKILL_TRAPS,
-        SKILL_FIRST_AID, SKILL_DOCTOR, SKILL_SCIENCE, SKILL_REPAIR
+    // Codes stay in the old order so the game's skill-use dispatcher does not shift.
+    struct FieldSkill {
+        int skill;
+        int code;
     };
+    constexpr FieldSkill fieldSkills[] = {
+        { SKILL_SNEAK, SKILLDEX_RC_SNEAK },
+        { SKILL_LOCKPICK, SKILLDEX_RC_LOCKPICK },
+        { SKILL_STEAL, SKILLDEX_RC_STEAL },
+        { SKILL_TRAPS, SKILLDEX_RC_TRAPS },
+        { SKILL_FIRST_AID, SKILLDEX_RC_FIRST_AID },
+        { SKILL_DOCTOR, SKILLDEX_RC_DOCTOR },
+        { SKILL_SCIENCE, SKILLDEX_RC_SCIENCE },
+        { SKILL_REPAIR, SKILLDEX_RC_REPAIR },
+    };
+    std::vector<FieldSkill> skills;
+    for (const FieldSkill& entry : fieldSkills) {
+        if (skillIsShown(entry.skill)) {
+            skills.push_back(entry);
+        }
+    }
     constexpr int width = 414;
     constexpr int height = 282;
     constexpr int margin = 14;
@@ -81,9 +97,9 @@ int skilldexOpen()
         width, rgb(30, 27, 21));
     fontSetCurrent(oldFont);
 
-    std::array<MaineMenuButtonArt, skills.size() + 1> buttons;
+    std::vector<MaineMenuButtonArt> buttons(skills.size() + 1);
     for (int index = 0; index < static_cast<int>(skills.size()); ++index) {
-        const int skill = skills[index];
+        const int skill = skills[index].skill;
         char label[64];
         snprintf(label, sizeof(label), "%s  %d%%", skillGetName(skill),
             std::clamp(skillGetValue(gDude, skill), 0, 999));
@@ -117,7 +133,7 @@ int skilldexOpen()
             break;
         }
         if (key >= 501 && key < 501 + static_cast<int>(skills.size())) {
-            result = key - 500;
+            result = skills[key - 501].code;
             break;
         }
         renderPresent();

@@ -906,12 +906,8 @@ static int _obj_use_explosive(Object* explosive)
 
             int delay = 10 * seconds;
 
-            int roll;
-            if (perkHasRank(gDude, PERK_DEMOLITION_EXPERT)) {
-                roll = ROLL_SUCCESS;
-            } else {
-                roll = skillRoll(gDude, SKILL_TRAPS, 0, nullptr);
-            }
+            // Traps is not offered. A set timer goes off on time.
+            int roll = ROLL_SUCCESS;
 
             int eventType;
             switch (roll) {

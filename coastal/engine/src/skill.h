@@ -48,13 +48,14 @@ static inline bool skillIsValid(int skill)
     return skill >= 0 && skill < SKILL_COUNT;
 }
 
-// Heavy weapons and energy weapons stay in the save as numbers.
-// They are not offered on the sheet. Theft, traps, books, and gambling stay.
+// Heavy weapons, energy weapons, and traps stay in the save as numbers.
+// They are not offered on the sheet. Theft, books, and gambling stay.
 static inline bool skillIsShown(int skill)
 {
     switch (skill) {
     case SKILL_BIG_GUNS:
     case SKILL_ENERGY_WEAPONS:
+    case SKILL_TRAPS:
         return false;
     default:
         return skillIsValid(skill);
