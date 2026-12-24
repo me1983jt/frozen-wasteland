@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 24, 2026 (1:45 PM ET) by RPG Bot*
+*Last updated: December 24, 2026 (1:47 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -99,6 +99,14 @@ Justin asked for the Maine World Map to be pushed for Grok Build once done (Dec 
 - The map is rotated 40° clockwise so the coast runs along the lower frame; true north is 40° clockwise from straight up, so draw `wm_compass_rose` rotated 40° clockwise (see `projection` in `manifest.json`).
 - Town names are not baked into the map; render labels at runtime from `towns[]` in `manifest.json`.
 - Pins are 64×64 sources; the manifest recommends drawing them at about 16 px because southern coast towns sit only 15–30 px apart.
+
+### B6. Critter animation audit — unused sci-fi / energy-weapon animations (Dec 24, 2026)
+Justin asked to drop unused sci-fi / energy-weapon animations from `assets/art-32bit/critters/`. Audit result: **verified Maine-only, nothing pruned** (0 files removed, 0 MB saved). The pack still has 275 files (168 `.FRM` fallbacks + 105 true 32-bit PNG sheets + `manifest.json` + `MAINE-CHARACTER-VISUAL-GUIDE.md`), 36.66 MB.
+- **Action codes present (21):** `AA` stand/idle, `AB` walk, `AK` pick up/loot, `AL` use item, `AN` dodge, `AO` hit from front, `AP` hit from back, `AQ` unarmed attack / wildlife attack, `AT` run, `BA` knockdown fall back, `BB` knockdown fall front (death fall), `BH` get up from back (armed humans), `BK` death/collapse (armed humans + wildlife), `CH` get up from front, `CJ` get up from back, `JC` rifle draw, `JD` rifle holster, `JH` rifle aim/ready, `JJ` rifle fire, `RA` dead body front, `RB` dead body back.
+- **Not present:** `BJ`, `BL`, `BM`, `BN`, `BO`, `BP`, `BQ`, `BR` or any other gore/sci-fi death; no `K*` (energy/SMG), `L*` (minigun), or `M*` (rocket) weapon animations.
+- **`BH` / `BK` kept on purpose:** in Fallout 2 these code names mean electrify / electrified-to-nothing, but our files are custom Maine motions (frame check: no sparks, burns, or gore). `BH` = Guard/Hunter/Raider getting up from lying on their back (14 frames). `BK` = normal death collapse (26 frames for Guard/Hunter/Raider, 8 frames for Goose/Moose/Bear). These characters have no other death animation, so deleting them would remove their deaths.
+- **Engine note for Grok Build:** vanilla FO2 death logic only picks `BH`/`BK` for electrical damage deaths, and otherwise uses `BA`/`BB` fall deaths. To play `BK` as the normal death for the armed humans and wildlife, map it in engine code.
+- `critters/manifest.json` now has `pruned_policy` and `maine_only_audit` (full roster with characters per code). Every listed file exists.
 
 ### C. Earlier local work (pending Justin's go-ahead)
 - **All 197 Maine Town Maps Dressed & Verified:** 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.

@@ -98,6 +98,354 @@
     "frm_files": 168,
     "png32_sheets": 105
   },
+  "pruned_policy": "Only realistic Maine actions are kept: idle, walk, run, pick up/loot, use, dodge, hit/flinch, unarmed attack, knockdown, get up, normal death/collapse, dead bodies, and rifle draw/holster/aim/fire. No sci-fi, energy-weapon, laser, plasma, flamer, electrical, explosion, gore, minigun, or rocket animations are included.",
+  "maine_only_audit": {
+    "date": "Dec 24, 2026",
+    "result": "VERIFIED MAINE-ONLY - nothing pruned",
+    "action_codes_present": [
+      "AA",
+      "AB",
+      "AK",
+      "AL",
+      "AN",
+      "AO",
+      "AP",
+      "AQ",
+      "AT",
+      "BA",
+      "BB",
+      "BH",
+      "BK",
+      "CH",
+      "CJ",
+      "JC",
+      "JD",
+      "JH",
+      "JJ",
+      "RA",
+      "RB"
+    ],
+    "files_removed": 0,
+    "bytes_removed": 0,
+    "bh_bk_note": "BH and BK are Fallout 2's electrify / electrified-to-nothing death slots by code name, but the files here are custom Maine motions rendered in Critter Press v3: BH = armed human getting up from lying on his back (14 frames), BK = normal death collapse (26 frames armed humans, 8 frames wildlife). Frame check shows no sparks, burns, or gore, so they are kept as real Maine get-up and death animations. Armed humans and wildlife have no other death animation. Engine note: vanilla FO2 only plays BH/BK for electrical damage deaths; to use BK as the normal death for these characters, Grok Build must map it in engine code.",
+    "roster": {
+      "AA": {
+        "action": "stand / idle",
+        "characters": [
+          "MF3DCV",
+          "MFBEAR",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGOSE",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFMOOS",
+          "MFRAID"
+        ],
+        "frm_files": 13,
+        "png32_sheets": 6
+      },
+      "AB": {
+        "action": "walk",
+        "characters": [
+          "MF3DCV",
+          "MFBEAR",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGOSE",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFMOOS",
+          "MFRAID"
+        ],
+        "frm_files": 13,
+        "png32_sheets": 6
+      },
+      "AK": {
+        "action": "pick up / loot",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFLOBS",
+          "MFMECH"
+        ],
+        "frm_files": 7,
+        "png32_sheets": 7
+      },
+      "AL": {
+        "action": "use item / operate",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFLOBS",
+          "MFMECH"
+        ],
+        "frm_files": 7,
+        "png32_sheets": 7
+      },
+      "AN": {
+        "action": "dodge",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFRAID"
+        ],
+        "frm_files": 10,
+        "png32_sheets": 7
+      },
+      "AO": {
+        "action": "hit / flinch from front",
+        "characters": [
+          "MF3DCV",
+          "MFBEAR",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGOSE",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFMOOS",
+          "MFRAID"
+        ],
+        "frm_files": 13,
+        "png32_sheets": 7
+      },
+      "AP": {
+        "action": "hit from back",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFRAID"
+        ],
+        "frm_files": 10,
+        "png32_sheets": 7
+      },
+      "AQ": {
+        "action": "unarmed attack (punch) / wildlife attack",
+        "characters": [
+          "MF3DCV",
+          "MFBEAR",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGOSE",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFMOOS",
+          "MFRAID"
+        ],
+        "frm_files": 13,
+        "png32_sheets": 7
+      },
+      "AT": {
+        "action": "run / charge",
+        "characters": [
+          "MF3DCV",
+          "MFBEAR",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGOSE",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFMOOS",
+          "MFRAID"
+        ],
+        "frm_files": 13,
+        "png32_sheets": 7
+      },
+      "BA": {
+        "action": "knockdown fall back",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFRAID"
+        ],
+        "frm_files": 10,
+        "png32_sheets": 7
+      },
+      "BB": {
+        "action": "knockdown fall front (death fall)",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFLOBS",
+          "MFMECH"
+        ],
+        "frm_files": 7,
+        "png32_sheets": 7
+      },
+      "BH": {
+        "action": "get up from fallen on back (armed humans; custom Maine motion in the FO2 electrify slot)",
+        "characters": [
+          "MFGRDM",
+          "MFHUNT",
+          "MFRAID"
+        ],
+        "frm_files": 3,
+        "png32_sheets": 0
+      },
+      "BK": {
+        "action": "death / collapse (armed humans + wildlife; custom Maine motion in the FO2 electrified-to-nothing slot)",
+        "characters": [
+          "MFBEAR",
+          "MFGOSE",
+          "MFGRDM",
+          "MFHUNT",
+          "MFMOOS",
+          "MFRAID"
+        ],
+        "frm_files": 6,
+        "png32_sheets": 0
+      },
+      "CH": {
+        "action": "get up from front",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFLOBS",
+          "MFMECH"
+        ],
+        "frm_files": 7,
+        "png32_sheets": 7
+      },
+      "CJ": {
+        "action": "get up from back",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFGRDM",
+          "MFHUNT",
+          "MFLOBS",
+          "MFMECH",
+          "MFRAID"
+        ],
+        "frm_files": 10,
+        "png32_sheets": 7
+      },
+      "JC": {
+        "action": "rifle draw",
+        "characters": [
+          "MFGRDM",
+          "MFHUNT",
+          "MFRAID"
+        ],
+        "frm_files": 3,
+        "png32_sheets": 0
+      },
+      "JD": {
+        "action": "rifle holster",
+        "characters": [
+          "MFGRDM",
+          "MFHUNT",
+          "MFRAID"
+        ],
+        "frm_files": 3,
+        "png32_sheets": 0
+      },
+      "JH": {
+        "action": "rifle aim / ready",
+        "characters": [
+          "MFGRDM",
+          "MFHUNT",
+          "MFRAID"
+        ],
+        "frm_files": 3,
+        "png32_sheets": 1
+      },
+      "JJ": {
+        "action": "rifle fire",
+        "characters": [
+          "MFGRDM",
+          "MFHUNT",
+          "MFRAID"
+        ],
+        "frm_files": 3,
+        "png32_sheets": 1
+      },
+      "RA": {
+        "action": "dead body (front)",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFLOBS",
+          "MFMECH"
+        ],
+        "frm_files": 7,
+        "png32_sheets": 7
+      },
+      "RB": {
+        "action": "dead body (back)",
+        "characters": [
+          "MF3DCV",
+          "MFBSEF",
+          "MFBSEM",
+          "MFBSKD",
+          "MFCIVF",
+          "MFLOBS",
+          "MFMECH"
+        ],
+        "frm_files": 7,
+        "png32_sheets": 7
+      }
+    }
+  },
   "visual_guide": "MAINE-CHARACTER-VISUAL-GUIDE.md",
   "characters": {
     "MF3DCV": {
