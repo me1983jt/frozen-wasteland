@@ -507,7 +507,7 @@ int skillRoll(Object* critter, int skill, int modifier, int* howMuch)
     if (critter == gDude && skill == SKILL_STEAL) {
         if (dudeHasState(DUDE_STATE_SNEAKING)) {
             if (dudeIsSneaking()) {
-                skillValue += 30;
+                skillValue += 45;
             }
         }
     }
@@ -1134,16 +1134,24 @@ int skillsPerformStealing(Object* thief, Object* target, Object* item, bool isPl
 
     int stealModifier = -_gStealCount + 1;
 
+    bool hidden = thief == gDude && dudeIsSneaking();
+
     if (thief != gDude || !perkHasRank(thief, PERK_PICKPOCKET)) {
         // -4% per item size
         stealModifier -= 4 * itemGetSize(item);
 
-        if (FID_TYPE(target->fid) == OBJ_TYPE_CRITTER) {
+        if (!hidden && FID_TYPE(target->fid) == OBJ_TYPE_CRITTER) {
             // check facing: -25% if face to face
             if (_is_hit_from_front(thief, target)) {
                 stealModifier -= 25;
             }
         }
+    }
+
+    if (hidden) {
+        stealModifier += 40;
+    } else if (thief == gDude && dudeHasState(DUDE_STATE_SNEAKING)) {
+        stealModifier += 10;
     }
 
     if ((target->data.critter.combat.results & (DAM_KNOCKED_OUT | DAM_KNOCKED_DOWN)) != 0) {

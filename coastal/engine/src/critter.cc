@@ -1200,7 +1200,10 @@ int sneakEventProcess(Object* obj, void* data)
         else if (sneak > 80)
             time = 400;
     } else {
-        time = 600;
+        time = 600 + sneak;
+        if (time > 1500) {
+            time = 1500;
+        }
         _sneak_working = true;
     }
 

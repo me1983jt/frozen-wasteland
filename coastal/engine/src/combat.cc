@@ -3853,6 +3853,14 @@ static int attackCompute(Attack* attack)
 
     int anim = critterGetAnimationForHitMode(attack->attacker, attack->hitMode);
     int accuracy = attackDetermineToHit(attack->attacker, attack->attacker->tile, attack->defender, attack->defenderHitLocation, attack->hitMode, true);
+    if (attack->attacker == gDude && dudeIsSneaking()
+        && attack->defender != nullptr
+        && gDude != attack->defender->data.critter.combat.whoHitMe) {
+        accuracy += 20;
+        if (accuracy > 95) {
+            accuracy = 95;
+        }
+    }
 
     bool isGrenade = false;
     int damageType = weaponGetDamageType(attack->attacker, attack->weapon);
@@ -3891,6 +3899,12 @@ static int attackCompute(Attack* attack)
         if ((attackType == ATTACK_TYPE_MELEE || attackType == ATTACK_TYPE_UNARMED) && attack->attacker == gDude) {
             if (perkHasRank(attack->attacker, PERK_SLAYER)) {
                 roll = ROLL_CRITICAL_SUCCESS;
+            }
+
+            if (dudeIsSneaking()
+                && !_is_hit_from_front(gDude, attack->defender)
+                && gDude != attack->defender->data.critter.combat.whoHitMe) {
+                damageMultiplier = 3;
             }
 
             if (perkHasRank(gDude, PERK_SILENT_DEATH)

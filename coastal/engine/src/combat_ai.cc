@@ -3513,8 +3513,11 @@ bool isWithinPerception(Object* critter, Object* target)
 
         if (target == gDude) {
             if (dudeIsSneaking()) {
-                maxDistance /= 4;
-                if (sneak > 120) {
+                maxDistance /= sneak > 100 ? 6 : 4;
+                if (sneak > 80) {
+                    maxDistance -= 1;
+                }
+                if (sneak > 150) {
                     maxDistance -= 1;
                 }
             } else if (dudeHasState(DUDE_STATE_SNEAKING)) {
@@ -3536,8 +3539,11 @@ bool isWithinPerception(Object* critter, Object* target)
 
     if (target == gDude) {
         if (dudeIsSneaking()) {
-            maxDistance /= 4;
-            if (sneak > 120) {
+            maxDistance /= sneak > 100 ? 6 : 4;
+            if (sneak > 80) {
+                maxDistance -= 1;
+            }
+            if (sneak > 150) {
                 maxDistance -= 1;
             }
         } else if (dudeHasState(DUDE_STATE_SNEAKING)) {

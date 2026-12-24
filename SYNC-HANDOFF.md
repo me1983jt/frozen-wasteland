@@ -104,6 +104,6 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 - Host preflight passed with the archive present only on the build machine: 27 C++ tests, 7 Python checks, 3 Java archive checks.
 - Android APK was not built here. This machine has no Android SDK and no CMake. The coastal workflow on `main` is the build, and it no longer requires `patch001.dat` to be in git.
 - The two older workflows still expect `alpha32-york-playable` and the source zip. They do not run on `main`.
-- Removed the old vault, metal, and combat-armor sprite sheets from Critter Press. The Maine character models stay. The vault background is now Camp raised.
+- Sneak and theft now matter. A working sneak is harder to spot, lasts longer, adds to theft, and makes the first unseen blow more likely and harder. York and Harmony can be lifted for jerky or scrap once a day.
 - Maine names now in play: Meth, steroids, coffee, moonshine, iodine, soda, homebrew. Town pay is goods. Bar Harbor titles are Lab Tech, Watch, Local, and Trader.
 

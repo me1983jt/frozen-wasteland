@@ -858,6 +858,12 @@ public:
     void awardXP(int amount) override {pcAddExperience(amount);}
     int projectChance(const maine::integration::Runtime& r) override {NativeCareerPlayer player;return maine::integration::careerChance(r,player,0);}
     int roll() override {return randomBetween(0,99);}
+    int theftChance() override {
+        int value = skillGetValue(gDude, SKILL_STEAL);
+        if (dudeIsSneaking()) value += 45;
+        else if (dudeHasState(DUDE_STATE_SNEAKING)) value += 10;
+        return value > 95 ? 95 : value;
+    }
     bool changeCaps(int delta) override {
         int before=caps();long long target=static_cast<long long>(before)+delta;
         if(target<0||target>1000000)return false;
@@ -933,7 +939,7 @@ void maineLiveServices(){
     int oldFont=fontGetCurrent();fontSetCurrent(101);bool hidden=cursorIsHidden();if(hidden)mouseShowCursor();
     int faction=0;bool done=false;const char* message="Select a live service. Pay with goods, not cash.";
     const char* names[]={"Civic","Trade","Independent"};
-    const char* labels[]={"Toggle survival","Meal (jerky)","Water (scrap)","Rest at lodging","Rent (beans)","House (scrap)","No cash account","No cash account","Supply job","Talk to contact","Join faction","Leave faction","Community labor","Power (parts)","Clinic (bandages)","Skill project"};
+    const char* labels[]={"Toggle survival","Meal (jerky)","Water (scrap)","Rest at lodging","Rent (beans)","House (scrap)","Lift jerky","Lift scrap","Supply job","Talk to contact","Join faction","Leave faction","Community labor","Power (parts)","Clinic (bandages)","Skill project"};
     while(!done&&!_game_user_wants_to_quit){
         maineUpdate();if(clockError)break;auto&r=*session;
         int win=windowCreate((screenGetWidth()-600)/2,(screenGetHeight()-420)/2,600,420,_colorTable[0],WINDOW_MODAL|WINDOW_MOVE_ON_TOP);if(win<0)break;

@@ -15,6 +15,7 @@ struct ServicePlayer {
  virtual void awardXP(int amount)=0;
  virtual int projectChance(const Runtime& r)=0;
  virtual int roll()=0;
+ virtual int theftChance()=0;
 };
 enum class Service { Survival, Meal, Water, Rest, Rent, House, Deposit, Withdraw, Job, Talk, Join, Leave, Community, Power, Clinic, SkillProject };
 inline int supplyCost(const Runtime&r){return rules::supplyPrice(r.world.towns.at(r.region).stock);}
@@ -29,7 +30,17 @@ inline const char* serviceAction(Runtime&r,ServicePlayer&p,Service action,int fa
  case Service::Rest:if(r.restDay[i]==d)return "Already rested here today.";if(!r.house[i]&&r.rentUntil[i]<=d)return "Rent lodging or own a home first.";if(!r.needs[2]&&!r.needs[3])return "Already rested and warm.";r.restDay[i]=d;r.needs[2]=std::max(0,r.needs[2]-(t.power?60:35));r.needs[3]=std::max(0,r.needs[3]-60);return "Rested at lodging; needs reduced.";
  case Service::Rent:if(r.house[i]||r.rentUntil[i]>d)return "Lodging already available.";if(!pay(226,1))return "Trade a tin of beans for a night.";r.rentUntil[i]=d+1;return "Lodging rented until next day.";
  case Service::House:if(r.house[i])return "House already owned.";if(!pay(276,4))return "A house costs four bundles of scrap.";r.house[i]=1;return "Local housing taken for scrap.";
- case Service::Deposit:case Service::Withdraw:return "The town does not keep cash.";
+ case Service::Deposit:case Service::Withdraw:{
+  if(r.liftDay[i]==d)return "Already tried the stores today.";
+  if(t.stock<=0)return "The stores are empty.";
+  if(t.trust<2)return "They are watching the stores.";
+  r.liftDay[i]=d;
+  int pid=action==Service::Deposit?284:276;
+  if(p.roll()>=p.theftChance()){t.trust=std::max(0,t.trust-8);return "Caught at the stores. Trust fell.";}
+  if(!p.giveGood(pid,1))return "No room for what you lifted.";
+  --t.stock;t.trust=std::max(0,t.trust-2);p.awardXP(8);
+  return pid==284?"Lifted a strip of jerky.":"Lifted a bundle of scrap.";
+ }
  case Service::Job:if(r.jobDay[i]==d)return "Daily job already completed here.";if(r.survival&&*std::max_element(r.needs.begin(),r.needs.end())>=90)return "Recover before working.";if(t.stock>=100)return "No supply work available.";if(!p.giveGood(276,2))return "Could not pay the scrap.";r.jobDay[i]=d;t.stock=std::min(100,t.stock+4);if(r.survival)r.needs[3]=std::min(100,r.needs[3]+8);p.awardXP(10);return "Supply job completed. Paid in scrap.";
  case Service::Talk:if(r.trustDay[i]==d)return "Already spoke with local contact today.";r.trustDay[i]=d;t.trust=std::min(100,t.trust+4);return "Local contact trust increased.";
  case Service::Join:case Service::Leave:if(faction<0||faction>=3)return "Invalid faction.";if(action==Service::Join){if(r.membership[faction])return "Already a member.";r.membership[faction]=1;return "Joined regional faction.";}if(!r.membership[faction])return "Not a member.";r.membership[faction]=0;return "Left regional faction.";
