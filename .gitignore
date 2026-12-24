@@ -1,0 +1,10 @@
+# Hard hygiene rule: NEVER commit Fallout 2 archives or palette files
+*.dat
+*.DAT
+color.pal
+COLOR.PAL
+.DS_Store
+node_modules/
+dist/
+build/
+out/
