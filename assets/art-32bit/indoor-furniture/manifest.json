@@ -1,0 +1,465 @@
+{
+  "pack": "maine-32bit-indoor-furniture-v2",
+  "category": "art/scenery (indoor furniture)",
+  "format": "32-bit RGBA PNG",
+  "count": 24,
+  "scale_note": "Calibrated to the ~63 px Maine Guard (MFGRDM) character sprite and the older Southern Coast interiors. The 21 oversized sprites flagged by the pixel-scale audit were rescaled from hi-res 32-bit RGBA masters with premultiplied-alpha LANCZOS, preserving aspect ratio, to the audit target visible heights (~65% of the old size). The 3 sprites that already passed (bakery pastry display case, indoor firewood rack, braided rag rug) are unchanged.",
+  "props": [
+    {
+      "id": "in_bed01",
+      "name": "Pine Cabin Bed with Plaid Blanket",
+      "png32": "in_bed01.png",
+      "category": "homes_cabins",
+      "visible_width": 59,
+      "visible_height": 62,
+      "canvas_width": 59,
+      "canvas_height": 62,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2515,
+        "scenery_proto_pid": 2595
+      },
+      "rescaled": true,
+      "png32_bytes": 7019
+    },
+    {
+      "id": "in_bunk1",
+      "name": "Rustic Camp Bunk Bed",
+      "png32": "in_bunk1.png",
+      "category": "homes_cabins",
+      "visible_width": 53,
+      "visible_height": 65,
+      "canvas_width": 53,
+      "canvas_height": 65,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2516,
+        "scenery_proto_pid": 2596
+      },
+      "rescaled": true,
+      "png32_bytes": 7876
+    },
+    {
+      "id": "in_table",
+      "name": "Worn Farmhouse Dining Table",
+      "png32": "in_table.png",
+      "category": "homes_cabins",
+      "visible_width": 59,
+      "visible_height": 55,
+      "canvas_width": 59,
+      "canvas_height": 55,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2517,
+        "scenery_proto_pid": 2597
+      },
+      "rescaled": true,
+      "png32_bytes": 5934
+    },
+    {
+      "id": "in_chair",
+      "name": "Ladder-Back Kitchen Chair",
+      "png32": "in_chair.png",
+      "category": "homes_cabins",
+      "visible_width": 23,
+      "visible_height": 40,
+      "canvas_width": 23,
+      "canvas_height": 40,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2518,
+        "scenery_proto_pid": 2598
+      },
+      "rescaled": true,
+      "png32_bytes": 2667
+    },
+    {
+      "id": "in_couch",
+      "name": "Worn Plaid Living Room Sofa",
+      "png32": "in_couch.png",
+      "category": "homes_cabins",
+      "visible_width": 56,
+      "visible_height": 52,
+      "canvas_width": 56,
+      "canvas_height": 52,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2519,
+        "scenery_proto_pid": 2599
+      },
+      "rescaled": true,
+      "png32_bytes": 5932
+    },
+    {
+      "id": "in_chest",
+      "name": "Aged Pine Dresser with Brass Pulls",
+      "png32": "in_chest.png",
+      "category": "homes_cabins",
+      "visible_width": 39,
+      "visible_height": 48,
+      "canvas_width": 39,
+      "canvas_height": 48,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2520,
+        "scenery_proto_pid": 2600
+      },
+      "rescaled": true,
+      "png32_bytes": 4649
+    },
+    {
+      "id": "in_booth",
+      "name": "Diner Red-Vinyl Booth",
+      "png32": "in_booth.png",
+      "category": "diner_kitchen_store",
+      "visible_width": 57,
+      "visible_height": 55,
+      "canvas_width": 57,
+      "canvas_height": 55,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2521,
+        "scenery_proto_pid": 2601
+      },
+      "rescaled": true,
+      "png32_bytes": 6606
+    },
+    {
+      "id": "in_stool",
+      "name": "Chrome-and-Red-Vinyl Diner Stool",
+      "png32": "in_stool.png",
+      "category": "diner_kitchen_store",
+      "visible_width": 21,
+      "visible_height": 40,
+      "canvas_width": 21,
+      "canvas_height": 40,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2522,
+        "scenery_proto_pid": 2602
+      },
+      "rescaled": true,
+      "png32_bytes": 2728
+    },
+    {
+      "id": "in_count",
+      "name": "General Store Counter with Cash Register",
+      "png32": "in_count.png",
+      "category": "diner_kitchen_store",
+      "visible_width": 66,
+      "visible_height": 80,
+      "canvas_width": 66,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2523,
+        "scenery_proto_pid": 2603
+      },
+      "rescaled": true,
+      "png32_bytes": 9893
+    },
+    {
+      "id": "in_shelf",
+      "name": "General Store Shelving Unit",
+      "png32": "in_shelf.png",
+      "category": "diner_kitchen_store",
+      "visible_width": 45,
+      "visible_height": 80,
+      "canvas_width": 45,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2524,
+        "scenery_proto_pid": 2604
+      },
+      "rescaled": true,
+      "png32_bytes": 9398
+    },
+    {
+      "id": "in_grill",
+      "name": "Diner Flat-Top Griddle and Range",
+      "png32": "in_grill.png",
+      "category": "diner_kitchen_store",
+      "visible_width": 74,
+      "visible_height": 80,
+      "canvas_width": 74,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2525,
+        "scenery_proto_pid": 2605
+      },
+      "rescaled": true,
+      "png32_bytes": 13033
+    },
+    {
+      "id": "in_donut",
+      "name": "Bakery Pastry Display Case",
+      "png32": "in_donut.png",
+      "category": "diner_kitchen_store",
+      "visible_width": 80,
+      "visible_height": 80,
+      "canvas_width": 80,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2526,
+        "scenery_proto_pid": 2606
+      },
+      "rescaled": false,
+      "png32_bytes": 13220
+    },
+    {
+      "id": "in_bench",
+      "name": "Mechanic's Workbench with Vise",
+      "png32": "in_bench.png",
+      "category": "workshop_garage_survival",
+      "visible_width": 69,
+      "visible_height": 65,
+      "canvas_width": 69,
+      "canvas_height": 65,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2527,
+        "scenery_proto_pid": 2607
+      },
+      "rescaled": true,
+      "png32_bytes": 9162
+    },
+    {
+      "id": "in_toolc",
+      "name": "Red Rolling Mechanic's Tool Chest",
+      "png32": "in_toolc.png",
+      "category": "workshop_garage_survival",
+      "visible_width": 43,
+      "visible_height": 60,
+      "canvas_width": 43,
+      "canvas_height": 60,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2528,
+        "scenery_proto_pid": 2608
+      },
+      "rescaled": true,
+      "png32_bytes": 6430
+    },
+    {
+      "id": "in_lockr",
+      "name": "Dented Olive-Gray Metal Locker",
+      "png32": "in_lockr.png",
+      "category": "workshop_garage_survival",
+      "visible_width": 43,
+      "visible_height": 80,
+      "canvas_width": 43,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2529,
+        "scenery_proto_pid": 2609
+      },
+      "rescaled": true,
+      "png32_bytes": 7484
+    },
+    {
+      "id": "in_gunrk",
+      "name": "Hunting Rifle and Fishing Rod Rack",
+      "png32": "in_gunrk.png",
+      "category": "workshop_garage_survival",
+      "visible_width": 32,
+      "visible_height": 80,
+      "canvas_width": 32,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2530,
+        "scenery_proto_pid": 2610
+      },
+      "rescaled": true,
+      "png32_bytes": 6447
+    },
+    {
+      "id": "in_woodb",
+      "name": "Indoor Firewood Rack with Kindling Box",
+      "png32": "in_woodb.png",
+      "category": "workshop_garage_survival",
+      "visible_width": 52,
+      "visible_height": 79,
+      "canvas_width": 52,
+      "canvas_height": 79,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2531,
+        "scenery_proto_pid": 2611
+      },
+      "rescaled": false,
+      "png32_bytes": 9144
+    },
+    {
+      "id": "in_radio",
+      "name": "Vintage Ham Radio Desk Setup",
+      "png32": "in_radio.png",
+      "category": "workshop_garage_survival",
+      "visible_width": 59,
+      "visible_height": 68,
+      "canvas_width": 59,
+      "canvas_height": 68,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2532,
+        "scenery_proto_pid": 2612
+      },
+      "rescaled": true,
+      "png32_bytes": 7699
+    },
+    {
+      "id": "in_desk1",
+      "name": "Oak Town-Hall Desk with Banker's Lamp",
+      "png32": "in_desk1.png",
+      "category": "town_hall_clinic_clutter",
+      "visible_width": 59,
+      "visible_height": 62,
+      "canvas_width": 59,
+      "canvas_height": 62,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2533,
+        "scenery_proto_pid": 2613
+      },
+      "rescaled": true,
+      "png32_bytes": 6962
+    },
+    {
+      "id": "in_filec",
+      "name": "Olive-Gray 4-Drawer Filing Cabinet",
+      "png32": "in_filec.png",
+      "category": "town_hall_clinic_clutter",
+      "visible_width": 41,
+      "visible_height": 80,
+      "canvas_width": 41,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2534,
+        "scenery_proto_pid": 2614
+      },
+      "rescaled": true,
+      "png32_bytes": 7358
+    },
+    {
+      "id": "in_medcb",
+      "name": "Chipped White-Enamel Medical Cabinet",
+      "png32": "in_medcb.png",
+      "category": "town_hall_clinic_clutter",
+      "visible_width": 55,
+      "visible_height": 80,
+      "canvas_width": 55,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2535,
+        "scenery_proto_pid": 2615
+      },
+      "rescaled": true,
+      "png32_bytes": 11829
+    },
+    {
+      "id": "in_cot01",
+      "name": "Folding Canvas Clinic Cot",
+      "png32": "in_cot01.png",
+      "category": "town_hall_clinic_clutter",
+      "visible_width": 58,
+      "visible_height": 50,
+      "canvas_width": 58,
+      "canvas_height": 50,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 2,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2536,
+        "scenery_proto_pid": 2616
+      },
+      "rescaled": true,
+      "png32_bytes": 4976
+    },
+    {
+      "id": "in_books",
+      "name": "Worn Wooden Bookcase with Brass Lantern",
+      "png32": "in_books.png",
+      "category": "town_hall_clinic_clutter",
+      "visible_width": 38,
+      "visible_height": 80,
+      "canvas_width": 38,
+      "canvas_height": 80,
+      "mode": "RGBA",
+      "blocks_movement": true,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2537,
+        "scenery_proto_pid": 2617
+      },
+      "rescaled": true,
+      "png32_bytes": 6984
+    },
+    {
+      "id": "in_rug01",
+      "name": "Braided Oval Rag Rug",
+      "png32": "in_rug01.png",
+      "category": "town_hall_clinic_clutter",
+      "visible_width": 54,
+      "visible_height": 37,
+      "canvas_width": 54,
+      "canvas_height": 37,
+      "mode": "RGBA",
+      "blocks_movement": false,
+      "footprint_hexes": 1,
+      "suggested_scenery_slot": {
+        "scenery_lst_art_index": 2538,
+        "scenery_proto_pid": 2618
+      },
+      "rescaled": false,
+      "png32_bytes": 4211
+    }
+  ]
+}
