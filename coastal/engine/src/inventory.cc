@@ -4314,7 +4314,7 @@ static int _barter_compute_value(Object* dude, Object* npc)
         barterModMult = 0.0099999998;
     }
 
-    int rounded = (int)(barterModMult * balancedCost + caps);
+    int rounded = (int)(barterModMult * balancedCost);
     return rounded;
 }
 
@@ -4572,8 +4572,8 @@ static void inventoryWindowRenderInnerInventories(Object* leftTable, Object* rig
                 snprintf(formattedText, sizeof(formattedText), "%s %d", messageListItem.text, weight);
             }
         } else {
-            int cost = objectGetCost(leftTable);
-            snprintf(formattedText, sizeof(formattedText), "$%d", cost);
+            int cost = objectGetCost(leftTable) - itemGetTotalCaps(leftTable);
+            snprintf(formattedText, sizeof(formattedText), "Worth %d", cost);
         }
 
         fontDrawText(windowBuffer + INVENTORY_TRADE_WINDOW_WIDTH * (INVENTORY_SLOT_HEIGHT * gInventorySlotsCount + INVENTORY_TRADE_INNER_LEFT_SCROLLER_Y_PAD) + INVENTORY_TRADE_INNER_LEFT_SCROLLER_X_PAD, formattedText, INVENTORY_SLOT_WIDTH_PAD, INVENTORY_TRADE_WINDOW_WIDTH, _colorTable[32767]);
@@ -4621,7 +4621,7 @@ static void inventoryWindowRenderInnerInventories(Object* leftTable, Object* rig
             }
         } else {
             int cost = _barter_compute_value(gDude, _target_stack[0]);
-            snprintf(formattedText, sizeof(formattedText), "$%d", cost);
+            snprintf(formattedText, sizeof(formattedText), "Worth %d", cost);
         }
 
         fontDrawText(windowBuffer + INVENTORY_TRADE_WINDOW_WIDTH * (INVENTORY_SLOT_HEIGHT * gInventorySlotsCount + INVENTORY_TRADE_INNER_RIGHT_SCROLLER_Y_PAD) + INVENTORY_TRADE_INNER_RIGHT_SCROLLER_X_PAD, formattedText, INVENTORY_SLOT_WIDTH_PAD, INVENTORY_TRADE_WINDOW_WIDTH, _colorTable[32767]);

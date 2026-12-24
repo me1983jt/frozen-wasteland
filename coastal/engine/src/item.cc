@@ -699,6 +699,47 @@ static bool _item_identical(Object* item1, Object* item2)
 // 0x477AE4
 char* itemGetName(Object* obj)
 {
+    if (obj != nullptr) {
+        const int pid = obj->pid & 0xFFFFFF;
+        const char* maine = nullptr;
+        switch (pid) {
+        case PROTO_ID_JET:
+            maine = "Meth";
+            break;
+        case PROTO_ID_JET_ANTIDOTE:
+            maine = "Meth antidote";
+            break;
+        case PROTO_ID_BUFF_OUT:
+            maine = "Steroids";
+            break;
+        case PROTO_ID_MENTATS:
+            maine = "Coffee";
+            break;
+        case PROTO_ID_PSYCHO:
+            maine = "Moonshine";
+            break;
+        case PROTO_ID_RADAWAY:
+            maine = "Iodine";
+            break;
+        case PROTO_ID_NUKA_COLA:
+            maine = "Soda";
+            break;
+        case PROTO_ID_BOOZE:
+            maine = "Homebrew";
+            break;
+        case PROTO_ID_MONEY:
+            maine = "Old caps";
+            break;
+        default:
+            break;
+        }
+        if (maine != nullptr) {
+            static char name[32];
+            snprintf(name, sizeof(name), "%s", maine);
+            _name_item = name;
+            return _name_item;
+        }
+    }
     _name_item = protoGetName(obj->pid);
     return _name_item;
 }

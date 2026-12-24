@@ -80,7 +80,7 @@ inline constexpr PerkText fallbackPerks[]{
     {"Weapon Flameboy", nullptr},
     {"Armor Advanced I", nullptr},
     {"Armor Advanced II", nullptr},
-    {"Jet Dependence", nullptr},
+    {"Meth Dependence", nullptr},
     {"Tragic Dependence", nullptr},
     {"Armor Charisma", nullptr},
     {"Gecko Skinning", nullptr},

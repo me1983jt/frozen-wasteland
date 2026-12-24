@@ -315,14 +315,14 @@
 {29800}{}{Kid}
 {29900}{}{Kid}
 {30000}{}{Gun Merchant}
-{30100}{}{Bar Harbor Enclave Lab Tech}
-{30200}{}{Bar Harbor Enclave Guard}
-{30300}{}{Bar Harbor Enclave Peasant}
-{30400}{}{Bar Harbor Enclave Peasant}
+{30100}{}{Bar Harbor Lab Tech}
+{30200}{}{Bar Harbor Watch}
+{30300}{}{Bar Harbor Local}
+{30400}{}{Bar Harbor Local}
 {30500}{}{Lo Pan Peasant}
 {30600}{}{Lo Pan Peasant}
 {30700}{}{Dock Worker}
-{30800}{}{Bar Harbor Enclave Merchant}
+{30800}{}{Bar Harbor Trader}
 {30900}{}{Keeng Ra'at}
 {31000}{}{Mousum - Stage 1}
 {31100}{}{Mousum - Stage 2}

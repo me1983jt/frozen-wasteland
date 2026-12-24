@@ -47,13 +47,13 @@ inline const char* storyAction(Runtime& r,ServicePlayer& p,CareerPlayer& career,
  case StoryAction::Post:
   if(i!=4||r.councilEnding<0)return "Finish the council agreement first.";
   if(!ready()||r.postDay==d||t.stock>98)return "Post-story job unavailable today.";
-  if(!p.changeCaps(12))return "Wage payment failed.";
-  r.postDay=d;t.stock+=2;p.awardXP(8);effort();return "Harmony supply assignment completed.";
+  if(!p.giveGood(276,2))return "Could not pay the scrap.";
+  r.postDay=d;t.stock+=2;p.awardXP(8);effort();return "Harmony supply assignment paid in scrap.";
  case StoryAction::BuyShop:
   if(r.shop[i])return "Shop already owned here.";
   if(t.trust<8)return "Build local trust to 8 first.";
-  if(p.caps()<120||!p.changeCaps(-120))return "Shop payment failed.";
-  r.shop[i]=1;return "Local shop entitlement purchased.";
+  if(!p.takeGood(276,4))return "The shop costs four bundles of scrap.";
+  r.shop[i]=1;return "Local shop taken for scrap.";
  case StoryAction::OperateShop:
   if(!r.shop[i]||r.shopAuto[i]||r.shopDay[i]==d||!ready()||t.stock<2||r.shopBalance[i]>999990)return "Shop operation unavailable today.";
   r.shopDay[i]=d;t.stock-=2;r.shopBalance[i]+=t.power?6:4;effort();return "Shop operated; revenue stored for collection.";
@@ -62,8 +62,8 @@ inline const char* storyAction(Runtime& r,ServicePlayer& p,CareerPlayer& career,
   r.shopAuto[i]=!r.shopAuto[i];return r.shopAuto[i]?"Automatic shop operation enabled tomorrow.":"Automatic shop operation paused.";
  case StoryAction::CollectShop:
   if(!r.shop[i]||!r.shopBalance[i])return "No local shop revenue.";
-  if(!p.changeCaps(r.shopBalance[i]))return "Collection failed; balance retained.";
-  r.shopBalance[i]=0;return "Shop revenue collected as native caps.";
+  if(!p.giveGood(276,std::max(1,std::min(r.shopBalance[i],12))))return "Collection failed; balance retained.";
+  r.shopBalance[i]=0;return "Shop goods collected.";
  }
  return "Invalid action.";
 }

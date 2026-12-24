@@ -326,6 +326,9 @@ int critterGetPoison(Object* critter)
 // 0x42D210
 int critterAdjustPoison(Object* critter, int amount)
 {
+    if (amount > 0) {
+        return 0;
+    }
     MessageListItem messageListItem;
 
     if (critter != gDude) {
@@ -377,29 +380,9 @@ int critterAdjustPoison(Object* critter, int amount)
 // 0x42D318
 int poisonEventProcess(Object* obj, void* data)
 {
-    if (obj != gDude) {
-        return 0;
-    }
-
-    critterAdjustPoison(obj, -2);
-    critterAdjustHitPoints(obj, -1);
-
-    interfaceRenderHitPoints(false);
-
-    MessageListItem messageListItem;
-    // You take damage from poison.
-    messageListItem.num = 3001;
-    if (messageListGetItem(&gMiscMessageList, &messageListItem)) {
-        displayMonitorAddMessage(messageListItem.text);
-    }
-
-    // NOTE: Uninline.
-    int hitPoints = critterGetHitPoints(obj);
-    if (hitPoints > 5) {
-        return 0;
-    }
-
-    return 1;
+    (void)obj;
+    (void)data;
+    return 0;
 }
 
 // 0x42D38C
@@ -411,6 +394,9 @@ int critterGetRadiation(Object* obj)
 // 0x42D3A4
 int critterAdjustRadiation(Object* obj, int amount)
 {
+    if (amount > 0) {
+        return 0;
+    }
     MessageListItem messageListItem;
 
     if (obj != gDude) {

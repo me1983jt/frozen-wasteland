@@ -1179,12 +1179,13 @@ static int characterEditorShowFieldRecord(bool creation)
     while (true) {
         sharedFpsLimiter.mark();
         fontSetCurrent(103);
-        const int total = tab == 0 ? PRIMARY_STAT_COUNT : tab == 1 ? SKILL_COUNT : tab == 3 ? static_cast<int>(perks.size()) : creation ? TRAIT_COUNT : traitCount;
+        const int total = tab == 0 ? PRIMARY_STAT_COUNT : tab == 1 ? skillShownCount() : tab == 3 ? static_cast<int>(perks.size()) : creation ? TRAIT_COUNT : traitCount;
         const int points = pcGetStat(PC_STAT_UNSPENT_SKILL_POINTS);
         int eligiblePerks[PERK_COUNT];
         const int perkChoices = !creation && tab == 3 && gCharacterEditorHasFreePerk
             ? perkGetAvailablePerks(gDude, eligiblePerks) : 0;
-        const int skillValue = tab == 1 ? skillGetValue(gDude, selected) : 0;
+        const int skillPick = tab == 1 ? skillShownAt(selected) : selected;
+        const int skillValue = tab == 1 ? skillGetValue(gDude, skillPick) : 0;
         const int cost = tab == 1 ? skillsGetCost(skillValue) : 0;
         const bool canUpgrade = tab == 1 && skillValue < 300 && points >= cost;
 
@@ -1229,9 +1230,10 @@ static int characterEditorShowFieldRecord(bool creation)
                 const int n = first + i;
                 const Rect box = rowBox(i);
                 plate(box, selected == n);
-                const char* name = tab == 0 ? statGetName(n) : tab == 1 ? skillGetName(n) : tab == 3 ? perkGetName(perks[n]) : traitGetName(creation ? n : activeTraits[n]);
+                const int rowId = tab == 1 ? skillShownAt(n) : n;
+                const char* name = tab == 0 ? statGetName(n) : tab == 1 ? skillGetName(rowId) : tab == 3 ? perkGetName(perks[n]) : traitGetName(creation ? n : activeTraits[n]);
                 const bool statControls = creation && tab == 0;
-                const bool marked = creation && (tab == 1 ? tagged(n) : tab == 2 && chosenTrait(n));
+                const bool marked = creation && (tab == 1 ? tagged(rowId) : tab == 2 && chosenTrait(n));
                 label({box.x, box.y, box.w - (statControls ? 138 : 68), box.h}, name);
                 if (statControls) {
                     plate(statButton(i, false));
@@ -1241,7 +1243,7 @@ static int characterEditorShowFieldRecord(bool creation)
                 }
                 if (tab == 0 || tab == 1 || tab == 3) {
                     snprintf(text, sizeof(text), tab == 1 ? "%d%%" : "%d",
-                        tab == 3 ? perkGetRank(gDude, perks[n]) : tab == 0 ? critterGetStat(gDude, n) : skillGetValue(gDude, n));
+                        tab == 3 ? perkGetRank(gDude, perks[n]) : tab == 0 ? critterGetStat(gDude, n) : skillGetValue(gDude, rowId));
                     label({box.x + box.w - (statControls ? 88 : 68), box.y, statControls ? 44 : 68, box.h}, text, true);
                 }
                 if (marked) {
@@ -1280,11 +1282,11 @@ static int characterEditorShowFieldRecord(bool creation)
                 label(pointsBox, text, true);
             }
             const char* title = tab == 0 ? statGetName(selected)
-                : tab == 1 ? skillGetName(selected)
+                : tab == 1 ? skillGetName(skillPick)
                 : tab == 3 ? (perks.empty() ? "No perks yet" : perkGetName(perks[selected]))
                 : (creation || traitCount) ? traitGetName(creation ? selected : activeTraits[selected]) : "No traits selected";
             const char* description = tab == 0 ? statGetDescription(selected)
-                : tab == 1 ? skillGetDescription(selected)
+                : tab == 1 ? skillGetDescription(skillPick)
                 : tab == 3 ? (perks.empty() ? nullptr : perkGetDescription(perks[selected]))
                 : (creation || traitCount) ? traitGetDescription(creation ? selected : activeTraits[selected]) : nullptr;
             label({rightX + 8, bodyY + 52, rightWidth - 16, 32}, title);
@@ -1301,7 +1303,7 @@ static int characterEditorShowFieldRecord(bool creation)
                 }
             }
             if (creation && tab != 0) {
-                const bool marked = tab == 1 ? tagged(selected) : chosenTrait(selected);
+                const bool marked = tab == 1 ? tagged(skillPick) : chosenTrait(selected);
                 plate(upgrade, true);
                 label(upgrade, tab == 1 ? (marked ? "Remove skill tag" : "Tag skill")
                     : (marked ? "Remove trait" : "Choose trait"), true);
@@ -1413,7 +1415,7 @@ static int characterEditorShowFieldRecord(bool creation)
             redraw = true;
         } else if (key == upgradeEvent && creation && tab != 0) {
             if (tab == 1) {
-                characterEditorToggleTaggedSkill(selected);
+                characterEditorToggleTaggedSkill(skillPick);
             } else {
                 characterEditorToggleOptionalTrait(selected);
             }
@@ -1429,7 +1431,7 @@ static int characterEditorShowFieldRecord(bool creation)
             windowShow(win);
             redraw = true;
         } else if (key == upgradeEvent && !creation && canUpgrade) {
-            skillAdd(gDude, selected);
+            skillAdd(gDude, skillPick);
             redraw = true;
         }
         sharedFpsLimiter.throttle();
@@ -1519,9 +1521,15 @@ static int characterEditorShowCreationBoard()
         traitBoxes[i] = box(880 + col * 188, 302 + row * 28, 182, 25);
     }
     Box skillBoxes[SKILL_COUNT];
+    int shownSkill = 0;
     for (int i = 0; i < SKILL_COUNT; ++i) {
-        const int col = i % 6;
-        const int row = i / 6;
+        if (!skillIsShown(i)) {
+            skillBoxes[i] = box(-2000, -2000, 1, 1);
+            continue;
+        }
+        const int col = shownSkill % 6;
+        const int row = shownSkill / 6;
+        ++shownSkill;
         skillBoxes[i] = box(24 + col * 206, 548 + row * 36, 198, 32);
     }
     const Box cancelBox = box(24, 664, 180, 48);
@@ -1605,6 +1613,7 @@ static int characterEditorShowCreationBoard()
             && hit(addBoxes[i], addEvent + i);
     }
     for (int i = 0; i < SKILL_COUNT && registered; ++i) {
+        if (!skillIsShown(i)) continue;
         registered = hit(skillBoxes[i], skillEvent + i);
     }
     for (int i = 0; i < TRAIT_COUNT && registered; ++i) {
@@ -1723,6 +1732,7 @@ static int characterEditorShowCreationBoard()
                 textIn(traitBoxes[i], traitGetName(i), on ? ink : muted, false);
             }
             for (int i = 0; i < SKILL_COUNT; ++i) {
+                if (!skillIsShown(i)) continue;
                 const bool on = tagged(i);
                 frame(skillBoxes[i], on ? tagFill : panel, on ? amberEdge : edge);
                 fontSetCurrent(101);
@@ -5905,6 +5915,9 @@ static void characterEditorToggleTaggedSkill(int skill)
             gCharacterEditorTempTaggedSkills[2] = -1;
         }
     } else {
+        if (!skillIsShown(skill)) {
+            return;
+        }
         if (gCharacterEditorTaggedSkillCount > 0) {
             insertionIndex = 0;
             for (int index = 0; index < 3; index++) {

@@ -519,7 +519,53 @@ int skillRoll(Object* critter, int skill, int modifier, int* howMuch)
 // 0x4AAB9C
 char* skillGetName(int skill)
 {
-    return skillIsValid(skill) ? gSkillDescriptions[skill].name : nullptr;
+    if (!skillIsValid(skill)) {
+        return nullptr;
+    }
+    switch (skill) {
+    case SKILL_SMALL_GUNS: {
+        static char name[] = "Guns";
+        return name;
+    }
+    case SKILL_UNARMED: {
+        static char name[] = "Fist";
+        return name;
+    }
+    case SKILL_MELEE_WEAPONS: {
+        static char name[] = "Blade";
+        return name;
+    }
+    case SKILL_THROWING: {
+        static char name[] = "Throw";
+        return name;
+    }
+    case SKILL_FIRST_AID: {
+        static char name[] = "First aid";
+        return name;
+    }
+    case SKILL_DOCTOR: {
+        static char name[] = "Medicine";
+        return name;
+    }
+    case SKILL_REPAIR: {
+        static char name[] = "Repair";
+        return name;
+    }
+    case SKILL_SPEECH: {
+        static char name[] = "Talk";
+        return name;
+    }
+    case SKILL_BARTER: {
+        static char name[] = "Trade";
+        return name;
+    }
+    case SKILL_OUTDOORSMAN: {
+        static char name[] = "Woods";
+        return name;
+    }
+    default:
+        return gSkillDescriptions[skill].name;
+    }
 }
 
 // 0x4AABC0

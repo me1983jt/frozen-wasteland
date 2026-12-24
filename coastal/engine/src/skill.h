@@ -48,6 +48,42 @@ static inline bool skillIsValid(int skill)
     return skill >= 0 && skill < SKILL_COUNT;
 }
 
+// Heavy weapons, energy weapons, theft, traps, book-learning, and gambling
+// stay in the save as numbers. They are not offered on the sheet.
+static inline bool skillIsShown(int skill)
+{
+    switch (skill) {
+    case SKILL_BIG_GUNS:
+    case SKILL_ENERGY_WEAPONS:
+    case SKILL_STEAL:
+    case SKILL_TRAPS:
+    case SKILL_SCIENCE:
+    case SKILL_GAMBLING:
+        return false;
+    default:
+        return skillIsValid(skill);
+    }
+}
+
+static inline int skillShownCount()
+{
+    int count = 0;
+    for (int skill = 0; skill < SKILL_COUNT; ++skill) {
+        if (skillIsShown(skill)) ++count;
+    }
+    return count;
+}
+
+static inline int skillShownAt(int index)
+{
+    for (int skill = 0; skill < SKILL_COUNT; ++skill) {
+        if (!skillIsShown(skill)) continue;
+        if (index == 0) return skill;
+        --index;
+    }
+    return SKILL_SMALL_GUNS;
+}
+
 } // namespace fallout
 
 #endif /* SKILL_H */

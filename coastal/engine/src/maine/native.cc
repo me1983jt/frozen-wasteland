@@ -413,16 +413,14 @@ void maineRecordLead(int pid)
                 notify("Jordan Ames: Take a look at the crates by the broken cart. Bring one back.");
                 return;
             }
-            const int reward = deliveryState() == BringReport ? 30 : 50;
-            Object* money = nullptr;
-            if (gDude && objectCreateWithFidPid(&money, -1, PROTO_ID_MONEY) == 0) {
-                if (itemAdd(gDude, money, reward) == 0) {
+            Object* pay = nullptr;
+            if (gDude && objectCreateWithFidPid(&pay, -1, 276) == 0) {
+                if (itemAdd(gDude, pay, 2) == 0) {
                     setDelivery(DeliveryPaid);
                     if (pinnedLead() == deliveryPin) togglePin(deliveryPin);
-                    notify(reward == 30 ? "Jordan Ames: Crates are dry? Good. Here's 30 caps. I'll send a cart."
-                                        : "Jordan Ames: You got the supplies moving. That's worth 50 caps.");
+                    notify("Jordan Ames: Crates are dry? Good. Here's scrap. I'll send a cart.");
                 } else {
-                    objectDestroy(money, nullptr);
+                    objectDestroy(pay, nullptr);
                 }
             }
         }
@@ -869,6 +867,27 @@ public:
         int result=itemCapsAdjust(gDude,delta);
         return result==0&&caps()==target;
     }
+    static bool sameGood(int stored, int want) { return stored == want || (stored & 0xFFFFFF) == want; }
+    bool takeGood(int pid, int count) override {
+        if (!gDude || count < 1) return false;
+        auto& inv = gDude->data.inventory;
+        for (int j = 0; j < inv.length; ++j) {
+            Object* item = inv.items[j].item;
+            if (item == nullptr || !sameGood(item->pid, pid) || inv.items[j].quantity < count) continue;
+            return itemRemove(gDude, item, count) == 0;
+        }
+        return false;
+    }
+    bool giveGood(int pid, int count) override {
+        if (!gDude || count < 1) return false;
+        Object* item = nullptr;
+        if (objectCreateWithFidPid(&item, -1, pid) != 0 || item == nullptr) return false;
+        if (itemAdd(gDude, item, count) != 0) {
+            objectDestroy(item, nullptr);
+            return false;
+        }
+        return true;
+    }
 };
 const char* maineServiceAction(int action,int faction){
     if(!gDude||isInCombat()||!session||clockError)return "Live services unavailable.";
@@ -889,13 +908,13 @@ void maineLiveStory(){
     int oldFont=fontGetCurrent();fontSetCurrent(101);bool hidden=cursorIsHidden();if(hidden)mouseShowCursor();
     int faction=0;bool done=false;const char* message="Choose an assignment or shop action.";
     const char* names[]={"Civic","Trade","Independent"};
-    const char* labels[]={"Background intro","York skill","York labor","Council skill","Council labor","Harmony job","Buy shop (120)","Operate shop","Toggle automation","Collect revenue"};
+    const char* labels[]={"Background intro","York skill","York labor","Council skill","Council labor","Harmony job","Buy shop (scrap)","Operate shop","Toggle automation","Collect goods"};
     while(!done&&!_game_user_wants_to_quit){
         maineUpdate();if(clockError)break;auto&r=*session;
         int win=windowCreate((screenGetWidth()-600)/2,(screenGetHeight()-420)/2,600,420,_colorTable[0],WINDOW_MODAL|WINDOW_MOVE_ON_TOP);if(win<0)break;
         FieldPanel ui(win,420);auto line=[&](int y,const char* t){ui.line(y,t);};char b[200];
         line(8,"MAINE FIELD JOURNAL  /  STORY & BUSINESS");
-        snprintf(b,sizeof(b),"%s | Day %d | Caps %d",r.region==0?"York":r.region==4?"Harmony":"Unmapped area",r.world.day,itemGetTotalCaps(gDude));line(30,b);
+        snprintf(b,sizeof(b),"%s | Day %d | Trade in goods",r.region==0?"York":r.region==4?"Harmony":"Unmapped area",r.world.day);line(30,b);
         snprintf(b,sizeof(b),"Background: %s | Introduction: %s",maine::backgrounds[r.world.background],r.introDone?"complete":"pending");line(52,b);
         snprintf(b,sizeof(b),"York: %s | Council: %s",r.yorkAgreement<0?"pending":names[r.yorkAgreement],r.councilEnding<0?"pending":names[r.councilEnding]);line(74,b);
         if(r.region>=0){int i=r.region;snprintf(b,sizeof(b),"Shop %s | Automation %s | Revenue %d | Stock %d",r.shop[i]?"owned":"none",r.shopAuto[i]?"on":"off",r.shopBalance[i],r.world.towns[i].stock);line(96,b);}
@@ -912,17 +931,17 @@ void maineLiveStory(){
 void maineLiveServices(){
     if(isInCombat()||!gDude||!session||clockError||screenGetWidth()<600||screenGetHeight()<420)return;
     int oldFont=fontGetCurrent();fontSetCurrent(101);bool hidden=cursorIsHidden();if(hidden)mouseShowCursor();
-    int faction=0;bool done=false;const char* message="Select a live service. Caps must be in main inventory.";
+    int faction=0;bool done=false;const char* message="Select a live service. Pay with goods, not cash.";
     const char* names[]={"Civic","Trade","Independent"};
-    const char* labels[]={"Toggle survival","Meal","Water","Rest at lodging","Rent (8 caps)","House (100 caps)","Deposit 10","Withdraw 10","Supply job","Talk to contact","Join faction","Leave faction","Community labor","Power (60 caps)","Clinic (12 caps)","Skill project"};
+    const char* labels[]={"Toggle survival","Meal (jerky)","Water (scrap)","Rest at lodging","Rent (beans)","House (scrap)","No cash account","No cash account","Supply job","Talk to contact","Join faction","Leave faction","Community labor","Power (parts)","Clinic (bandages)","Skill project"};
     while(!done&&!_game_user_wants_to_quit){
         maineUpdate();if(clockError)break;auto&r=*session;
         int win=windowCreate((screenGetWidth()-600)/2,(screenGetHeight()-420)/2,600,420,_colorTable[0],WINDOW_MODAL|WINDOW_MOVE_ON_TOP);if(win<0)break;
         FieldPanel ui(win,420);auto line=[&](int y,const char* t){ui.line(y,t);};char b[200];
         line(8,"MAINE FIELD JOURNAL  /  REGIONAL SERVICES");
-        snprintf(b,sizeof(b),"Day %d | Native caps %d | Bank %d | Survival %s",r.world.day,itemGetTotalCaps(gDude),r.bankBalance,r.survival?"on":"paused");line(30,b);
+        snprintf(b,sizeof(b),"Day %d | Goods only | Survival %s",r.world.day,r.survival?"on":"paused");line(30,b);
         snprintf(b,sizeof(b),"Needs: Hunger %d%% | Thirst %d%% | Cold %d%% | Fatigue %d%%",r.needs[0],r.needs[1],r.needs[2],r.needs[3]);line(52,b);
-        if(r.region>=0){auto&t=r.world.towns[r.region];snprintf(b,sizeof(b),"%s | Stock %d | Meal/water %d caps | Job %d caps | Power %s",r.region==0?"York":"Harmony",t.stock,maine::integration::supplyCost(r),maine::integration::jobPay(r),t.power?"on":"off");line(74,b);snprintf(b,sizeof(b),"Trust %d | Stability %d | Lodging %s | Snow %d%%",t.trust,t.stability,r.house[r.region]?"owned":r.rentUntil[r.region]>r.world.day?"rented":"none",r.world.snow[r.region]);line(96,b);}else line(74,"Unmapped area: travel to York or Harmony for services.");
+        if(r.region>=0){auto&t=r.world.towns[r.region];snprintf(b,sizeof(b),"%s | Stock %d | Meal jerky, water scrap | Power %s",r.region==0?"York":"Harmony",t.stock,t.power?"on":"off");line(74,b);snprintf(b,sizeof(b),"Trust %d | Stability %d | Lodging %s | Snow %d%%",t.trust,t.stability,r.house[r.region]?"owned":r.rentUntil[r.region]>r.world.day?"rented":"none",r.world.snow[r.region]);line(96,b);}else line(74,"Unmapped area: travel to York or Harmony for services.");
         snprintf(b,sizeof(b),"Selected faction: %s | Member %s | Reputation %d",names[faction],r.membership[faction]?"yes":"no",r.reputation[faction]);line(118,b);line(140,message);
         bool ok=true;for(int i=0;i<16;i++)ok &= ui.button(maine::field_ui::serviceRow(i),780+i,labels[i]);
         for(int i=0;i<3;i++)ok &= ui.button({10+i*190,350,174,23},800+i,names[i],faction==i);

@@ -1684,9 +1684,8 @@ void gameDialogRenderCaps()
     int oldFont = fontGetCurrent();
     fontSetCurrent(101);
 
-    int caps = itemGetTotalCaps(gDude);
     char text[20];
-    snprintf(text, sizeof(text), "$%d", caps);
+    snprintf(text, sizeof(text), "Trade");
 
     int width = fontGetStringWidth(text);
     if (width > 60) {

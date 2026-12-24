@@ -60,4 +60,7 @@ This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive pa
 - Host preflight passed with the archive present only on the build machine: 27 C++ tests, 7 Python checks, 3 Java archive checks.
 - Android APK was not built here. This machine has no Android SDK and no CMake. The coastal workflow on `main` is the build, and it no longer requires `patch001.dat` to be in git.
 - The two older workflows still expect `alpha32-york-playable` and the source zip. They do not run on `main`.
+- Dropped unused Fallout sheet skills (heavy weapons, energy weapons, theft, traps, books, gambling), new radiation, poison ticks, the cash bank, and Fallout perks with no Maine use.
+- Maine names now in play: Meth, steroids, coffee, moonshine, iodine, soda, homebrew. Town pay is goods. Bar Harbor titles are Lab Tech, Watch, Local, and Trader.
+
 

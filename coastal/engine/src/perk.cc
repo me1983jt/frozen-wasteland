@@ -243,6 +243,19 @@ int perksInit()
         }
     }
 
+    static char meth[] = "Meth Dependence";
+    static char steroid[] = "Steroid Dependence";
+    static char coffee[] = "Coffee Dependence";
+    static char moonshine[] = "Moonshine Dependence";
+    static char iodine[] = "Iodine Dependence";
+    static char soda[] = "Soda Dependence";
+    gPerkDescriptions[PERK_JET_ADDICTION].name = meth;
+    gPerkDescriptions[PERK_BUFFOUT_ADDICTION].name = steroid;
+    gPerkDescriptions[PERK_MENTATS_ADDICTION].name = coffee;
+    gPerkDescriptions[PERK_PSYCHO_ADDICTION].name = moonshine;
+    gPerkDescriptions[PERK_RADAWAY_ADDICTION].name = iodine;
+    gPerkDescriptions[PERK_NUKA_COLA_ADDICTION].name = soda;
+
     messageListRepositorySetStandardMessageList(STANDARD_MESSAGE_LIST_PERK, &gPerksMessageList);
 
     return 0;
@@ -512,6 +525,36 @@ int perkRemove(Object* critter, int perk)
     return 0;
 }
 
+// Fallout systems with no Maine use are not offered. A script can still force one.
+static bool mainePerkOffered(int perk)
+{
+    switch (perk) {
+    case PERK_RAD_RESISTANCE:
+    case PERK_FORTUNE_FINDER:
+    case PERK_MENTAL_BLOCK:
+    case PERK_SNAKEATER:
+    case PERK_MASTER_THIEF:
+    case PERK_PICKPOCKET:
+    case PERK_SCROUNGER:
+    case PERK_FLOWER_CHILD:
+    case PERK_MYSTERIOUS_STRANGER:
+    case PERK_CULT_OF_PERSONALITY:
+    case PERK_GAMBLER:
+    case PERK_DEMOLITION_EXPERT:
+    case PERK_KARMA_BEACON:
+    case PERK_THIEF:
+    case PERK_GECKO_SKINNING:
+    case PERK_POWERED_ARMOR:
+    case PERK_JINXED:
+    case PERK_NUKA_COLA_ADDICTION:
+    case PERK_RADAWAY_ADDICTION:
+    case PERK_TRAGIC_ADDICTION:
+        return false;
+    default:
+        return true;
+    }
+}
+
 // Returns perks available to pick.
 //
 // 0x496B44
@@ -519,7 +562,7 @@ int perkGetAvailablePerks(Object* critter, int* perks)
 {
     int count = 0;
     for (int perk = 0; perk < PERK_COUNT; perk++) {
-        if (perkCanAdd(critter, perk)) {
+        if (mainePerkOffered(perk) && perkCanAdd(critter, perk)) {
             perks[count] = perk;
             count++;
         }
