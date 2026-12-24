@@ -145,7 +145,37 @@ void traitsGetSelected(int* trait1, int* trait2)
 // 0x4B3B68
 char* traitGetName(int trait)
 {
-    return trait >= 0 && trait < TRAIT_COUNT ? gTraitDescriptions[trait].name : nullptr;
+    if (trait < 0 || trait >= TRAIT_COUNT) {
+        return nullptr;
+    }
+    switch (trait) {
+    case TRAIT_BLOODY_MESS: {
+        static char name[] = "Brutal";
+        return name;
+    }
+    case TRAIT_JINXED: {
+        static char name[] = "Crossed";
+        return name;
+    }
+    case TRAIT_GOOD_NATURED: {
+        static char name[] = "Neighborly";
+        return name;
+    }
+    case TRAIT_CHEM_RELIANT: {
+        static char name[] = "Hard user";
+        return name;
+    }
+    case TRAIT_CHEM_RESISTANT: {
+        static char name[] = "Steady";
+        return name;
+    }
+    case TRAIT_SEX_APPEAL: {
+        static char name[] = "Easy company";
+        return name;
+    }
+    default:
+        return gTraitDescriptions[trait].name;
+    }
 }
 
 // Returns a description of the specified trait, or `NULL` if the specified

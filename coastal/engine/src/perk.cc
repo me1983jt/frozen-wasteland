@@ -255,6 +255,20 @@ int perksInit()
     gPerkDescriptions[PERK_PSYCHO_ADDICTION].name = moonshine;
     gPerkDescriptions[PERK_RADAWAY_ADDICTION].name = iodine;
     gPerkDescriptions[PERK_NUKA_COLA_ADDICTION].name = soda;
+    static char cards[] = "Card habit";
+    static char woods[] = "Woods friend";
+    static char hide[] = "Hide work";
+    static char stitched[] = "Stitched hide";
+    static char plates[] = "Stitched plates";
+    static char burn[] = "Burn treatment";
+    static char burnPlates[] = "Burn plates";
+    gPerkDescriptions[PERK_TRAGIC_ADDICTION].name = cards;
+    gPerkDescriptions[PERK_ANIMAL_FRIEND].name = woods;
+    gPerkDescriptions[PERK_GECKO_SKINNING].name = hide;
+    gPerkDescriptions[PERK_DERMAL_IMPACT_ARMOR].name = stitched;
+    gPerkDescriptions[PERK_DERMAL_IMPACT_ASSAULT_ENHANCEMENT].name = plates;
+    gPerkDescriptions[PERK_PHOENIX_ARMOR_IMPLANTS].name = burn;
+    gPerkDescriptions[PERK_PHOENIX_ASSAULT_ENHANCEMENT].name = burnPlates;
 
     messageListRepositorySetStandardMessageList(STANDARD_MESSAGE_LIST_PERK, &gPerksMessageList);
 

@@ -283,6 +283,7 @@ static int characterEditorFolderViewDrawHeading(const char* string);
 static bool characterEditorFolderViewDrawString(const char* string);
 static bool characterEditorFolderViewDrawKillsEntry(const char* name, int kills);
 static int karmaInit();
+static bool maineOldMark(int gvar);
 static void karmaFree();
 static int karmaEntryCompare(const void* a1, const void* a2);
 static int genericReputationInit();
@@ -5132,6 +5133,9 @@ static int characterPrintToFile(const char* fileName)
 
     for (int index = 0; index < gKarmaEntriesLength; index++) {
         KarmaEntry* karmaEntry = &(gKarmaEntries[index]);
+        if (maineOldMark(karmaEntry->gvar)) {
+            continue;
+        }
         if (karmaEntry->gvar == GVAR_PLAYER_REPUTATION) {
             int reputation = 0;
             for (; reputation < gGenericReputationEntriesLength; reputation++) {
@@ -5144,8 +5148,7 @@ static int characterPrintToFile(const char* fileName)
             if (reputation < gGenericReputationEntriesLength) {
                 GenericReputationEntry* reputationDescription = &(gGenericReputationEntries[reputation]);
                 snprintf(title1, sizeof(title1),
-                    "  %s: %s (%s)",
-                    editorMessage(125),
+                    "  Standing: %s (%s)",
                     compat_itoa(gGameGlobalVars[GVAR_PLAYER_REPUTATION], title2, 10),
                     editorMessage(reputationDescription->name));
                 fileWriteString(title1, stream);
@@ -6093,6 +6096,20 @@ static void characterEditorToggleOptionalTrait(int trait)
     windowRefresh(gCharacterEditorWindow);
 }
 
+static bool maineOldMark(int gvar)
+{
+    switch (gvar) {
+    case GVAR_CHILDKILLER_REPUTATION:
+    case GVAR_REPUTATION_SLAVER:
+    case GVAR_REPUTATION_SLAVE_OWNER:
+    case GVAR_ENEMY_ARROYO:
+    case GVAR_START_ARROYO_TRIAL:
+        return true;
+    default:
+        return false;
+    }
+}
+
 // 0x43BCE0
 static void characterEditorDrawKarmaFolder()
 {
@@ -6104,6 +6121,9 @@ static void characterEditorDrawKarmaFolder()
     bool hasSelection = false;
     for (int index = 0; index < gKarmaEntriesLength; index++) {
         KarmaEntry* karmaDescription = &(gKarmaEntries[index]);
+        if (maineOldMark(karmaDescription->gvar)) {
+            continue;
+        }
         if (karmaDescription->gvar == GVAR_PLAYER_REPUTATION) {
             int reputation;
             for (reputation = 0; reputation < gGenericReputationEntriesLength; reputation++) {
@@ -6120,14 +6140,13 @@ static void characterEditorDrawKarmaFolder()
                 compat_itoa(gGameGlobalVars[GVAR_PLAYER_REPUTATION], reputationValue, 10);
 
                 snprintf(formattedText, sizeof(formattedText),
-                    "%s: %s (%s)",
-                    editorMessage(125),
+                    "Standing: %s (%s)",
                     reputationValue,
                     editorMessage(reputationDescription->name));
 
                 if (characterEditorFolderViewDrawString(formattedText)) {
                     gCharacterEditorFolderCardFrmId = karmaDescription->art_num;
-                    gCharacterEditorFolderCardTitle = editorMessage(125);
+                    gCharacterEditorFolderCardTitle = const_cast<char*>("Standing");
                     gCharacterEditorFolderCardSubtitle = nullptr;
                     gCharacterEditorFolderCardDescription = editorMessage(karmaDescription->description);
                     hasSelection = true;

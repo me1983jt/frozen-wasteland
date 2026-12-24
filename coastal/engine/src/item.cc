@@ -730,6 +730,38 @@ char* itemGetName(Object* obj)
         case PROTO_ID_MONEY:
             maine = "Old caps";
             break;
+        case PROTO_ID_DECK_OF_TRAGIC_CARDS:
+            maine = "Cards";
+            break;
+        case PROTO_ID_GEIGER_COUNTER_I:
+        case PROTO_ID_GEIGER_COUNTER_II:
+            maine = "Counter";
+            break;
+        case PROTO_ID_BIG_BOOK_OF_SCIENCE:
+            maine = "Field guide";
+            break;
+        case PROTO_ID_DEANS_ELECTRONICS:
+            maine = "Shop manual";
+            break;
+        case PROTO_ID_FIRST_AID_BOOK:
+            maine = "Aid notes";
+            break;
+        case PROTO_ID_GUNS_AND_BULLETS:
+            maine = "Gun notes";
+            break;
+        case PROTO_ID_SCOUT_HANDBOOK:
+            maine = "Woods notes";
+            break;
+        case PROTO_ID_POWER_ARMOR:
+            maine = "Sealed suit";
+            break;
+        case PROTO_ID_HARDENED_POWER_ARMOR:
+            maine = "Patched sealed suit";
+            break;
+        case PROTO_ID_ADVANCED_POWER_ARMOR:
+        case PROTO_ID_ADVANCED_POWER_ARMOR_MK_II:
+            maine = "Heavy sealed suit";
+            break;
         default:
             break;
         }
@@ -2442,13 +2474,8 @@ int miscItemTurnOn(Object* item)
         }
 
         if (item->pid == PROTO_ID_GEIGER_COUNTER_II) {
-            // You pass the Geiger counter over you body. The rem counter reads: %d
-            messageListItem.num = 8;
-            if (messageListGetItem(&gItemsMessageList, &messageListItem)) {
-                int radiation = critterGetRadiation(critter);
-                snprintf(text, sizeof(text), messageListItem.text, radiation);
-                displayMonitorAddMessage(text);
-            }
+            snprintf(text, sizeof(text), "The counter stays quiet.");
+            displayMonitorAddMessage(text);
         }
     }
 

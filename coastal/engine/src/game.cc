@@ -1028,9 +1028,9 @@ int gameSetGlobalVar(int var, int value)
             if (diff != 0) {
                 char formattedMessage[80];
                 if (diff > 0) {
-                    snprintf(formattedMessage, sizeof(formattedMessage), "You gained %d karma.", diff);
+                    snprintf(formattedMessage, sizeof(formattedMessage), "Your standing rose by %d.", diff);
                 } else {
-                    snprintf(formattedMessage, sizeof(formattedMessage), "You lost %d karma.", -diff);
+                    snprintf(formattedMessage, sizeof(formattedMessage), "Your standing fell by %d.", -diff);
                 }
                 displayMonitorAddMessage(formattedMessage);
             }

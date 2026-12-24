@@ -89,7 +89,7 @@ inline constexpr Greeting greetings[] = {
     {16777789, "Blair Ellsworth: I work here as a trader in Kittery. Stay warm out there."},
     {16777790, "Avery Frost: Welcome to the port. The road inland leads to Congress Street. Keep following it through the city districts."},
     {16777791, "Morgan Frost: I work here as a port guard in Portland. Stay warm out there."},
-    {16777792, "Casey Frost: I stock iodine and a Geiger counter at the docks. Check back in three days if the shelves are bare."},
+    {16777792, "Casey Frost: I stock iodine at the docks. Check back in three days if the shelves are bare."},
     {16777793, "Robin Frost: I work here as a caravan merchant in Portland. Stay warm out there."},
     {16777794, "Taylor Frost: I work here as a resident in Portland. Stay warm out there."},
     {16777795, "Jordan Frost: I work here as a resident in Portland. Stay warm out there."},

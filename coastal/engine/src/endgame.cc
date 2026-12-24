@@ -210,6 +210,8 @@ static int gEndgameEndingOverlay;
 // 0x43F788
 void endgamePlaySlideshow()
 {
+    // Old town endings are not part of this game.
+    return;
     if (endgameEndingSlideshowWindowInit() == -1) {
         return;
     }
@@ -233,6 +235,8 @@ void endgamePlaySlideshow()
 // 0x43F810
 void endgamePlayMovie()
 {
+    // The old ending movie is not part of this game.
+    return;
     backgroundSoundDelete();
     isoDisable();
     paletteFadeTo(gPaletteBlack);

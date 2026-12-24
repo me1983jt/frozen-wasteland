@@ -79,6 +79,6 @@ Other Drive items (RPG root folder `1noPLJAD19W_JdUDhnPPIW6SaZPYRqbQP`):
 - Host preflight passed with the archive present only on the build machine: 27 C++ tests, 7 Python checks, 3 Java archive checks.
 - Android APK was not built here. This machine has no Android SDK and no CMake. The coastal workflow on `main` is the build, and it no longer requires `patch001.dat` to be in git.
 - The two older workflows still expect `alpha32-york-playable` and the source zip. They do not run on `main`.
-- Theft, books, and gambling stay. Traps is not offered: the button never found anything, and a set timer no longer rolls that skill.
+- Old endings do not play. Slaver, childkiller, and Arroyo marks are not shown. Standing replaces karma. Traits and leftover gear use Maine names: Brutal, Crossed, Neighborly, Hard user, Steady, Easy company, Woods friend, sealed suit, and the field books.
 - Maine names now in play: Meth, steroids, coffee, moonshine, iodine, soda, homebrew. Town pay is goods. Bar Harbor titles are Lab Tech, Watch, Local, and Trader.
 
