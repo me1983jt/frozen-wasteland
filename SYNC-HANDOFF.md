@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 24, 2026 (1:47 PM ET) by RPG Bot*
+*Last updated: December 24, 2026 (9:35 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -64,7 +64,7 @@ Justin approved pushing these (Dec 24, 2026). Grok Build can pull `main` and wir
 | 2 | `assets/art-32bit/items/` | 24 ground-loot 1x 32-bit RGBA PNGs `mi_gnd_01` .. `mi_gnd_24` + `manifest.json` (names, sizes). **Rescaled Dec 24** to match the ~63 px character sprite (11 oversized items fixed; all 24 verified) | 25 | 63 KB |
 | 3 | `assets/art-32bit/icons/` | 18 Maine 128×128 32-bit RGBA emblem icons `sk_*.png` + `manifest.json`. **Skills are dropped**, so these are **Perk / Trait / Status icons** | 19 | 564 KB |
 | 4 | `assets/art-32bit/intrface/` | 38 HUD v2 PNGs (painted olive-drab steel, chipped paint, wood trim): 3-bar HP/AP/XP dock, chevron + drawer + Stats/Journal/Backpack, minimap, log, right dock + Combat button (centered), portrait + follower frames, 9 survival warning PNGs, 5 modal panels + `manifest.json` (exact 1920×1080 anchors) | 39 | 3.52 MB |
-| 5 | `assets/art-32bit/critters/` | 13 character codes (`MFGRDM`, `MF3DCV`, `MFCIVF`, `MFBSEM`, `MFBSEF`, `MFBSKD`, `MFLOBS`, `MFMECH`, `MFHUNT`, `MFRAID`, `MFGOSE`, `MFMOOS`, `MFBEAR`): 168 validated 8-bit `.FRM` fallbacks (28.5 MB, 0 forbidden palette pixels) + 105 true 32-bit RGBA PNG sheets (8.1 MB) + `manifest.json` + `MAINE-CHARACTER-VISUAL-GUIDE.md` | 275 | 36.66 MB |
+| 5 | `assets/art-32bit/critters/` | **v3 straight-stance 2x HD, LIVE NOW (Dec 24)** — 13 character codes (`MFGRDM`, `MF3DCV`, `MFCIVF`, `MFBSEM`, `MFBSEF`, `MFBSKD`, `MFLOBS`, `MFMECH`, `MFHUNT`, `MFRAID`, `MFGOSE`, `MFMOOS`, `MFBEAR`): **168/168 true 32-bit RGBA PNG sheets** (53.22 MB, native 2x HD, v3 straight legs + toes slightly outward, realistic weathered textures) + 168 validated 8-bit `.FRM` fallbacks (28.53 MB, 0 forbidden palette pixels, unchanged) + `manifest.json` + `MAINE-CHARACTER-VISUAL-GUIDE.md` | 338 | 81.86 MB |
 | 6 | `assets/art-32bit/misc/` | **LIVE NOW** — realistic `misc-v2`: 35 true 32-bit RGBA PNGs (9 `cursor_*.png`, 6 `hex_*.png` isometric markers, 20 `fx_*.png` combat/winter effects) + `manifest.json` (cursor hotspots, frame sizes, animation groups). Weathered painted style, no cartoon outlines, no baked text | 36 | 155 KB |
 | 7 | `assets/art-32bit/indoor-furniture/` | **LIVE NOW** — 24 indoor furniture 32-bit RGBA PNGs `in_*.png` + `manifest.json` (names, exact visible sizes, suggested scenery slots 2515–2538 / protos 2595–2618). Rescaled to ~65% to match the ~63 px character sprite and the older Southern Coast interiors | 25 | 191 KB |
 | 8 | `assets/art-32bit/southern-coast/` | **LIVE NOW** — 137 Southern Coast prop 1x 32-bit RGBA PNGs + `manifest.json` (names, categories, town tags, canvas/visible sizes, footprint, blockers, art slots/offsets). PNGs keep their matching art-slot names: 24 new `sc_*.png` plus 113 reused York Beach v3 / Ogunquit v6 / Portland v2 props (`ybs*`, `ogs*`, `mf*`, `pt*`) | 138 | 1.01 MB |
@@ -73,12 +73,12 @@ Justin approved pushing these (Dec 24, 2026). Grok Build can pull `main` and wir
 | 11 | `assets/art-32bit/shared-walls-tiles/` | **LIVE NOW** — 225 shared walls/doors in `walls/` + 190 floor/ground/roof tiles in `tiles/` (all tiles 80×36), 1x 32-bit RGBA PNGs + `manifest.json` listing every file as `walls/<name>.png` / `tiles/<name>.png` with exact dimensions, offsets, and source art index | 416 | 1.95 MB |
 | 12 | `assets/art-32bit/inventory-icons/` | **LIVE NOW** — 30 Maine inventory icon 1x 32-bit RGBA PNGs `mi_*.png` + `manifest.json` (names, categories, sizes, slot type) | 31 | 246 KB |
 | 13 | `assets/art-32bit/worldmap/` | **LIVE NOW** — 16:9 32-bit Maine World Map: 12 true 32-bit RGBA PNGs — real Maine winter topographic base map `wm_maine_base_1920x1080.png` (1920×1080, no baked text), 7 weathered pins/markers (`wm_pin_town`, `wm_pin_town_selected`, `wm_pin_landmark`, `wm_pin_camp`, `wm_pin_danger`, `wm_pin_quest`, `wm_player_marker`; 64×64, center anchor), `wm_trail_dot` (16×16), `wm_compass_rose` (160×160), seamless fog-of-war tile `wm_fog_tile` (512×512), snow vignette `wm_snow_vignette_1920x1080.png` + `manifest.json` (16 verified town coordinates with 1920×1080 x/y, anchors, map rotation/projection) | 13 | 5.68 MB |
-| | **Total (13 packs)** | | **1076** | **81.21 MB** |
+| | **Total (13 packs)** | | **1139** | **126.41 MB** |
 
 Critters layout: `assets/art-32bit/critters/<CODE>/frm/<CODE><ANIM>.FRM` and `assets/art-32bit/critters/<CODE>/png32/<CODE><ANIM>_32bit.png`. `manifest.json` lists every code, its animation codes, action names, fps, frames per direction, and file paths.
-- PNG sheet layout: fixed 56×88 px cells; columns = frames left to right; rows = 6 directions top to bottom (SE, E, NE, NW, W, SW); sheet height always 528.
-- **True 32-bit sheets included:** all 5 civilians (15 anims each), `MFLOBS` and `MFMECH` (13 anims each, all except AA/AB), `MFGRDM` (AA, AB, JH, JJ).
-- **FRM fallback only (no true 32-bit sheet yet):** all wildlife (`MFGOSE`, `MFMOOS`, `MFBEAR`), all of `MFHUNT` and `MFRAID`, `MFGRDM` combat anims, `MFLOBS`/`MFMECH` AA/AB. The palette-decoded preview PNGs for these were left out on purpose because they are not true 32-bit art.
+- PNG sheet layout (native 2x HD): columns = frames left to right; rows = 6 directions top to bottom (SE, E, NE, NW, W, SW). Cell sizes are 2x the old 1x sheets: humans **112×176 px** (sheet height 1056), Goose **144×192 px** (sheet height 1152), Black Bear **272×288 px** (sheet height 1728), Bull Moose **336×320 px** (sheet height 1920). Width = cell width × frames per direction. Each animation in `manifest.json` lists exact `png32_cell`, `png32_size`, and `png32_frames_per_direction`. To keep the old on-screen size, draw these sheets at 0.5×.
+- **True 32-bit sheets included:** all 168 animations for all 13 character codes (15 each for the 10 humans, 6 each for Goose, Moose, and Bear).
+- **FRM fallback:** the 168 validated 8-bit `.FRM` files stay in place as legacy fallback only; load the 2x HD PNG sheet when it exists (it now exists for every animation).
 
 ### B2. `art/misc` (cursors, hex markers, combat/winter effects) — LIVE NOW
 Justin approved the realistic `misc-v2` rebuild (Dec 24, 2026), and it is now live under `assets/art-32bit/misc/` (see B row 6). All files sit directly in that folder; `manifest.json` paths are plain filenames such as `cursor_pointer.png`. The earlier cartoony v1 was rejected and is not included.
@@ -107,6 +107,14 @@ Justin asked to drop unused sci-fi / energy-weapon animations from `assets/art-3
 - **`BH` / `BK` kept on purpose:** in Fallout 2 these code names mean electrify / electrified-to-nothing, but our files are custom Maine motions (frame check: no sparks, burns, or gore). `BH` = Guard/Hunter/Raider getting up from lying on their back (14 frames). `BK` = normal death collapse (26 frames for Guard/Hunter/Raider, 8 frames for Goose/Moose/Bear). These characters have no other death animation, so deleting them would remove their deaths.
 - **Engine note for Grok Build:** vanilla FO2 death logic only picks `BH`/`BK` for electrical damage deaths, and otherwise uses `BA`/`BB` fall deaths. To play `BK` as the normal death for the armed humans and wildlife, map it in engine code.
 - `critters/manifest.json` now has `pruned_policy` and `maine_only_audit` (full roster with characters per code). Every listed file exists.
+
+### B7. All 13 characters re-rendered as v3 straight-stance 2x HD 32-bit sheets (Dec 24, 2026)
+Justin approved the v3 stance fix (straighter legs, toes turned slightly outward) and asked for it on all 13 characters before map work. **All 13 character codes / 168 Maine-only animations are now live as v3 straight-stance 2x HD realistic 32-bit RGBA PNG sheets** under `assets/art-32bit/critters/<CODE>/png32/`.
+- **Cell sizes:** humans 112×176 px; Goose 144×192 px; Black Bear 272×288 px; Bull Moose 336×320 px. Sheet height = 6 × cell height; width = cell width × frames per direction. Alpha is binary (0 or 255).
+- **Files:** 168 PNG sheets (105 replaced 1x sheets + 63 newly added), 53.22 MB. `assets/art-32bit/critters/` now has 338 files, 81.86 MB. The 168 `.FRM` fallbacks are unchanged.
+- **Checks:** every sheet loads as RGBA, matches the manifest frame count, and has all 6 direction rows filled. The only empty cells are the last frame (frame 26) of the armed-human `BK` death sheets (`MFGRDM`, `MFHUNT`, `MFRAID`), which is also empty in the matching `.FRM` files: the body shrinks away over the last frames. Some contact shadows touch the left/right cell edge, the same as the earlier 1x sheets; no body pixels are cut off.
+- **Manifest:** `png32_missing` is now empty for every code, `counts.png32_sheets` = 168, and every animation has `png32`, `png32_bytes`, `png32_size`, `png32_frames_per_direction`, and `png32_cell`.
+- **Engine note for Grok Build:** these sheets are 2x the previous pixel size. If the game was drawing the old 56×88 human cells at 1:1, draw the new 112×176 cells at 0.5× (or use the cell size from `png32_cell`) so characters keep their size next to props and tiles.
 
 ### C. Earlier local work (pending Justin's go-ahead)
 - **All 197 Maine Town Maps Dressed & Verified:** 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.

@@ -4,99 +4,28 @@
   "status": "approved by Justin; pushed to me1983jt/frozen-wasteland Dec 24, 2026",
   "note_codes": "The guide lists 12 cast entries; elders are two codes (MFBSEM/MFBSEF), so there are 13 character codes.",
   "directions": "6 directions, order SE, E, NE, NW, W, SW (Fallout 2 convention)",
-  "png32_sheet_layout": "32-bit RGBA sheet rendered from the 3D model (8x supersampled, downscaled to 1x with contact shadow). Fixed cell 56x88 px; columns = frames left to right; rows = 6 directions top to bottom (SE, E, NE, NW, W, SW). Sheet height is always 528 (6 x 88); width = 56 x frames per direction.",
+  "png32_sheet_layout": "32-bit RGBA sheet rendered from the v3 straight-stance 3D model (8x supersampled, downscaled to native 2x HD with contact shadow). Columns = frames left to right; rows = 6 directions top to bottom (SE, E, NE, NW, W, SW). Cell size is 2x the old 1x sheets: humans 112x176 px (sheet height 1056), Goose 144x192 px (sheet height 1152), Black Bear 272x288 px (sheet height 1728), Bull Moose 336x320 px (sheet height 1920); width = cell width x frames per direction. Each animation lists its exact png32_cell. Alpha is binary (0 or 255).",
   "frm_note": "8-bit .FRM files are validated legacy fallback only (0 forbidden palette pixels: never index 54 or 228-255). When a 32-bit PNG sheet exists, load the PNG.",
-  "png32_missing_note": "No true 32-bit rendered sheets exist yet for these animations; only the 8-bit FRM fallback is included. The palette-decoded preview PNGs (armed-character per-frame PNGs and wildlife sheets, ~35-67 colors) were deliberately left out because they are not true 32-bit art. True 32-bit sheets for these can be rendered from the Critter Press v3 models next.",
+  "png32_missing_note": "None missing: all 168 Maine-only animations across all 13 character codes now have a true 32-bit RGBA PNG sheet (v3 straight-stance, native 2x HD).",
   "png32_missing": {
     "MF3DCV": [],
-    "MFBEAR": [
-      "AA",
-      "AB",
-      "AO",
-      "AQ",
-      "AT",
-      "BK"
-    ],
+    "MFBEAR": [],
     "MFBSEF": [],
     "MFBSEM": [],
     "MFBSKD": [],
     "MFCIVF": [],
-    "MFGOSE": [
-      "AA",
-      "AB",
-      "AO",
-      "AQ",
-      "AT",
-      "BK"
-    ],
-    "MFGRDM": [
-      "AN",
-      "AO",
-      "AP",
-      "AQ",
-      "AT",
-      "BA",
-      "BH",
-      "BK",
-      "CJ",
-      "JC",
-      "JD"
-    ],
-    "MFHUNT": [
-      "AA",
-      "AB",
-      "AN",
-      "AO",
-      "AP",
-      "AQ",
-      "AT",
-      "BA",
-      "BH",
-      "BK",
-      "CJ",
-      "JC",
-      "JD",
-      "JH",
-      "JJ"
-    ],
-    "MFLOBS": [
-      "AA",
-      "AB"
-    ],
-    "MFMECH": [
-      "AA",
-      "AB"
-    ],
-    "MFMOOS": [
-      "AA",
-      "AB",
-      "AO",
-      "AQ",
-      "AT",
-      "BK"
-    ],
-    "MFRAID": [
-      "AA",
-      "AB",
-      "AN",
-      "AO",
-      "AP",
-      "AQ",
-      "AT",
-      "BA",
-      "BH",
-      "BK",
-      "CJ",
-      "JC",
-      "JD",
-      "JH",
-      "JJ"
-    ]
+    "MFGOSE": [],
+    "MFGRDM": [],
+    "MFHUNT": [],
+    "MFLOBS": [],
+    "MFMECH": [],
+    "MFMOOS": [],
+    "MFRAID": []
   },
   "counts": {
     "character_codes": 13,
     "frm_files": 168,
-    "png32_sheets": 105
+    "png32_sheets": 168
   },
   "pruned_policy": "Only realistic Maine actions are kept: idle, walk, run, pick up/loot, use, dodge, hit/flinch, unarmed attack, knockdown, get up, normal death/collapse, dead bodies, and rifle draw/holster/aim/fire. No sci-fi, energy-weapon, laser, plasma, flamer, electrical, explosion, gore, minigun, or rocket animations are included.",
   "maine_only_audit": {
@@ -478,12 +407,16 @@
           "directions": 6,
           "action": "stand / idle",
           "png32": "MF3DCV/png32/MF3DCVAA_32bit.png",
-          "png32_bytes": 13238,
+          "png32_bytes": 46433,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MF3DCV/frm/MF3DCVAB.FRM",
@@ -493,12 +426,16 @@
           "directions": 6,
           "action": "walk",
           "png32": "MF3DCV/png32/MF3DCVAB_32bit.png",
-          "png32_bytes": 108112,
+          "png32_bytes": 383037,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AK": {
           "frm": "MF3DCV/frm/MF3DCVAK.FRM",
@@ -508,12 +445,16 @@
           "directions": 6,
           "action": "pick up",
           "png32": "MF3DCV/png32/MF3DCVAK_32bit.png",
-          "png32_bytes": 95621,
+          "png32_bytes": 387625,
           "png32_size": [
-            504,
-            528
+            1008,
+            1056
           ],
-          "png32_frames_per_direction": 9
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AL": {
           "frm": "MF3DCV/frm/MF3DCVAL.FRM",
@@ -523,12 +464,16 @@
           "directions": 6,
           "action": "use item",
           "png32": "MF3DCV/png32/MF3DCVAL_32bit.png",
-          "png32_bytes": 96969,
+          "png32_bytes": 399781,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MF3DCV/frm/MF3DCVAN.FRM",
@@ -538,12 +483,16 @@
           "directions": 6,
           "action": "dodge",
           "png32": "MF3DCV/png32/MF3DCVAN_32bit.png",
-          "png32_bytes": 93696,
+          "png32_bytes": 372006,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MF3DCV/frm/MF3DCVAO.FRM",
@@ -553,12 +502,16 @@
           "directions": 6,
           "action": "hit from front",
           "png32": "MF3DCV/png32/MF3DCVAO_32bit.png",
-          "png32_bytes": 71255,
+          "png32_bytes": 290895,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MF3DCV/frm/MF3DCVAP.FRM",
@@ -568,12 +521,16 @@
           "directions": 6,
           "action": "hit from back",
           "png32": "MF3DCV/png32/MF3DCVAP_32bit.png",
-          "png32_bytes": 70694,
+          "png32_bytes": 289562,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MF3DCV/frm/MF3DCVAQ.FRM",
@@ -583,12 +540,16 @@
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
           "png32": "MF3DCV/png32/MF3DCVAQ_32bit.png",
-          "png32_bytes": 130314,
+          "png32_bytes": 461787,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MF3DCV/frm/MF3DCVAT.FRM",
@@ -598,12 +559,16 @@
           "directions": 6,
           "action": "run",
           "png32": "MF3DCV/png32/MF3DCVAT_32bit.png",
-          "png32_bytes": 138256,
+          "png32_bytes": 478869,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MF3DCV/frm/MF3DCVBA.FRM",
@@ -613,12 +578,16 @@
           "directions": 6,
           "action": "knockdown fall back",
           "png32": "MF3DCV/png32/MF3DCVBA_32bit.png",
-          "png32_bytes": 83152,
+          "png32_bytes": 289497,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BB": {
           "frm": "MF3DCV/frm/MF3DCVBB.FRM",
@@ -628,12 +597,16 @@
           "directions": 6,
           "action": "knockdown fall front (death fall)",
           "png32": "MF3DCV/png32/MF3DCVBB_32bit.png",
-          "png32_bytes": 61180,
+          "png32_bytes": 242611,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CH": {
           "frm": "MF3DCV/frm/MF3DCVCH.FRM",
@@ -643,12 +616,16 @@
           "directions": 6,
           "action": "get up from front",
           "png32": "MF3DCV/png32/MF3DCVCH_32bit.png",
-          "png32_bytes": 128759,
+          "png32_bytes": 456364,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MF3DCV/frm/MF3DCVCJ.FRM",
@@ -658,12 +635,16 @@
           "directions": 6,
           "action": "get up from back",
           "png32": "MF3DCV/png32/MF3DCVCJ_32bit.png",
-          "png32_bytes": 198717,
+          "png32_bytes": 707035,
           "png32_size": [
-            952,
-            528
+            1904,
+            1056
           ],
-          "png32_frames_per_direction": 17
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RA": {
           "frm": "MF3DCV/frm/MF3DCVRA.FRM",
@@ -673,12 +654,16 @@
           "directions": 6,
           "action": "dead body (front)",
           "png32": "MF3DCV/png32/MF3DCVRA_32bit.png",
-          "png32_bytes": 11878,
+          "png32_bytes": 40782,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RB": {
           "frm": "MF3DCV/frm/MF3DCVRB.FRM",
@@ -688,14 +673,22 @@
           "directions": 6,
           "action": "dead body (back)",
           "png32": "MF3DCV/png32/MF3DCVRB_32bit.png",
-          "png32_bytes": 10390,
+          "png32_bytes": 36168,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFBEAR": {
       "name": "Maine Black Bear",
@@ -707,7 +700,7 @@
         "AT",
         "BK"
       ],
-      "png32_count": 0,
+      "png32_count": 6,
       "frm_count": 6,
       "animations": {
         "AA": {
@@ -717,7 +710,17 @@
           "frames_per_direction": 1,
           "directions": 6,
           "action": "stand / idle",
-          "png32": null
+          "png32": "MFBEAR/png32/MFBEARAA_32bit.png",
+          "png32_bytes": 68638,
+          "png32_size": [
+            272,
+            1728
+          ],
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            272,
+            288
+          ]
         },
         "AB": {
           "frm": "MFBEAR/frm/MFBEARAB.FRM",
@@ -726,7 +729,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "walk",
-          "png32": null
+          "png32": "MFBEAR/png32/MFBEARAB_32bit.png",
+          "png32_bytes": 518369,
+          "png32_size": [
+            2176,
+            1728
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            272,
+            288
+          ]
         },
         "AO": {
           "frm": "MFBEAR/frm/MFBEARAO.FRM",
@@ -735,7 +748,17 @@
           "frames_per_direction": 5,
           "directions": 6,
           "action": "hit / flinch",
-          "png32": null
+          "png32": "MFBEAR/png32/MFBEARAO_32bit.png",
+          "png32_bytes": 349291,
+          "png32_size": [
+            1360,
+            1728
+          ],
+          "png32_frames_per_direction": 5,
+          "png32_cell": [
+            272,
+            288
+          ]
         },
         "AQ": {
           "frm": "MFBEAR/frm/MFBEARAQ.FRM",
@@ -744,7 +767,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "attack",
-          "png32": null
+          "png32": "MFBEAR/png32/MFBEARAQ_32bit.png",
+          "png32_bytes": 567272,
+          "png32_size": [
+            2176,
+            1728
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            272,
+            288
+          ]
         },
         "AT": {
           "frm": "MFBEAR/frm/MFBEARAT.FRM",
@@ -753,7 +786,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "run / charge",
-          "png32": null
+          "png32": "MFBEAR/png32/MFBEARAT_32bit.png",
+          "png32_bytes": 547495,
+          "png32_size": [
+            2176,
+            1728
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            272,
+            288
+          ]
         },
         "BK": {
           "frm": "MFBEAR/frm/MFBEARBK.FRM",
@@ -762,9 +805,23 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "death / collapse",
-          "png32": null
+          "png32": "MFBEAR/png32/MFBEARBK_32bit.png",
+          "png32_bytes": 436065,
+          "png32_size": [
+            2176,
+            1728
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            272,
+            288
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        272,
+        288
+      ]
     },
     "MFBSEF": {
       "name": "Maine Elder Woman",
@@ -796,12 +853,16 @@
           "directions": 6,
           "action": "stand / idle",
           "png32": "MFBSEF/png32/MFBSEFAA_32bit.png",
-          "png32_bytes": 10725,
+          "png32_bytes": 33919,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFBSEF/frm/MFBSEFAB.FRM",
@@ -811,12 +872,16 @@
           "directions": 6,
           "action": "walk",
           "png32": "MFBSEF/png32/MFBSEFAB_32bit.png",
-          "png32_bytes": 85915,
+          "png32_bytes": 283504,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AK": {
           "frm": "MFBSEF/frm/MFBSEFAK.FRM",
@@ -826,12 +891,16 @@
           "directions": 6,
           "action": "pick up",
           "png32": "MFBSEF/png32/MFBSEFAK_32bit.png",
-          "png32_bytes": 77638,
+          "png32_bytes": 289133,
           "png32_size": [
-            504,
-            528
+            1008,
+            1056
           ],
-          "png32_frames_per_direction": 9
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AL": {
           "frm": "MFBSEF/frm/MFBSEFAL.FRM",
@@ -841,12 +910,16 @@
           "directions": 6,
           "action": "use item",
           "png32": "MFBSEF/png32/MFBSEFAL_32bit.png",
-          "png32_bytes": 76802,
+          "png32_bytes": 294320,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFBSEF/frm/MFBSEFAN.FRM",
@@ -856,12 +929,16 @@
           "directions": 6,
           "action": "dodge",
           "png32": "MFBSEF/png32/MFBSEFAN_32bit.png",
-          "png32_bytes": 74635,
+          "png32_bytes": 276727,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFBSEF/frm/MFBSEFAO.FRM",
@@ -871,12 +948,16 @@
           "directions": 6,
           "action": "hit from front",
           "png32": "MFBSEF/png32/MFBSEFAO_32bit.png",
-          "png32_bytes": 55450,
+          "png32_bytes": 212157,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFBSEF/frm/MFBSEFAP.FRM",
@@ -886,12 +967,16 @@
           "directions": 6,
           "action": "hit from back",
           "png32": "MFBSEF/png32/MFBSEFAP_32bit.png",
-          "png32_bytes": 55851,
+          "png32_bytes": 212514,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFBSEF/frm/MFBSEFAQ.FRM",
@@ -901,12 +986,16 @@
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
           "png32": "MFBSEF/png32/MFBSEFAQ_32bit.png",
-          "png32_bytes": 103887,
+          "png32_bytes": 349302,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFBSEF/frm/MFBSEFAT.FRM",
@@ -916,12 +1005,16 @@
           "directions": 6,
           "action": "run",
           "png32": "MFBSEF/png32/MFBSEFAT_32bit.png",
-          "png32_bytes": 109260,
+          "png32_bytes": 360070,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFBSEF/frm/MFBSEFBA.FRM",
@@ -931,12 +1024,16 @@
           "directions": 6,
           "action": "knockdown fall back",
           "png32": "MFBSEF/png32/MFBSEFBA_32bit.png",
-          "png32_bytes": 63737,
+          "png32_bytes": 210562,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BB": {
           "frm": "MFBSEF/frm/MFBSEFBB.FRM",
@@ -946,12 +1043,16 @@
           "directions": 6,
           "action": "knockdown fall front (death fall)",
           "png32": "MFBSEF/png32/MFBSEFBB_32bit.png",
-          "png32_bytes": 48235,
+          "png32_bytes": 178650,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CH": {
           "frm": "MFBSEF/frm/MFBSEFCH.FRM",
@@ -961,12 +1062,16 @@
           "directions": 6,
           "action": "get up from front",
           "png32": "MFBSEF/png32/MFBSEFCH_32bit.png",
-          "png32_bytes": 100976,
+          "png32_bytes": 334930,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFBSEF/frm/MFBSEFCJ.FRM",
@@ -976,12 +1081,16 @@
           "directions": 6,
           "action": "get up from back",
           "png32": "MFBSEF/png32/MFBSEFCJ_32bit.png",
-          "png32_bytes": 154543,
+          "png32_bytes": 521370,
           "png32_size": [
-            952,
-            528
+            1904,
+            1056
           ],
-          "png32_frames_per_direction": 17
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RA": {
           "frm": "MFBSEF/frm/MFBSEFRA.FRM",
@@ -991,12 +1100,16 @@
           "directions": 6,
           "action": "dead body (front)",
           "png32": "MFBSEF/png32/MFBSEFRA_32bit.png",
-          "png32_bytes": 9130,
+          "png32_bytes": 29553,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RB": {
           "frm": "MFBSEF/frm/MFBSEFRB.FRM",
@@ -1006,14 +1119,22 @@
           "directions": 6,
           "action": "dead body (back)",
           "png32": "MFBSEF/png32/MFBSEFRB_32bit.png",
-          "png32_bytes": 8242,
+          "png32_bytes": 26636,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFBSEM": {
       "name": "Maine Elder Man",
@@ -1045,12 +1166,16 @@
           "directions": 6,
           "action": "stand / idle",
           "png32": "MFBSEM/png32/MFBSEMAA_32bit.png",
-          "png32_bytes": 11274,
+          "png32_bytes": 37777,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFBSEM/frm/MFBSEMAB.FRM",
@@ -1060,12 +1185,16 @@
           "directions": 6,
           "action": "walk",
           "png32": "MFBSEM/png32/MFBSEMAB_32bit.png",
-          "png32_bytes": 91128,
+          "png32_bytes": 306901,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AK": {
           "frm": "MFBSEM/frm/MFBSEMAK.FRM",
@@ -1075,12 +1204,16 @@
           "directions": 6,
           "action": "pick up",
           "png32": "MFBSEM/png32/MFBSEMAK_32bit.png",
-          "png32_bytes": 82661,
+          "png32_bytes": 310386,
           "png32_size": [
-            504,
-            528
+            1008,
+            1056
           ],
-          "png32_frames_per_direction": 9
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AL": {
           "frm": "MFBSEM/frm/MFBSEMAL.FRM",
@@ -1090,12 +1223,16 @@
           "directions": 6,
           "action": "use item",
           "png32": "MFBSEM/png32/MFBSEMAL_32bit.png",
-          "png32_bytes": 79604,
+          "png32_bytes": 315937,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFBSEM/frm/MFBSEMAN.FRM",
@@ -1105,12 +1242,16 @@
           "directions": 6,
           "action": "dodge",
           "png32": "MFBSEM/png32/MFBSEMAN_32bit.png",
-          "png32_bytes": 77814,
+          "png32_bytes": 297958,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFBSEM/frm/MFBSEMAO.FRM",
@@ -1120,12 +1261,16 @@
           "directions": 6,
           "action": "hit from front",
           "png32": "MFBSEM/png32/MFBSEMAO_32bit.png",
-          "png32_bytes": 58843,
+          "png32_bytes": 231405,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFBSEM/frm/MFBSEMAP.FRM",
@@ -1135,12 +1280,16 @@
           "directions": 6,
           "action": "hit from back",
           "png32": "MFBSEM/png32/MFBSEMAP_32bit.png",
-          "png32_bytes": 58886,
+          "png32_bytes": 229990,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFBSEM/frm/MFBSEMAQ.FRM",
@@ -1150,12 +1299,16 @@
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
           "png32": "MFBSEM/png32/MFBSEMAQ_32bit.png",
-          "png32_bytes": 108330,
+          "png32_bytes": 368897,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFBSEM/frm/MFBSEMAT.FRM",
@@ -1165,12 +1318,16 @@
           "directions": 6,
           "action": "run",
           "png32": "MFBSEM/png32/MFBSEMAT_32bit.png",
-          "png32_bytes": 113376,
+          "png32_bytes": 378989,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFBSEM/frm/MFBSEMBA.FRM",
@@ -1180,12 +1337,16 @@
           "directions": 6,
           "action": "knockdown fall back",
           "png32": "MFBSEM/png32/MFBSEMBA_32bit.png",
-          "png32_bytes": 70016,
+          "png32_bytes": 234950,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BB": {
           "frm": "MFBSEM/frm/MFBSEMBB.FRM",
@@ -1195,12 +1356,16 @@
           "directions": 6,
           "action": "knockdown fall front (death fall)",
           "png32": "MFBSEM/png32/MFBSEMBB_32bit.png",
-          "png32_bytes": 53442,
+          "png32_bytes": 203980,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CH": {
           "frm": "MFBSEM/frm/MFBSEMCH.FRM",
@@ -1210,12 +1375,16 @@
           "directions": 6,
           "action": "get up from front",
           "png32": "MFBSEM/png32/MFBSEMCH_32bit.png",
-          "png32_bytes": 110113,
+          "png32_bytes": 372828,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFBSEM/frm/MFBSEMCJ.FRM",
@@ -1225,12 +1394,16 @@
           "directions": 6,
           "action": "get up from back",
           "png32": "MFBSEM/png32/MFBSEMCJ_32bit.png",
-          "png32_bytes": 164448,
+          "png32_bytes": 559305,
           "png32_size": [
-            952,
-            528
+            1904,
+            1056
           ],
-          "png32_frames_per_direction": 17
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RA": {
           "frm": "MFBSEM/frm/MFBSEMRA.FRM",
@@ -1240,12 +1413,16 @@
           "directions": 6,
           "action": "dead body (front)",
           "png32": "MFBSEM/png32/MFBSEMRA_32bit.png",
-          "png32_bytes": 10203,
+          "png32_bytes": 33468,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RB": {
           "frm": "MFBSEM/frm/MFBSEMRB.FRM",
@@ -1255,14 +1432,22 @@
           "directions": 6,
           "action": "dead body (back)",
           "png32": "MFBSEM/png32/MFBSEMRB_32bit.png",
-          "png32_bytes": 9488,
+          "png32_bytes": 31580,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFBSKD": {
       "name": "Maine Kid",
@@ -1294,12 +1479,16 @@
           "directions": 6,
           "action": "stand / idle",
           "png32": "MFBSKD/png32/MFBSKDAA_32bit.png",
-          "png32_bytes": 8123,
+          "png32_bytes": 25818,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFBSKD/frm/MFBSKDAB.FRM",
@@ -1309,12 +1498,16 @@
           "directions": 6,
           "action": "walk",
           "png32": "MFBSKD/png32/MFBSKDAB_32bit.png",
-          "png32_bytes": 66172,
+          "png32_bytes": 215919,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AK": {
           "frm": "MFBSKD/frm/MFBSKDAK.FRM",
@@ -1324,12 +1517,16 @@
           "directions": 6,
           "action": "pick up",
           "png32": "MFBSKD/png32/MFBSKDAK_32bit.png",
-          "png32_bytes": 57866,
+          "png32_bytes": 215685,
           "png32_size": [
-            504,
-            528
+            1008,
+            1056
           ],
-          "png32_frames_per_direction": 9
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AL": {
           "frm": "MFBSKD/frm/MFBSKDAL.FRM",
@@ -1339,12 +1536,16 @@
           "directions": 6,
           "action": "use item",
           "png32": "MFBSKD/png32/MFBSKDAL_32bit.png",
-          "png32_bytes": 60172,
+          "png32_bytes": 224642,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFBSKD/frm/MFBSKDAN.FRM",
@@ -1354,12 +1555,16 @@
           "directions": 6,
           "action": "dodge",
           "png32": "MFBSKD/png32/MFBSKDAN_32bit.png",
-          "png32_bytes": 56061,
+          "png32_bytes": 206406,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFBSKD/frm/MFBSKDAO.FRM",
@@ -1369,12 +1574,16 @@
           "directions": 6,
           "action": "hit from front",
           "png32": "MFBSKD/png32/MFBSKDAO_32bit.png",
-          "png32_bytes": 42088,
+          "png32_bytes": 160626,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFBSKD/frm/MFBSKDAP.FRM",
@@ -1384,12 +1593,16 @@
           "directions": 6,
           "action": "hit from back",
           "png32": "MFBSKD/png32/MFBSKDAP_32bit.png",
-          "png32_bytes": 41348,
+          "png32_bytes": 157301,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFBSKD/frm/MFBSKDAQ.FRM",
@@ -1399,12 +1612,16 @@
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
           "png32": "MFBSKD/png32/MFBSKDAQ_32bit.png",
-          "png32_bytes": 77043,
+          "png32_bytes": 256769,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFBSKD/frm/MFBSKDAT.FRM",
@@ -1414,12 +1631,16 @@
           "directions": 6,
           "action": "run",
           "png32": "MFBSKD/png32/MFBSKDAT_32bit.png",
-          "png32_bytes": 76804,
+          "png32_bytes": 253202,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFBSKD/frm/MFBSKDBA.FRM",
@@ -1429,12 +1650,16 @@
           "directions": 6,
           "action": "knockdown fall back",
           "png32": "MFBSKD/png32/MFBSKDBA_32bit.png",
-          "png32_bytes": 48831,
+          "png32_bytes": 161391,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BB": {
           "frm": "MFBSKD/frm/MFBSKDBB.FRM",
@@ -1444,12 +1669,16 @@
           "directions": 6,
           "action": "knockdown fall front (death fall)",
           "png32": "MFBSKD/png32/MFBSKDBB_32bit.png",
-          "png32_bytes": 37178,
+          "png32_bytes": 138636,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CH": {
           "frm": "MFBSKD/frm/MFBSKDCH.FRM",
@@ -1459,12 +1688,16 @@
           "directions": 6,
           "action": "get up from front",
           "png32": "MFBSKD/png32/MFBSKDCH_32bit.png",
-          "png32_bytes": 77742,
+          "png32_bytes": 259636,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFBSKD/frm/MFBSKDCJ.FRM",
@@ -1474,12 +1707,16 @@
           "directions": 6,
           "action": "get up from back",
           "png32": "MFBSKD/png32/MFBSKDCJ_32bit.png",
-          "png32_bytes": 116391,
+          "png32_bytes": 395787,
           "png32_size": [
-            952,
-            528
+            1904,
+            1056
           ],
-          "png32_frames_per_direction": 17
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RA": {
           "frm": "MFBSKD/frm/MFBSKDRA.FRM",
@@ -1489,12 +1726,16 @@
           "directions": 6,
           "action": "dead body (front)",
           "png32": "MFBSKD/png32/MFBSKDRA_32bit.png",
-          "png32_bytes": 6517,
+          "png32_bytes": 21421,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RB": {
           "frm": "MFBSKD/frm/MFBSKDRB.FRM",
@@ -1504,14 +1745,22 @@
           "directions": 6,
           "action": "dead body (back)",
           "png32": "MFBSKD/png32/MFBSKDRB_32bit.png",
-          "png32_bytes": 6273,
+          "png32_bytes": 20401,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFCIVF": {
       "name": "Maine Civilian Woman",
@@ -1543,12 +1792,16 @@
           "directions": 6,
           "action": "stand / idle",
           "png32": "MFCIVF/png32/MFCIVFAA_32bit.png",
-          "png32_bytes": 11370,
+          "png32_bytes": 37598,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFCIVF/frm/MFCIVFAB.FRM",
@@ -1558,12 +1811,16 @@
           "directions": 6,
           "action": "walk",
           "png32": "MFCIVF/png32/MFCIVFAB_32bit.png",
-          "png32_bytes": 93677,
+          "png32_bytes": 312634,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AK": {
           "frm": "MFCIVF/frm/MFCIVFAK.FRM",
@@ -1573,12 +1830,16 @@
           "directions": 6,
           "action": "pick up",
           "png32": "MFCIVF/png32/MFCIVFAK_32bit.png",
-          "png32_bytes": 83610,
+          "png32_bytes": 316943,
           "png32_size": [
-            504,
-            528
+            1008,
+            1056
           ],
-          "png32_frames_per_direction": 9
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AL": {
           "frm": "MFCIVF/frm/MFCIVFAL.FRM",
@@ -1588,12 +1849,16 @@
           "directions": 6,
           "action": "use item",
           "png32": "MFCIVF/png32/MFCIVFAL_32bit.png",
-          "png32_bytes": 83514,
+          "png32_bytes": 323322,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFCIVF/frm/MFCIVFAN.FRM",
@@ -1603,12 +1868,16 @@
           "directions": 6,
           "action": "dodge",
           "png32": "MFCIVF/png32/MFCIVFAN_32bit.png",
-          "png32_bytes": 80867,
+          "png32_bytes": 303500,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFCIVF/frm/MFCIVFAO.FRM",
@@ -1618,12 +1887,16 @@
           "directions": 6,
           "action": "hit from front",
           "png32": "MFCIVF/png32/MFCIVFAO_32bit.png",
-          "png32_bytes": 60313,
+          "png32_bytes": 234647,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFCIVF/frm/MFCIVFAP.FRM",
@@ -1633,12 +1906,16 @@
           "directions": 6,
           "action": "hit from back",
           "png32": "MFCIVF/png32/MFCIVFAP_32bit.png",
-          "png32_bytes": 60767,
+          "png32_bytes": 235515,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFCIVF/frm/MFCIVFAQ.FRM",
@@ -1648,12 +1925,16 @@
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
           "png32": "MFCIVF/png32/MFCIVFAQ_32bit.png",
-          "png32_bytes": 113728,
+          "png32_bytes": 381358,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFCIVF/frm/MFCIVFAT.FRM",
@@ -1663,12 +1944,16 @@
           "directions": 6,
           "action": "run",
           "png32": "MFCIVF/png32/MFCIVFAT_32bit.png",
-          "png32_bytes": 117578,
+          "png32_bytes": 390263,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFCIVF/frm/MFCIVFBA.FRM",
@@ -1678,12 +1963,16 @@
           "directions": 6,
           "action": "knockdown fall back",
           "png32": "MFCIVF/png32/MFCIVFBA_32bit.png",
-          "png32_bytes": 70236,
+          "png32_bytes": 235006,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BB": {
           "frm": "MFCIVF/frm/MFCIVFBB.FRM",
@@ -1693,12 +1982,16 @@
           "directions": 6,
           "action": "knockdown fall front (death fall)",
           "png32": "MFCIVF/png32/MFCIVFBB_32bit.png",
-          "png32_bytes": 53586,
+          "png32_bytes": 203140,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CH": {
           "frm": "MFCIVF/frm/MFCIVFCH.FRM",
@@ -1708,12 +2001,16 @@
           "directions": 6,
           "action": "get up from front",
           "png32": "MFCIVF/png32/MFCIVFCH_32bit.png",
-          "png32_bytes": 111294,
+          "png32_bytes": 377214,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFCIVF/frm/MFCIVFCJ.FRM",
@@ -1723,12 +2020,16 @@
           "directions": 6,
           "action": "get up from back",
           "png32": "MFCIVF/png32/MFCIVFCJ_32bit.png",
-          "png32_bytes": 167513,
+          "png32_bytes": 569502,
           "png32_size": [
-            952,
-            528
+            1904,
+            1056
           ],
-          "png32_frames_per_direction": 17
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RA": {
           "frm": "MFCIVF/frm/MFCIVFRA.FRM",
@@ -1738,12 +2039,16 @@
           "directions": 6,
           "action": "dead body (front)",
           "png32": "MFCIVF/png32/MFCIVFRA_32bit.png",
-          "png32_bytes": 9801,
+          "png32_bytes": 32807,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RB": {
           "frm": "MFCIVF/frm/MFCIVFRB.FRM",
@@ -1753,14 +2058,22 @@
           "directions": 6,
           "action": "dead body (back)",
           "png32": "MFCIVF/png32/MFCIVFRB_32bit.png",
-          "png32_bytes": 9175,
+          "png32_bytes": 30722,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFGOSE": {
       "name": "Goose (companion dog)",
@@ -1772,7 +2085,7 @@
         "AT",
         "BK"
       ],
-      "png32_count": 0,
+      "png32_count": 6,
       "frm_count": 6,
       "animations": {
         "AA": {
@@ -1782,7 +2095,17 @@
           "frames_per_direction": 1,
           "directions": 6,
           "action": "stand / idle",
-          "png32": null
+          "png32": "MFGOSE/png32/MFGOSEAA_32bit.png",
+          "png32_bytes": 19361,
+          "png32_size": [
+            144,
+            1152
+          ],
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            144,
+            192
+          ]
         },
         "AB": {
           "frm": "MFGOSE/frm/MFGOSEAB.FRM",
@@ -1791,7 +2114,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "walk",
-          "png32": null
+          "png32": "MFGOSE/png32/MFGOSEAB_32bit.png",
+          "png32_bytes": 147156,
+          "png32_size": [
+            1152,
+            1152
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            144,
+            192
+          ]
         },
         "AO": {
           "frm": "MFGOSE/frm/MFGOSEAO.FRM",
@@ -1800,7 +2133,17 @@
           "frames_per_direction": 5,
           "directions": 6,
           "action": "hit / flinch",
-          "png32": null
+          "png32": "MFGOSE/png32/MFGOSEAO_32bit.png",
+          "png32_bytes": 98656,
+          "png32_size": [
+            720,
+            1152
+          ],
+          "png32_frames_per_direction": 5,
+          "png32_cell": [
+            144,
+            192
+          ]
         },
         "AQ": {
           "frm": "MFGOSE/frm/MFGOSEAQ.FRM",
@@ -1809,7 +2152,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "attack",
-          "png32": null
+          "png32": "MFGOSE/png32/MFGOSEAQ_32bit.png",
+          "png32_bytes": 155694,
+          "png32_size": [
+            1152,
+            1152
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            144,
+            192
+          ]
         },
         "AT": {
           "frm": "MFGOSE/frm/MFGOSEAT.FRM",
@@ -1818,7 +2171,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "run / charge",
-          "png32": null
+          "png32": "MFGOSE/png32/MFGOSEAT_32bit.png",
+          "png32_bytes": 156245,
+          "png32_size": [
+            1152,
+            1152
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            144,
+            192
+          ]
         },
         "BK": {
           "frm": "MFGOSE/frm/MFGOSEBK.FRM",
@@ -1827,9 +2190,23 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "death / collapse",
-          "png32": null
+          "png32": "MFGOSE/png32/MFGOSEBK_32bit.png",
+          "png32_bytes": 120353,
+          "png32_size": [
+            1152,
+            1152
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            144,
+            192
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        144,
+        192
+      ]
     },
     "MFGRDM": {
       "name": "Armed Maine Guard / Ranger",
@@ -1850,7 +2227,7 @@
         "JH",
         "JJ"
       ],
-      "png32_count": 4,
+      "png32_count": 15,
       "frm_count": 15,
       "animations": {
         "AA": {
@@ -1861,12 +2238,16 @@
           "directions": 6,
           "action": "stand / idle",
           "png32": "MFGRDM/png32/MFGRDMAA_32bit.png",
-          "png32_bytes": 14335,
+          "png32_bytes": 47996,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFGRDM/frm/MFGRDMAB.FRM",
@@ -1876,12 +2257,16 @@
           "directions": 6,
           "action": "walk",
           "png32": "MFGRDM/png32/MFGRDMAB_32bit.png",
-          "png32_bytes": 112451,
+          "png32_bytes": 385661,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFGRDM/frm/MFGRDMAN.FRM",
@@ -1890,7 +2275,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "dodge",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMAN_32bit.png",
+          "png32_bytes": 373643,
+          "png32_size": [
+            896,
+            1056
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFGRDM/frm/MFGRDMAO.FRM",
@@ -1899,7 +2294,17 @@
           "frames_per_direction": 6,
           "directions": 6,
           "action": "hit from front",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMAO_32bit.png",
+          "png32_bytes": 308410,
+          "png32_size": [
+            672,
+            1056
+          ],
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFGRDM/frm/MFGRDMAP.FRM",
@@ -1908,7 +2313,17 @@
           "frames_per_direction": 6,
           "directions": 6,
           "action": "hit from back",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMAP_32bit.png",
+          "png32_bytes": 303913,
+          "png32_size": [
+            672,
+            1056
+          ],
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFGRDM/frm/MFGRDMAQ.FRM",
@@ -1917,7 +2332,17 @@
           "frames_per_direction": 11,
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMAQ_32bit.png",
+          "png32_bytes": 478115,
+          "png32_size": [
+            1232,
+            1056
+          ],
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFGRDM/frm/MFGRDMAT.FRM",
@@ -1926,7 +2351,17 @@
           "frames_per_direction": 10,
           "directions": 6,
           "action": "run",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMAT_32bit.png",
+          "png32_bytes": 494164,
+          "png32_size": [
+            1120,
+            1056
+          ],
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFGRDM/frm/MFGRDMBA.FRM",
@@ -1935,7 +2370,17 @@
           "frames_per_direction": 10,
           "directions": 6,
           "action": "knockdown fall back",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMBA_32bit.png",
+          "png32_bytes": 305916,
+          "png32_size": [
+            1120,
+            1056
+          ],
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BH": {
           "frm": "MFGRDM/frm/MFGRDMBH.FRM",
@@ -1944,7 +2389,17 @@
           "frames_per_direction": 14,
           "directions": 6,
           "action": "death (requested slot; engine electrify death)",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMBH_32bit.png",
+          "png32_bytes": 511463,
+          "png32_size": [
+            1568,
+            1056
+          ],
+          "png32_frames_per_direction": 14,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BK": {
           "frm": "MFGRDM/frm/MFGRDMBK.FRM",
@@ -1953,7 +2408,17 @@
           "frames_per_direction": 26,
           "directions": 6,
           "action": "death",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMBK_32bit.png",
+          "png32_bytes": 1164630,
+          "png32_size": [
+            2912,
+            1056
+          ],
+          "png32_frames_per_direction": 26,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFGRDM/frm/MFGRDMCJ.FRM",
@@ -1962,7 +2427,17 @@
           "frames_per_direction": 17,
           "directions": 6,
           "action": "get up from back",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMCJ_32bit.png",
+          "png32_bytes": 734198,
+          "png32_size": [
+            1904,
+            1056
+          ],
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JC": {
           "frm": "MFGRDM/frm/MFGRDMJC.FRM",
@@ -1971,7 +2446,17 @@
           "frames_per_direction": 9,
           "directions": 6,
           "action": "rifle draw",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMJC_32bit.png",
+          "png32_bytes": 195796,
+          "png32_size": [
+            1008,
+            1056
+          ],
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JD": {
           "frm": "MFGRDM/frm/MFGRDMJD.FRM",
@@ -1980,7 +2465,17 @@
           "frames_per_direction": 9,
           "directions": 6,
           "action": "rifle holster",
-          "png32": null
+          "png32": "MFGRDM/png32/MFGRDMJD_32bit.png",
+          "png32_bytes": 196483,
+          "png32_size": [
+            1008,
+            1056
+          ],
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JH": {
           "frm": "MFGRDM/frm/MFGRDMJH.FRM",
@@ -1990,12 +2485,16 @@
           "directions": 6,
           "action": "rifle aim / ready",
           "png32": "MFGRDM/png32/MFGRDMJH_32bit.png",
-          "png32_bytes": 69823,
+          "png32_bytes": 240708,
           "png32_size": [
-            280,
-            528
+            560,
+            1056
           ],
-          "png32_frames_per_direction": 5
+          "png32_frames_per_direction": 5,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JJ": {
           "frm": "MFGRDM/frm/MFGRDMJJ.FRM",
@@ -2005,14 +2504,22 @@
           "directions": 6,
           "action": "rifle fire",
           "png32": "MFGRDM/png32/MFGRDMJJ_32bit.png",
-          "png32_bytes": 44291,
+          "png32_bytes": 185402,
           "png32_size": [
-            224,
-            528
+            448,
+            1056
           ],
-          "png32_frames_per_direction": 4
+          "png32_frames_per_direction": 4,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFHUNT": {
       "name": "Maine Hunter / Trapper",
@@ -2033,7 +2540,7 @@
         "JH",
         "JJ"
       ],
-      "png32_count": 0,
+      "png32_count": 15,
       "frm_count": 15,
       "animations": {
         "AA": {
@@ -2043,7 +2550,17 @@
           "frames_per_direction": 1,
           "directions": 6,
           "action": "stand / idle",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTAA_32bit.png",
+          "png32_bytes": 51220,
+          "png32_size": [
+            112,
+            1056
+          ],
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFHUNT/frm/MFHUNTAB.FRM",
@@ -2052,7 +2569,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "walk",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTAB_32bit.png",
+          "png32_bytes": 415518,
+          "png32_size": [
+            896,
+            1056
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFHUNT/frm/MFHUNTAN.FRM",
@@ -2061,7 +2588,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "dodge",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTAN_32bit.png",
+          "png32_bytes": 401357,
+          "png32_size": [
+            896,
+            1056
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFHUNT/frm/MFHUNTAO.FRM",
@@ -2070,7 +2607,17 @@
           "frames_per_direction": 6,
           "directions": 6,
           "action": "hit from front",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTAO_32bit.png",
+          "png32_bytes": 330183,
+          "png32_size": [
+            672,
+            1056
+          ],
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFHUNT/frm/MFHUNTAP.FRM",
@@ -2079,7 +2626,17 @@
           "frames_per_direction": 6,
           "directions": 6,
           "action": "hit from back",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTAP_32bit.png",
+          "png32_bytes": 326525,
+          "png32_size": [
+            672,
+            1056
+          ],
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFHUNT/frm/MFHUNTAQ.FRM",
@@ -2088,7 +2645,17 @@
           "frames_per_direction": 11,
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTAQ_32bit.png",
+          "png32_bytes": 515134,
+          "png32_size": [
+            1232,
+            1056
+          ],
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFHUNT/frm/MFHUNTAT.FRM",
@@ -2097,7 +2664,17 @@
           "frames_per_direction": 10,
           "directions": 6,
           "action": "run",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTAT_32bit.png",
+          "png32_bytes": 529427,
+          "png32_size": [
+            1120,
+            1056
+          ],
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFHUNT/frm/MFHUNTBA.FRM",
@@ -2106,7 +2683,17 @@
           "frames_per_direction": 10,
           "directions": 6,
           "action": "knockdown fall back",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTBA_32bit.png",
+          "png32_bytes": 318596,
+          "png32_size": [
+            1120,
+            1056
+          ],
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BH": {
           "frm": "MFHUNT/frm/MFHUNTBH.FRM",
@@ -2115,7 +2702,17 @@
           "frames_per_direction": 14,
           "directions": 6,
           "action": "death (requested slot; engine electrify death)",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTBH_32bit.png",
+          "png32_bytes": 537436,
+          "png32_size": [
+            1568,
+            1056
+          ],
+          "png32_frames_per_direction": 14,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BK": {
           "frm": "MFHUNT/frm/MFHUNTBK.FRM",
@@ -2124,7 +2721,17 @@
           "frames_per_direction": 26,
           "directions": 6,
           "action": "death",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTBK_32bit.png",
+          "png32_bytes": 1257654,
+          "png32_size": [
+            2912,
+            1056
+          ],
+          "png32_frames_per_direction": 26,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFHUNT/frm/MFHUNTCJ.FRM",
@@ -2133,7 +2740,17 @@
           "frames_per_direction": 17,
           "directions": 6,
           "action": "get up from back",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTCJ_32bit.png",
+          "png32_bytes": 776721,
+          "png32_size": [
+            1904,
+            1056
+          ],
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JC": {
           "frm": "MFHUNT/frm/MFHUNTJC.FRM",
@@ -2142,7 +2759,17 @@
           "frames_per_direction": 9,
           "directions": 6,
           "action": "rifle draw",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTJC_32bit.png",
+          "png32_bytes": 210971,
+          "png32_size": [
+            1008,
+            1056
+          ],
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JD": {
           "frm": "MFHUNT/frm/MFHUNTJD.FRM",
@@ -2151,7 +2778,17 @@
           "frames_per_direction": 9,
           "directions": 6,
           "action": "rifle holster",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTJD_32bit.png",
+          "png32_bytes": 211223,
+          "png32_size": [
+            1008,
+            1056
+          ],
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JH": {
           "frm": "MFHUNT/frm/MFHUNTJH.FRM",
@@ -2160,7 +2797,17 @@
           "frames_per_direction": 5,
           "directions": 6,
           "action": "rifle aim / ready",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTJH_32bit.png",
+          "png32_bytes": 260330,
+          "png32_size": [
+            560,
+            1056
+          ],
+          "png32_frames_per_direction": 5,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JJ": {
           "frm": "MFHUNT/frm/MFHUNTJJ.FRM",
@@ -2169,9 +2816,23 @@
           "frames_per_direction": 4,
           "directions": 6,
           "action": "rifle fire",
-          "png32": null
+          "png32": "MFHUNT/png32/MFHUNTJJ_32bit.png",
+          "png32_bytes": 201571,
+          "png32_size": [
+            448,
+            1056
+          ],
+          "png32_frames_per_direction": 4,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFLOBS": {
       "name": "Maine Lobsterman / Fisherman",
@@ -2192,7 +2853,7 @@
         "RA",
         "RB"
       ],
-      "png32_count": 13,
+      "png32_count": 15,
       "frm_count": 15,
       "animations": {
         "AA": {
@@ -2202,7 +2863,17 @@
           "frames_per_direction": 1,
           "directions": 6,
           "action": "stand / idle",
-          "png32": null
+          "png32": "MFLOBS/png32/MFLOBSAA_32bit.png",
+          "png32_bytes": 47850,
+          "png32_size": [
+            112,
+            1056
+          ],
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFLOBS/frm/MFLOBSAB.FRM",
@@ -2211,7 +2882,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "walk",
-          "png32": null
+          "png32": "MFLOBS/png32/MFLOBSAB_32bit.png",
+          "png32_bytes": 396785,
+          "png32_size": [
+            896,
+            1056
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AK": {
           "frm": "MFLOBS/frm/MFLOBSAK.FRM",
@@ -2221,12 +2902,16 @@
           "directions": 6,
           "action": "pick up",
           "png32": "MFLOBS/png32/MFLOBSAK_32bit.png",
-          "png32_bytes": 100737,
+          "png32_bytes": 403487,
           "png32_size": [
-            504,
-            528
+            1008,
+            1056
           ],
-          "png32_frames_per_direction": 9
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AL": {
           "frm": "MFLOBS/frm/MFLOBSAL.FRM",
@@ -2236,12 +2921,16 @@
           "directions": 6,
           "action": "use item",
           "png32": "MFLOBS/png32/MFLOBSAL_32bit.png",
-          "png32_bytes": 102721,
+          "png32_bytes": 413757,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFLOBS/frm/MFLOBSAN.FRM",
@@ -2251,12 +2940,16 @@
           "directions": 6,
           "action": "dodge",
           "png32": "MFLOBS/png32/MFLOBSAN_32bit.png",
-          "png32_bytes": 98536,
+          "png32_bytes": 383864,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFLOBS/frm/MFLOBSAO.FRM",
@@ -2266,12 +2959,16 @@
           "directions": 6,
           "action": "hit from front",
           "png32": "MFLOBS/png32/MFLOBSAO_32bit.png",
-          "png32_bytes": 75127,
+          "png32_bytes": 299788,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFLOBS/frm/MFLOBSAP.FRM",
@@ -2281,12 +2978,16 @@
           "directions": 6,
           "action": "hit from back",
           "png32": "MFLOBS/png32/MFLOBSAP_32bit.png",
-          "png32_bytes": 74744,
+          "png32_bytes": 301358,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFLOBS/frm/MFLOBSAQ.FRM",
@@ -2296,12 +2997,16 @@
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
           "png32": "MFLOBS/png32/MFLOBSAQ_32bit.png",
-          "png32_bytes": 137788,
+          "png32_bytes": 479109,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFLOBS/frm/MFLOBSAT.FRM",
@@ -2311,12 +3016,16 @@
           "directions": 6,
           "action": "run",
           "png32": "MFLOBS/png32/MFLOBSAT_32bit.png",
-          "png32_bytes": 144533,
+          "png32_bytes": 495059,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFLOBS/frm/MFLOBSBA.FRM",
@@ -2326,12 +3035,16 @@
           "directions": 6,
           "action": "knockdown fall back",
           "png32": "MFLOBS/png32/MFLOBSBA_32bit.png",
-          "png32_bytes": 86832,
+          "png32_bytes": 295690,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BB": {
           "frm": "MFLOBS/frm/MFLOBSBB.FRM",
@@ -2341,12 +3054,16 @@
           "directions": 6,
           "action": "knockdown fall front (death fall)",
           "png32": "MFLOBS/png32/MFLOBSBB_32bit.png",
-          "png32_bytes": 64482,
+          "png32_bytes": 252961,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CH": {
           "frm": "MFLOBS/frm/MFLOBSCH.FRM",
@@ -2356,12 +3073,16 @@
           "directions": 6,
           "action": "get up from front",
           "png32": "MFLOBS/png32/MFLOBSCH_32bit.png",
-          "png32_bytes": 135749,
+          "png32_bytes": 474703,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFLOBS/frm/MFLOBSCJ.FRM",
@@ -2371,12 +3092,16 @@
           "directions": 6,
           "action": "get up from back",
           "png32": "MFLOBS/png32/MFLOBSCJ_32bit.png",
-          "png32_bytes": 208833,
+          "png32_bytes": 731016,
           "png32_size": [
-            952,
-            528
+            1904,
+            1056
           ],
-          "png32_frames_per_direction": 17
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RA": {
           "frm": "MFLOBS/frm/MFLOBSRA.FRM",
@@ -2386,12 +3111,16 @@
           "directions": 6,
           "action": "dead body (front)",
           "png32": "MFLOBS/png32/MFLOBSRA_32bit.png",
-          "png32_bytes": 12653,
+          "png32_bytes": 42488,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RB": {
           "frm": "MFLOBS/frm/MFLOBSRB.FRM",
@@ -2401,14 +3130,22 @@
           "directions": 6,
           "action": "dead body (back)",
           "png32": "MFLOBS/png32/MFLOBSRB_32bit.png",
-          "png32_bytes": 11130,
+          "png32_bytes": 37935,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFMECH": {
       "name": "Shopkeeper / Garage Mechanic",
@@ -2429,7 +3166,7 @@
         "RA",
         "RB"
       ],
-      "png32_count": 13,
+      "png32_count": 15,
       "frm_count": 15,
       "animations": {
         "AA": {
@@ -2439,7 +3176,17 @@
           "frames_per_direction": 1,
           "directions": 6,
           "action": "stand / idle",
-          "png32": null
+          "png32": "MFMECH/png32/MFMECHAA_32bit.png",
+          "png32_bytes": 46496,
+          "png32_size": [
+            112,
+            1056
+          ],
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFMECH/frm/MFMECHAB.FRM",
@@ -2448,7 +3195,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "walk",
-          "png32": null
+          "png32": "MFMECH/png32/MFMECHAB_32bit.png",
+          "png32_bytes": 385518,
+          "png32_size": [
+            896,
+            1056
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AK": {
           "frm": "MFMECH/frm/MFMECHAK.FRM",
@@ -2458,12 +3215,16 @@
           "directions": 6,
           "action": "pick up",
           "png32": "MFMECH/png32/MFMECHAK_32bit.png",
-          "png32_bytes": 96389,
+          "png32_bytes": 386240,
           "png32_size": [
-            504,
-            528
+            1008,
+            1056
           ],
-          "png32_frames_per_direction": 9
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AL": {
           "frm": "MFMECH/frm/MFMECHAL.FRM",
@@ -2473,12 +3234,16 @@
           "directions": 6,
           "action": "use item",
           "png32": "MFMECH/png32/MFMECHAL_32bit.png",
-          "png32_bytes": 99137,
+          "png32_bytes": 400621,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFMECH/frm/MFMECHAN.FRM",
@@ -2488,12 +3253,16 @@
           "directions": 6,
           "action": "dodge",
           "png32": "MFMECH/png32/MFMECHAN_32bit.png",
-          "png32_bytes": 94977,
+          "png32_bytes": 373969,
           "png32_size": [
-            448,
-            528
+            896,
+            1056
           ],
-          "png32_frames_per_direction": 8
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFMECH/frm/MFMECHAO.FRM",
@@ -2503,12 +3272,16 @@
           "directions": 6,
           "action": "hit from front",
           "png32": "MFMECH/png32/MFMECHAO_32bit.png",
-          "png32_bytes": 72711,
+          "png32_bytes": 293844,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFMECH/frm/MFMECHAP.FRM",
@@ -2518,12 +3291,16 @@
           "directions": 6,
           "action": "hit from back",
           "png32": "MFMECH/png32/MFMECHAP_32bit.png",
-          "png32_bytes": 71700,
+          "png32_bytes": 290501,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFMECH/frm/MFMECHAQ.FRM",
@@ -2533,12 +3310,16 @@
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
           "png32": "MFMECH/png32/MFMECHAQ_32bit.png",
-          "png32_bytes": 132749,
+          "png32_bytes": 463688,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFMECH/frm/MFMECHAT.FRM",
@@ -2548,12 +3329,16 @@
           "directions": 6,
           "action": "run",
           "png32": "MFMECH/png32/MFMECHAT_32bit.png",
-          "png32_bytes": 138660,
+          "png32_bytes": 478360,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFMECH/frm/MFMECHBA.FRM",
@@ -2563,12 +3348,16 @@
           "directions": 6,
           "action": "knockdown fall back",
           "png32": "MFMECH/png32/MFMECHBA_32bit.png",
-          "png32_bytes": 84906,
+          "png32_bytes": 291407,
           "png32_size": [
-            560,
-            528
+            1120,
+            1056
           ],
-          "png32_frames_per_direction": 10
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BB": {
           "frm": "MFMECH/frm/MFMECHBB.FRM",
@@ -2578,12 +3367,16 @@
           "directions": 6,
           "action": "knockdown fall front (death fall)",
           "png32": "MFMECH/png32/MFMECHBB_32bit.png",
-          "png32_bytes": 61785,
+          "png32_bytes": 241626,
           "png32_size": [
-            336,
-            528
+            672,
+            1056
           ],
-          "png32_frames_per_direction": 6
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CH": {
           "frm": "MFMECH/frm/MFMECHCH.FRM",
@@ -2593,12 +3386,16 @@
           "directions": 6,
           "action": "get up from front",
           "png32": "MFMECH/png32/MFMECHCH_32bit.png",
-          "png32_bytes": 129541,
+          "png32_bytes": 453204,
           "png32_size": [
-            616,
-            528
+            1232,
+            1056
           ],
-          "png32_frames_per_direction": 11
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFMECH/frm/MFMECHCJ.FRM",
@@ -2608,12 +3405,16 @@
           "directions": 6,
           "action": "get up from back",
           "png32": "MFMECH/png32/MFMECHCJ_32bit.png",
-          "png32_bytes": 201217,
+          "png32_bytes": 708363,
           "png32_size": [
-            952,
-            528
+            1904,
+            1056
           ],
-          "png32_frames_per_direction": 17
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RA": {
           "frm": "MFMECH/frm/MFMECHRA.FRM",
@@ -2623,12 +3424,16 @@
           "directions": 6,
           "action": "dead body (front)",
           "png32": "MFMECH/png32/MFMECHRA_32bit.png",
-          "png32_bytes": 12288,
+          "png32_bytes": 41802,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "RB": {
           "frm": "MFMECH/frm/MFMECHRB.FRM",
@@ -2638,14 +3443,22 @@
           "directions": 6,
           "action": "dead body (back)",
           "png32": "MFMECH/png32/MFMECHRB_32bit.png",
-          "png32_bytes": 10524,
+          "png32_bytes": 36044,
           "png32_size": [
-            56,
-            528
+            112,
+            1056
           ],
-          "png32_frames_per_direction": 1
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
     },
     "MFMOOS": {
       "name": "Maine Bull Moose",
@@ -2657,7 +3470,7 @@
         "AT",
         "BK"
       ],
-      "png32_count": 0,
+      "png32_count": 6,
       "frm_count": 6,
       "animations": {
         "AA": {
@@ -2667,7 +3480,17 @@
           "frames_per_direction": 1,
           "directions": 6,
           "action": "stand / idle",
-          "png32": null
+          "png32": "MFMOOS/png32/MFMOOSAA_32bit.png",
+          "png32_bytes": 86392,
+          "png32_size": [
+            336,
+            1920
+          ],
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            336,
+            320
+          ]
         },
         "AB": {
           "frm": "MFMOOS/frm/MFMOOSAB.FRM",
@@ -2676,7 +3499,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "walk",
-          "png32": null
+          "png32": "MFMOOS/png32/MFMOOSAB_32bit.png",
+          "png32_bytes": 676289,
+          "png32_size": [
+            2688,
+            1920
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            336,
+            320
+          ]
         },
         "AO": {
           "frm": "MFMOOS/frm/MFMOOSAO.FRM",
@@ -2685,7 +3518,17 @@
           "frames_per_direction": 5,
           "directions": 6,
           "action": "hit / flinch",
-          "png32": null
+          "png32": "MFMOOS/png32/MFMOOSAO_32bit.png",
+          "png32_bytes": 440575,
+          "png32_size": [
+            1680,
+            1920
+          ],
+          "png32_frames_per_direction": 5,
+          "png32_cell": [
+            336,
+            320
+          ]
         },
         "AQ": {
           "frm": "MFMOOS/frm/MFMOOSAQ.FRM",
@@ -2694,7 +3537,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "attack",
-          "png32": null
+          "png32": "MFMOOS/png32/MFMOOSAQ_32bit.png",
+          "png32_bytes": 703234,
+          "png32_size": [
+            2688,
+            1920
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            336,
+            320
+          ]
         },
         "AT": {
           "frm": "MFMOOS/frm/MFMOOSAT.FRM",
@@ -2703,7 +3556,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "run / charge",
-          "png32": null
+          "png32": "MFMOOS/png32/MFMOOSAT_32bit.png",
+          "png32_bytes": 690862,
+          "png32_size": [
+            2688,
+            1920
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            336,
+            320
+          ]
         },
         "BK": {
           "frm": "MFMOOS/frm/MFMOOSBK.FRM",
@@ -2712,9 +3575,23 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "death / collapse",
-          "png32": null
+          "png32": "MFMOOS/png32/MFMOOSBK_32bit.png",
+          "png32_bytes": 544262,
+          "png32_size": [
+            2688,
+            1920
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            336,
+            320
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        336,
+        320
+      ]
     },
     "MFRAID": {
       "name": "Winter Raider / Scavenger",
@@ -2735,7 +3612,7 @@
         "JH",
         "JJ"
       ],
-      "png32_count": 0,
+      "png32_count": 15,
       "frm_count": 15,
       "animations": {
         "AA": {
@@ -2745,7 +3622,17 @@
           "frames_per_direction": 1,
           "directions": 6,
           "action": "stand / idle",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDAA_32bit.png",
+          "png32_bytes": 45487,
+          "png32_size": [
+            112,
+            1056
+          ],
+          "png32_frames_per_direction": 1,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AB": {
           "frm": "MFRAID/frm/MFRAIDAB.FRM",
@@ -2754,7 +3641,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "walk",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDAB_32bit.png",
+          "png32_bytes": 366824,
+          "png32_size": [
+            896,
+            1056
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AN": {
           "frm": "MFRAID/frm/MFRAIDAN.FRM",
@@ -2763,7 +3660,17 @@
           "frames_per_direction": 8,
           "directions": 6,
           "action": "dodge",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDAN_32bit.png",
+          "png32_bytes": 350266,
+          "png32_size": [
+            896,
+            1056
+          ],
+          "png32_frames_per_direction": 8,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AO": {
           "frm": "MFRAID/frm/MFRAIDAO.FRM",
@@ -2772,7 +3679,17 @@
           "frames_per_direction": 6,
           "directions": 6,
           "action": "hit from front",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDAO_32bit.png",
+          "png32_bytes": 288392,
+          "png32_size": [
+            672,
+            1056
+          ],
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AP": {
           "frm": "MFRAID/frm/MFRAIDAP.FRM",
@@ -2781,7 +3698,17 @@
           "frames_per_direction": 6,
           "directions": 6,
           "action": "hit from back",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDAP_32bit.png",
+          "png32_bytes": 284539,
+          "png32_size": [
+            672,
+            1056
+          ],
+          "png32_frames_per_direction": 6,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AQ": {
           "frm": "MFRAID/frm/MFRAIDAQ.FRM",
@@ -2790,7 +3717,17 @@
           "frames_per_direction": 11,
           "directions": 6,
           "action": "unarmed attack (punch) / wildlife attack",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDAQ_32bit.png",
+          "png32_bytes": 451906,
+          "png32_size": [
+            1232,
+            1056
+          ],
+          "png32_frames_per_direction": 11,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "AT": {
           "frm": "MFRAID/frm/MFRAIDAT.FRM",
@@ -2799,7 +3736,17 @@
           "frames_per_direction": 10,
           "directions": 6,
           "action": "run",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDAT_32bit.png",
+          "png32_bytes": 470292,
+          "png32_size": [
+            1120,
+            1056
+          ],
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BA": {
           "frm": "MFRAID/frm/MFRAIDBA.FRM",
@@ -2808,7 +3755,17 @@
           "frames_per_direction": 10,
           "directions": 6,
           "action": "knockdown fall back",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDBA_32bit.png",
+          "png32_bytes": 287332,
+          "png32_size": [
+            1120,
+            1056
+          ],
+          "png32_frames_per_direction": 10,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BH": {
           "frm": "MFRAID/frm/MFRAIDBH.FRM",
@@ -2817,7 +3774,17 @@
           "frames_per_direction": 14,
           "directions": 6,
           "action": "death (requested slot; engine electrify death)",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDBH_32bit.png",
+          "png32_bytes": 480481,
+          "png32_size": [
+            1568,
+            1056
+          ],
+          "png32_frames_per_direction": 14,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "BK": {
           "frm": "MFRAID/frm/MFRAIDBK.FRM",
@@ -2826,7 +3793,17 @@
           "frames_per_direction": 26,
           "directions": 6,
           "action": "death",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDBK_32bit.png",
+          "png32_bytes": 1089029,
+          "png32_size": [
+            2912,
+            1056
+          ],
+          "png32_frames_per_direction": 26,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "CJ": {
           "frm": "MFRAID/frm/MFRAIDCJ.FRM",
@@ -2835,7 +3812,17 @@
           "frames_per_direction": 17,
           "directions": 6,
           "action": "get up from back",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDCJ_32bit.png",
+          "png32_bytes": 694445,
+          "png32_size": [
+            1904,
+            1056
+          ],
+          "png32_frames_per_direction": 17,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JC": {
           "frm": "MFRAID/frm/MFRAIDJC.FRM",
@@ -2844,7 +3831,17 @@
           "frames_per_direction": 9,
           "directions": 6,
           "action": "rifle draw",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDJC_32bit.png",
+          "png32_bytes": 178766,
+          "png32_size": [
+            1008,
+            1056
+          ],
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JD": {
           "frm": "MFRAID/frm/MFRAIDJD.FRM",
@@ -2853,7 +3850,17 @@
           "frames_per_direction": 9,
           "directions": 6,
           "action": "rifle holster",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDJD_32bit.png",
+          "png32_bytes": 179328,
+          "png32_size": [
+            1008,
+            1056
+          ],
+          "png32_frames_per_direction": 9,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JH": {
           "frm": "MFRAID/frm/MFRAIDJH.FRM",
@@ -2862,7 +3869,17 @@
           "frames_per_direction": 5,
           "directions": 6,
           "action": "rifle aim / ready",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDJH_32bit.png",
+          "png32_bytes": 227430,
+          "png32_size": [
+            560,
+            1056
+          ],
+          "png32_frames_per_direction": 5,
+          "png32_cell": [
+            112,
+            176
+          ]
         },
         "JJ": {
           "frm": "MFRAID/frm/MFRAIDJJ.FRM",
@@ -2871,9 +3888,82 @@
           "frames_per_direction": 4,
           "directions": 6,
           "action": "rifle fire",
-          "png32": null
+          "png32": "MFRAID/png32/MFRAIDJJ_32bit.png",
+          "png32_bytes": 173310,
+          "png32_size": [
+            448,
+            1056
+          ],
+          "png32_frames_per_direction": 4,
+          "png32_cell": [
+            112,
+            176
+          ]
         }
-      }
+      },
+      "png32_cell": [
+        112,
+        176
+      ]
+    }
+  },
+  "png32_scale": "native 2x HD (2x the previous 56x88 human cell). Draw at 0.5x to match the previous 1x on-screen size, or use the 2x pixels directly on high-density screens.",
+  "v3_stance_update": {
+    "date": "Dec 24, 2026",
+    "change": "All 13 characters re-rendered from the v3 models: straighter legs/stance, toes turned slightly outward (~6 degrees), realistic weathered textures, native 2x HD 32-bit RGBA. Replaces the earlier 105 1x 32-bit sheets; the 168 8-bit .FRM fallbacks are unchanged.",
+    "png32_cells": {
+      "MF3DCV": [
+        112,
+        176
+      ],
+      "MFBEAR": [
+        272,
+        288
+      ],
+      "MFBSEF": [
+        112,
+        176
+      ],
+      "MFBSEM": [
+        112,
+        176
+      ],
+      "MFBSKD": [
+        112,
+        176
+      ],
+      "MFCIVF": [
+        112,
+        176
+      ],
+      "MFGOSE": [
+        144,
+        192
+      ],
+      "MFGRDM": [
+        112,
+        176
+      ],
+      "MFHUNT": [
+        112,
+        176
+      ],
+      "MFLOBS": [
+        112,
+        176
+      ],
+      "MFMECH": [
+        112,
+        176
+      ],
+      "MFMOOS": [
+        336,
+        320
+      ],
+      "MFRAID": [
+        112,
+        176
+      ]
     }
   }
 }
