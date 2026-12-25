@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 24, 2026 (9:35 PM ET) by RPG Bot*
+*Last updated: December 25, 2026 (9:41 AM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -116,8 +116,22 @@ Justin approved the v3 stance fix (straighter legs, toes turned slightly outward
 - **Manifest:** `png32_missing` is now empty for every code, `counts.png32_sheets` = 168, and every animation has `png32`, `png32_bytes`, `png32_size`, `png32_frames_per_direction`, and `png32_cell`.
 - **Engine note for Grok Build:** these sheets are 2x the previous pixel size. If the game was drawing the old 56×88 human cells at 1:1, draw the new 112×176 cells at 0.5× (or use the cell size from `png32_cell`) so characters keep their size next to props and tiles.
 
-### C. Earlier local work (pending Justin's go-ahead)
-- **All 197 Maine Town Maps Dressed & Verified:** 197/197 `.map` files pass `gecko-cli` with 0 missing resources, 0 script lint errors, 0 blocked spawns/exits.
+### C. Upgraded Dressed Maine Town Maps Checkpoint — LIVE on Drive (Dec 25, 2026)
+- **Drive file:** `patch001-bc-upgraded-2026-12-25.dat` (4.00 MB / 4,192,883 bytes, 1,725 entries, no `color.pal`, **Drive only — never commit `.dat` to git**)
+  - **Drive file ID:** `1aAqruxmijkHK1P5xcMxG3iwfZnNKN_J8` (`https://drive.google.com/file/d/1aAqruxmijkHK1P5xcMxG3iwfZnNKN_J8/view?usp=drivesdk`)
+  - **SHA-256:** `fd7c17231c9f31355de1cd2010579d9d7e85f2372e582cf528f2ae6f0bb1bd1a`
+  - **Validation:** **200/200** `.map` files pass `gecko-cli` cleanly (0 missing object art, 0 missing tiles, 0 missing scripts, 0 blocked spawns, 0 unreachable exits, 0 orphaned objects).
+- **Phase B — Southern Coast Upgrades (18 maps upgraded):**
+  - 16 coastal districts (Kittery `k1yard`/`k2town`/`k3rtext`, York Beach `y1vill`/`y2beach`/`y3rtext`/`y4cape`/`y5out`, Ogunquit `og1`, Wells `wells1`, Biddeford/Saco `bid1`/`bid2`, Portland `p1port`/`p2cong`/`p3west`/`p4east`): +18,032 ocean/harbor/shoreline water tiles, +782 wooden dock/pier tiles, 1,083 legacy Fallout outdoor props swapped to Maine scenery protos + 113 local landmarks, **138 Maine NPCs** placed on clear walkable hexes.
+  - York Beach interiors `yhouse.map` and `ygarage.map` furnished with 8 Maine `in_*` furniture pieces each (legacy crates/barrels removed).
+- **Phase C — 6 Real Maine Town Districts (3 stubs upgraded + 3 new World Map towns):**
+  - **Bangor** (`mebang.map`, Map ID 165, Area 56): 7 buildings, 7 doors, 34 furniture, 28 outdoor props, 1,096 water (+65 dock) tiles, 10 NPCs.
+  - **Millinocket** (`memill.map`, Map ID 172, Area 63): 6 buildings, 6 doors, 29 furniture, 26 outdoor props, 1,103 water (+39 dock) tiles, 8 NPCs.
+  - **Presque Isle** (`mepresq.map`, Map ID 166, Area 57): 6 buildings, 6 doors, 29 furniture, 26 outdoor props, 8 NPCs.
+  - **Kennebunk** (`mekenn.map`, Map ID 348, Area 69 — new, registered in `maps.txt` & `city.txt`): 6 buildings, 6 doors, 30 furniture, 24 outdoor props, 1,145 water (+66 dock) tiles, 8 NPCs.
+  - **Brunswick/Bath** (`mebath.map`, Map ID 349, Area 70 — new, registered in `maps.txt` & `city.txt`): 7 buildings, 7 doors, 34 furniture, 24 outdoor props, 1,080 water (+75 dock) tiles, 10 NPCs.
+  - **Bar Harbor** (`mebarh.map`, Map ID 350, Area 71 — new, registered in `maps.txt` & `city.txt`): 6 buildings, 6 doors, 30 furniture, 25 outdoor props, 1,358 water (+78 dock) tiles, 8 NPCs.
+- *(Previous Dec 21 checkpoint `patch001.dat` remains on Drive at `1tuErJjf59kPRpoWeZVszBuEV89SHBNoC` as fallback.)*
 
 ### D. Next in the art pipeline (to finish dropping Fallout 2 assets)
 1. ~~True 16:9 fullscreen 32-bit Maine HUD/UI (`art/intrface`)~~ — done as `intrface-v2` (see B5).
