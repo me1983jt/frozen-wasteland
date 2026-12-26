@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <cstring>
 namespace maine::casting {
 
 // 265 NPC prototypes from the Coastal patch, assigned 2-3 per town for
@@ -9,7 +10,7 @@ struct CastMember {
     const char* name;
     const char* role;   // trader, dockhand, millworker, farmer, guard, kid, elder
     const char* town;
-}
+};
 
 // Canon names from the town directory take priority.
 inline CastMember canon[] = {
@@ -28,7 +29,7 @@ inline CastMember canon[] = {
     {"Ray Pelletier", "smuggler", "Fort Kent"},
     {"Cole Fitch", "harbor master", "Eastport"},
     {"Maren Foss", "boat captain", "Eastport"},
-}
+};
 
 // Prototype pool for thin towns. Names drawn from the 265-prototype list.
 inline CastMember pool[] = {
@@ -58,6 +59,19 @@ inline CastMember pool[] = {
     {"Tess Bouchard", "elder", "Greenville"},
     {"Omar Pike", "guard", "Pittsfield"},
     {"Lila Beaulieu", "farmer", "Pittsfield"},
+};
+
+
+inline const char* name_for(const char* town, int index)
+{
+    if (!town || index < 0) return nullptr;
+    for (const auto& c : canon) {
+        if (std::strcmp(c.town, town) == 0 && index-- == 0) return c.name;
+    }
+    for (const auto& c : pool) {
+        if (std::strcmp(c.town, town) == 0 && index-- == 0) return c.name;
+    }
+    return nullptr;
 }
 
 inline const CastMember* canon_for(const char* name)
