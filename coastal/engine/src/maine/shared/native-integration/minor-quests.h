@@ -1,6 +1,7 @@
 #pragma once
 #include "quest-generator.h"
 #include "npc-casting.h"
+#include <cstring>
 namespace maine::minor {
 
 // One row per town. Twelve slots. Nouns tied to the town's real trade.
@@ -12,7 +13,7 @@ struct TownRow {
     maine::quests::TownType type;
     maine::quests::NounPool nouns;
     bool is_arc_town; // true = hand-written lines override generator
-}
+};
 
 inline TownRow towns[] = {
     {"York", maine::quests::TownType::Fishing, {maine::quests::TownType::Fishing,
@@ -71,7 +72,7 @@ inline TownRow towns[] = {
         "kiln door", "Walt Haines's missing lime cart", "Walt Haines", "Bess Turner", "kiln", "cart shed at night", "a kiln worker", "harbor fog", "kiln job", "under the kiln", "harbor office", "lime yard", "kiln supper", "someone in the pit", "Walt"}, false},
     {"Bar Harbor", maine::quests::TownType::Resort, {maine::quests::TownType::Resort,
         "carriage road gate", "Gus Leclerc's missing guest", "Gus Leclerc", "Ida Crowe", "burned cottage", "cottage at night", "a looter", "island storm", "road job", "under the carriage road", "park office", "village green", "resort supper", "someone on the carriage road", "Gus"}, false},
-}
+};
 
 inline int town_count() { return sizeof(towns) / sizeof(towns[0]); }
 
