@@ -117,7 +117,7 @@ inline constexpr Beat collector[] = {
         nullptr, nullptr},
 };
 
-inline constitutive Chapter chapters[] = {
+inline constexpr Chapter chapters[] = {
     {"delivery", "Overdue Delivery", 0, delivery, 2},
     {"coast", "Who Holds the State", 1, coast, 7},
     {"shipment", "Missing Shipment", 2, shipment, 4},
