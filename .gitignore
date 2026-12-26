@@ -7,6 +7,9 @@ master.dat
 critter.dat
 patch000.dat
 patch001.dat
+# Justin asked for the v14 Maine town archive on GitHub so the APK can build it.
+# Every other .dat stays out.
+!coastal/Game-Data/patch001.dat
 
 node_modules/
 .project_id

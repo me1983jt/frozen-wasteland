@@ -29,12 +29,11 @@ Justin is not the player. He keeps a farm in Harmony, inland of the coast road. 
 These are on the maps. They are part of the world. They are not stops in this chapter.
 
 - **Kittery** is south of York. The yard follows whoever keeps the harbors.
-- **Kennebunk** and **Bath** are on the painted coast. They have entrance maps, not a vote.
+- **Kennebunk, Brunswick/Bath, Bar Harbor, Pittsfield, and Rockland** are in the game as towns. They have maps and travel pins. They do not vote.
 - **Lewiston, Auburn, Augusta, Waterville, Skowhegan** are the inland river towns. The inland's claim comes from them, even though this chapter does not walk each one.
-- **Bangor, Bar Harbor, Ellsworth, Machias, Eastport** are downeast. Bar Harbor, Bath, Kennebunk, Pittsfield, and Rockland are entrance maps added with the v14 towns.
+- **Bangor, Ellsworth, Machias, and Eastport** are downeast. Bar Harbor is a town you can enter. The others are still entrances only.
 - **Harmony, Industry, Rumford, Rangeley, Jackman, Greenville, Millinocket** are the woods between the river and the north.
 - **Presque Isle and Fort Kent** are the north. Their claim is the third side of the vote.
-- **Pittsfield** sits on the road toward Harmony. It is not a voting town.
 
 `junkcsno`, `junkent`, and `junkkill` are leftover archive names. They are not towns.
 

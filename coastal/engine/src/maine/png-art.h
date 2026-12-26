@@ -126,7 +126,7 @@ inline const png_decode::Image* travelMap()
     }
     return nullptr;
 }
-// Image-space pins for all 23 atlas towns, matched to the 1920x1080 Maine map.
+// Image-space pins for all 28 atlas towns, matched to the 1920x1080 Maine map.
 inline bool townImagePin(int town, int& x, int& y)
 {
     static constexpr int pins[][3] = {
@@ -135,6 +135,7 @@ inline bool townImagePin(int town, int& x, int& y)
         {10, 984, 738}, {11, 1370, 476}, {12, 532, 808}, {13, 575, 791}, {14, 720, 593},
         {15, 770, 509}, {16, 920, 431}, {17, 1122, 590}, {18, 990, 823}, {19, 1139, 895},
         {20, 1228, 911}, {21, 1387, 306}, {22, 587, 795},
+        {23, 546, 801}, {24, 708, 777}, {25, 989, 874}, {26, 904, 677}, {27, 837, 827},
     };
     for (const auto& pin : pins) {
         if (pin[0] == town) { x = pin[1]; y = pin[2]; return true; }

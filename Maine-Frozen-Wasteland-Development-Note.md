@@ -10,7 +10,7 @@ The coast is bickering over who feeds and orders the state this winter. Four tow
 4. **Old Orchard** — who gets the last beach before the city. Cameron Norton, or anyone on the boardwalk.
 5. **Portland** — Quinn Dyer counts the docks. Confirm a union, force one, or let it split.
 
-Kittery is south of York. The yard follows whoever keeps the harbors, so it does not get its own vote. Kennebunk and Bath are on the painted map and have entrance maps only. They are not stops.
+Kittery is south of York. The yard follows whoever keeps the harbors, so it does not get its own vote. Kennebunk, Bath, Bar Harbor, Pittsfield, and Rockland are in the game and on the travel map. They are not stops in the vote.
 
 After the count, **Justin in Harmony** stands with the town, makes a deal, or keeps the farm out of the raids. That changes Harmony's trust. It does not decide the state.
 

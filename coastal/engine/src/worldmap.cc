@@ -73,9 +73,12 @@ static void maineTownWorld(int town, int& x, int& y)
     if (::maine::png_art::townImagePin(town, imageX, imageY)) {
         x = imageX * (350 * 5) / 1920;
         y = imageY * (300 * 4) / 1080;
-    } else {
+    } else if (town >= 0 && town < static_cast<int>(sizeof(live::centers) / sizeof(live::centers[0]))) {
         x = live::centers[town][0];
         y = live::centers[town][1];
+    } else {
+        x = live::width / 2;
+        y = live::height / 2;
     }
     if (!live::paintedReady || live::passable({x, y})) return;
     for (int radius = live::cell; radius <= live::cell * 8; radius += live::cell) {
