@@ -31,21 +31,21 @@ inline const char* chapterObjective(const Runtime& r){
   switch(r.coastQuest){
   case 1:
    switch(r.world.towns[4].authority){
-   case 1:return "Unified. The inland holds the state because the towns agreed.";
-   case 2:return "Unified. The north holds the state because the towns agreed.";
-   default:return "Unified. The coast holds the state, and the bickering stopped.";
+   case 1:return "The inland holds the state. Three towns agreed, which almost never happens.";
+   case 2:return "The north holds the state. Three towns agreed. Don't waste it.";
+   default:return "The coast holds the state. Three towns agreed, and the shouting stopped.";
    }
   case 3:
    switch(r.world.towns[4].authority){
-   case 1:return "Unified by bargain. The inland holds a state that did not agree.";
-   case 2:return "Unified by bargain. The north holds a state that did not agree.";
-   default:return "Unified by bargain. The coast holds it, and the towns are still angry.";
+   case 1:return "You forced it. The inland holds a state that wanted to stay split.";
+   case 2:return "You forced it. The north holds a state that did not vote for them.";
+   default:return "You forced it. The coast holds the mess, and the towns are still angry.";
    }
   default:
    switch(r.world.towns[4].authority){
-   case 1:return "Not unified. The inland took the state because the coast split.";
-   case 2:return "Not unified. The north took the state because the coast split.";
-   default:return "Not unified. The coast kept the pieces, and the state stayed broken.";
+   case 1:return "No union. The inland takes the scraps because the coast couldn't agree.";
+   case 2:return "No union. The north takes it. The rest can freeze.";
+   default:return "No union. The coast keeps the pieces. The state stays broken.";
    }
   }
  }
@@ -59,11 +59,11 @@ inline const char* storyAction(Runtime& r,ServicePlayer& p,CareerPlayer& career,
  auto effort=[&](){if(r.survival)r.needs[3]=std::min(100,r.needs[3]+8);};
  switch(action){
  case StoryAction::Intro:
-  return "Start with Jordan Ames in York. The cart is late. The harbors will not vote until it is found.";
+  return "Start with Jordan in York. The cart's late. Nobody votes until you find it.";
  case StoryAction::YorkSkill:case StoryAction::YorkLabor:
-  return "The towns vote on the coast road. Talk to people where the journal sends you.";
+  return "The towns vote on the road. Talk to whoever the journal names, not a committee.";
  case StoryAction::CouncilSkill:case StoryAction::CouncilLabor:
-  return "Harmony does not hold the state. Justin chooses on the farm, after the chores.";
+  return "Harmony doesn't hold the state. Justin chooses on the farm, after the chores.";
  case StoryAction::Post:
   if(r.coastStep<5)return "Portland has not counted yet.";
   if(!ready()||r.postDay==d||t.stock>98)return "Post-story job unavailable today.";

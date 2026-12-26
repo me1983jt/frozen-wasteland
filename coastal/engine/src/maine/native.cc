@@ -251,10 +251,10 @@ const char* maineYorkMarketStatus(int pid)
 {
     if (pid != 16777710 || mapGetCurrentMap() != 181 || deliveryState() != DeliveryPaid) return nullptr;
     const int time = gameTimeGetHour();
-    if (::maine::town_life::open(time)) return "Jordan Ames: Shop's open. Take a look.";
-    if (yorkMarketOpen()) return "Jordan Ames: Now that the lamp works, I can trade until nine.";
-    if (time >= 1800 && time < 2100) return "Jordan Ames: I'm closing at dusk until the lamp by the well is fixed.";
-    return "Jordan Ames: Shop's closed. I'll reopen at eight tomorrow morning.";
+    if (::maine::town_life::open(time)) return "Jordan Ames: Shop's open. If you've got goods, I've got time.";
+    if (yorkMarketOpen()) return "Jordan Ames: Lamp works, so I'll take your junk until nine.";
+    if (time >= 1800 && time < 2100) return "Jordan Ames: Done at dusk until somebody fixes that lamp.";
+    return "Jordan Ames: Closed. Come back at eight with something I can sell.";
 }
 
 static void updateYorkStreetlamp()
@@ -569,7 +569,7 @@ void maineRecordLead(int pid, bool)
             }
         } else if (deliveryState() >= BringReport && deliveryState() < DeliveryPaid) {
             if (travelFlags & recoverCrate) {
-                notify("Jordan Ames: Take a look at the crates by the broken cart. Bring one back.");
+                notify("Jordan Ames: Those crates are still by the cart. Bring one back.");
                 return;
             }
             Object* pay = nullptr;
@@ -577,7 +577,7 @@ void maineRecordLead(int pid, bool)
                 if (itemAdd(gDude, pay, 2) == 0) {
                     setDelivery(DeliveryPaid);
                     if (pinnedLead() == deliveryPin) togglePin(deliveryPin);
-                    notify("Jordan Ames: Crates are dry? Good. Here's scrap. I'll send a cart.");
+                    notify("Jordan Ames: Dry enough. Here's scrap. I'll send another cart.");
                 } else {
                     objectDestroy(pay, nullptr);
                 }
@@ -589,7 +589,7 @@ void maineRecordLead(int pid, bool)
             : job == 4 ? "Arrange a replacement load with the roadside broker?"
             : job == 3 ? "Show Quinn a sheltered route around the ice?" : nullptr;
         const char* body[] = {maine::story::beat("delivery", 1)->say,
-            offer ? offer : "Tell Jordan the crates are dry. We'll need another cart before dark."};
+            offer ? offer : "Tell Jordan the crates are dry. I need another cart before dark, or this load is gone."};
         const int choice = showDialogBox("York road exit", body, 2, 0, 0, _colorTable[32308],
             nullptr, _colorTable[32308], offer ? DIALOG_BOX_YES_NO : 0);
         if (choice >= 0 && !_game_user_wants_to_quit) {
@@ -1257,9 +1257,9 @@ static const char* coastChoose(int side)
     bool pass = randomBetween(0, 99) < skill;
     if (!pass && twist == 1 && player.takeGood(276, 1)) pass = true;
     if (!pass) {
-        if (twist == 0) return "The ice has the road. They will not settle the state until you can read it.";
-        if (twist == 1) return "The tally is short. Talk it down, or cover it with one bundle of scrap.";
-        return "The room does not believe you. The coast is still bickering.";
+        if (twist == 0) return "The ice has the road and you can't read it. Come back when you can.";
+        if (twist == 1) return "The tally's short. Talk nicer, or cover it with a bundle of scrap.";
+        return "Nobody in the room believes you. They're still at each other's throats.";
     }
     if (session->coastStep < 4) {
         if (side < 0 || side > 2) return "Back the coast, the inland, or the north.";
@@ -1288,13 +1288,13 @@ static const char* coastChoose(int side)
     if (winner < 0 || winner > 2) return "Name the coast, the inland, or the north.";
     closeCoast(winner, bloc >= 0 ? 1 : 3, player);
     if (bloc >= 0) {
-        if (winner == 1) return "Three towns agreed. The inland holds the state.";
-        if (winner == 2) return "Three towns agreed. The north holds the state.";
-        return "Three towns agreed. The coast holds the state.";
+        if (winner == 1) return "Three towns agreed, which is a miracle. The inland holds the state.";
+        if (winner == 2) return "Three towns agreed. The north holds it. Don't waste it.";
+        return "Three towns agreed. The coast holds it. Don't start a fight about it.";
     }
-    if (winner == 1) return "You forced it. The inland holds a state that did not agree.";
-    if (winner == 2) return "You forced it. The north holds a state that did not agree.";
-    return "You forced it. The coast holds the state, and the towns are still angry.";
+    if (winner == 1) return "You forced it. The inland holds a state that wanted to stay split.";
+    if (winner == 2) return "You forced it. The north holds a state that did not vote for them.";
+    return "You forced it. The coast holds the mess, and nobody's buying you a drink.";
 }
 static const char* coastSplit()
 {
@@ -1302,9 +1302,9 @@ static const char* coastSplit()
     NativeServicePlayer player;
     const int winner = coastWinner();
     closeCoast(winner, 2, player);
-    if (winner == 1) return "No union. The inland takes it because the coast split.";
-    if (winner == 2) return "No union. The north takes it because the coast split.";
-    return "No union. The coast keeps the pieces, and the state stays broken.";
+    if (winner == 1) return "No union. The inland takes the scraps because the coast couldn't agree.";
+    if (winner == 2) return "No union. The north takes it. The rest of you can freeze.";
+    return "No union. The coast keeps the pieces. The state stays broken.";
 }
 static void refreshDaily()
 {
@@ -1392,9 +1392,9 @@ static const char* justinJournal()
     }
     if (session->justinStep == 5) {
         switch (session->justinChoice) {
-        case 1: return "Justin dealt. The farm stays, and he owes the raiders.";
-        case 2: return "Justin kept the Harmony farm out of the fight.";
-        default: return "Justin stands with Harmony.";
+        case 1: return "Justin cut a deal. The farm stays. He owes the raiders, and he knows it.";
+        case 2: return "Justin kept the farm out of it. Harmony can bleed without him.";
+        default: return "Justin stands with Harmony. If the raids come, he's in the yard.";
         }
     }
     return "Harmony. Justin has not started.";
@@ -1415,7 +1415,7 @@ static void pinJustin()
 static const char* justinAdvance(int choice)
 {
     if (!session || !harmonyHere() || session->justinStep != 4) return justinAsk(session ? session->justinStep : 0);
-    if (choice < 0 || choice > 2) return "Stand with Harmony, deal, or keep the farm out of it.";
+    if (choice < 0 || choice > 2) return "Stand with them, cut a deal, or keep the farm the hell out of it.";
     session->justinChoice = choice;
     session->justinStep = 5;
     auto& town = session->world.towns[4];
@@ -1457,12 +1457,12 @@ static const char* dailyWork()
     const int kind = (session->world.day + slot) % 3;
     const int skill = kind == 0 ? SKILL_OUTDOORSMAN : kind == 2 ? SKILL_REPAIR : SKILL_BARTER;
     if (randomBetween(0, 99) >= skillGetValue(gDude, skill)) {
-        return kind == 0 ? "The cordwood was under the ice. You came back empty."
-            : kind == 2 ? "The shutter beat you. Try again when your hands know the work."
-            : "You could not find the crate. The tally stays short.";
+        return kind == 0 ? "The cordwood was under the ice. You came back with nothing and cold hands."
+            : kind == 2 ? "The shutter won. Come back when your hands know what they're doing."
+            : "You couldn't find the short crate. The tally stays a joke.";
     }
     NativeServicePlayer player;
-    if (!player.giveGood(276, 1)) return "The work is done, but you have no room for the scrap.";
+    if (!player.giveGood(276, 1)) return "Job's done. You've got no room for the scrap. That's on you.";
     session->dailyDone |= 1 << slot;
     if (session->region >= 0 && session->region < 5) {
         auto& town = session->world.towns[session->region];
@@ -1470,7 +1470,7 @@ static const char* dailyWork()
     }
     player.awardXP(8);
     gameTimeAddSeconds(10 * 60);
-    snprintf(line, sizeof(line), "Done. One bundle of scrap. The town saw you work.");
+    snprintf(line, sizeof(line), "Done. One bundle of scrap, and the town saw you do the work.");
     return line;
 }
 
@@ -1629,8 +1629,8 @@ int maineOpenDialogue(Object* npc, const char* greeting)
             coastTwistNow();
             answer = session->coastStep >= 4
                 ? (coastBloc() >= 0
-                    ? "Three towns already agree. Confirm it, and the state is one."
-                    : "The towns split. Force a union, or let the state fall apart.")
+                    ? "Three towns already agree, which never happens. Confirm it."
+                    : "The towns split. Force a boss, or let the whole thing fall apart.")
                 : coastQuestion(session->coastStep);
         } else if (pick == 9) answer = dailyWork();
         else if (pick == 15) answer = coastSplit();
@@ -1638,20 +1638,20 @@ int maineOpenDialogue(Object* npc, const char* greeting)
             answer = coastChoose(pick == 14 ? 0 : pick - 10);
             mode = session && session->coastStep < 5 && coastSpeaker(npc) ? 1 : 0;
         }
-        else if (pick == 1) answer = fail(skillGetValue(gDude, SKILL_SPEECH)) ? "They keep it short. You didn't earn more than that." : maineServiceAction(9, 0);
+        else if (pick == 1) answer = fail(skillGetValue(gDude, SKILL_SPEECH)) ? "They shut you down. You didn't earn the rest of it." : maineServiceAction(9, 0);
         else if (pick == 2) {
-            if (night) answer = "Come by between eight and six. Nobody's hiring in the dark.";
-            else if (fail(skillGetValue(gDude, SKILL_BARTER))) answer = "They look you over and shake their head. No work today.";
+            if (night) answer = "Come back between eight and six. Nobody hires in the dark.";
+            else if (fail(skillGetValue(gDude, SKILL_BARTER))) answer = "They looked you over and decided you're more trouble than the scrap.";
             else answer = maineServiceAction(8, 0);
-        } else if (pick == 3) answer = fail(skillGetValue(gDude, SKILL_OUTDOORSMAN)) ? "You wouldn't know a trail if you were standing on it." : "Use a tree at the edge of town. What you find depends on what you know.";
+        } else if (pick == 3) answer = fail(skillGetValue(gDude, SKILL_OUTDOORSMAN)) ? "You'd get lost between the door and the tree line." : "Use a tree at the edge of town. What you find depends on whether you know anything.";
         else if (pick == 4) {
-            if (fail(skillGetValue(gDude, SKILL_REPAIR))) answer = "Best not to take that apart.";
-            else if (mapGetCurrentMap() == 181 && !maineYorkWellRepaired()) answer = "The well's crank is off. Use it if you mean to fix it.";
-            else if (mapGetCurrentMap() == 181) answer = "If the lamp by the well stays dark after dusk, it still needs a repair.";
-            else answer = "Nothing here wants fixing today.";
-        } else if (pick == 5) answer = !night ? "Too many eyes on the street for that." : maineServiceAction(18, 0);
+            if (fail(skillGetValue(gDude, SKILL_REPAIR))) answer = "Don't take that apart. You'll make it worse.";
+            else if (mapGetCurrentMap() == 181 && !maineYorkWellRepaired()) answer = "The well's crank is shot. Fix it if you're actually useful.";
+            else if (mapGetCurrentMap() == 181) answer = "Lamp by the well's still dark after dusk. It needs a repair, not a speech.";
+            else answer = "Nothing here's worth fixing, and that includes the offer.";
+        } else if (pick == 5) answer = !night ? "Too many eyes. Come back when the street's empty." : maineServiceAction(18, 0);
         else if (pick == 6) {
-            if (!maineMerchantOpen(npc->pid)) answer = maineYorkMarketStatus(npc->pid) != nullptr ? maineYorkMarketStatus(npc->pid) : "The shop is closed. It trades from eight until six.";
+            if (!maineMerchantOpen(npc->pid)) answer = maineYorkMarketStatus(npc->pid) != nullptr ? maineYorkMarketStatus(npc->pid) : "Shop's closed. It trades from eight until six, and not for you right now.";
             else { result = 2; done = true; }
         }
     }
