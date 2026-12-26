@@ -7,7 +7,7 @@ for _ in range(count):
  c,u,s,o=struct.unpack_from('<BIII',p,pos);pos+=13
  d=p[len(p)-size+o:len(p)-size+o+s];d=zlib.decompress(d) if c else d
  assert len(d)==u and name not in files;files[name]=d
-assert pos==len(p)-8 and count==2086
+assert pos==len(p)-8 and count==14064
 maps=files['data\\maps.txt'].decode('latin1');city=files['data\\city.txt'].decode('latin1');lookup=collections.defaultdict(list)
 for m in re.finditer(r'^\[Map (\d+)\].*?^lookup_name\s*=\s*([^\r\n;]+)',maps,re.M|re.S):lookup[m[2].strip().lower()].append(int(m[1]))
 parts=re.split(r'^\[Area (\d+)\]',city,flags=re.M);assert len(parts)//2==74
