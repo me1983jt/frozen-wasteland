@@ -1,6 +1,6 @@
 # Maine: The Frozen Wasteland — storyline (2026-12-25)
 
-The playable chapter is **Who Holds the State**. The road follows the updated map, north from York. It is not the Long Winter, and Justin is not the player.
+The playable chapter is **Who Holds the State**, and the jobs stay on that road. Jordan's late cart in York comes first. The vote opens after that job is taken, then runs north: Wells, Biddeford, Old Orchard, Portland. If Blair's missing load is open, the ledger comes back before Portland counts. Harmony Farm is beside the road. It does not vote.
 
 The coast is bickering over who feeds and orders the state this winter. Four towns vote. Portland counts. A side with three votes unifies the state. If the towns split, the player can force one side or let the state fall apart. The daily town sim does not get to undo a vote.
 

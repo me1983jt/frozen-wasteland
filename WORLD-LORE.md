@@ -8,7 +8,7 @@ The cold did not leave. Towns live on what they can haul, mill, or pull out of t
 
 ## The road this chapter follows
 
-The painted map runs south to north along the water, then inland. The player starts in York and walks north. The vote uses only towns that have street maps.
+The painted map runs south to north along the water, then inland. The jobs follow that road. Jordan's late cart in York comes first. The vote does not open until that job is taken. After York speaks, Blair in Kittery can send you after the missing load, and that ledger comes back before Portland counts. Harmony Farm can be done when you go inland. It does not vote, and it does not replace the coast road.
 
 | Stop | What is at stake | Who to ask | Maps |
 |---|---|---|---|

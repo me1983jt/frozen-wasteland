@@ -1,6 +1,7 @@
 #pragma once
 #include "live-services.h"
 #include "live-careers.h"
+#include "story-script.h"
 #include <cstdio>
 namespace maine::integration {
 // Derived from existing schema-4 progress; no extra save fields or rewards.
@@ -13,18 +14,18 @@ inline const char* chapterObjective(const Runtime& r){
   if (side < 3) ++tally[side];
  }
  switch(r.coastStep){
- case 0:return "Who holds the state. York is first: who keeps the harbors. Ask Avery Ames, or anyone in town.";
+ case 0:return maine::story::beat("coast", 0)->journal;
  case 1:
-  snprintf(line, sizeof(line), "Wells and Ogunquit hold the beach road. Coast %d, inland %d, north %d. Ask Drew Lane, or anyone there.", tally[0], tally[1], tally[2]);
+  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 1)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 2:
-  snprintf(line, sizeof(line), "Biddeford's mill spins for one. Coast %d, inland %d, north %d. Ask Riley Jones, or anyone at the mill.", tally[0], tally[1], tally[2]);
+  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 2)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 3:
-  snprintf(line, sizeof(line), "Old Orchard is the last beach. Coast %d, inland %d, north %d. Ask Cameron Norton, or anyone on the boardwalk.", tally[0], tally[1], tally[2]);
+  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 3)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 4:
-  snprintf(line, sizeof(line), "Portland counts. Coast %d, inland %d, north %d. Three makes a union. Force one, or let the state split.", tally[0], tally[1], tally[2]);
+  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 4)->journal, tally[0], tally[1], tally[2]);
   return line;
  default:
   switch(r.coastQuest){
@@ -54,30 +55,17 @@ inline const char* storyAction(Runtime& r,ServicePlayer& p,CareerPlayer& career,
  if(r.region!=0&&r.region!=4)return "Available in York or Harmony.";
  if(faction<0||faction>2)return "Invalid faction.";
  int i=r.region,d=r.world.day;auto& t=r.world.towns[i];
- auto rep=[&](int n){r.reputation[faction]=std::min(1000000,r.reputation[faction]+n);};
  auto ready=[&](){return !r.survival||*std::max_element(r.needs.begin(),r.needs.end())<90;};
  auto effort=[&](){if(r.survival)r.needs[3]=std::min(100,r.needs[3]+8);};
  switch(action){
  case StoryAction::Intro:
-  if(i!=0||r.introDone)return "Introduction already completed or not in York.";
-  if(!ready())return "Recover before accepting work.";
-  r.introDone=1;t.trust=std::min(100,t.trust+4);p.awardXP(15);effort();return "Background introduction completed.";
+  return "Start with Jordan Ames in York. The cart is late. The harbors will not vote until it is found.";
  case StoryAction::YorkSkill:case StoryAction::YorkLabor:
-  if(i!=0||!r.introDone||r.yorkAgreement>=0)return "Complete the York introduction first; agreement is one-time.";
-  if(!ready())return "Recover before accepting work.";
-  if(r.storyAttemptDay==d)return "York assignment already attempted today.";
-  r.storyAttemptDay=d;effort();
-  if(action==StoryAction::YorkSkill&&p.roll()>=nativeChance(r,career,std::array<int,3>{1,2,0}[faction],55))return "York skill check failed. Try labor another day.";
-  r.yorkAgreement=faction;rep(3);t.trust=std::min(100,t.trust+4);p.awardXP(22);return "York agreement recorded; travel normally to Harmony.";
+  return "The towns vote on the coast road. Talk to people where the journal sends you.";
  case StoryAction::CouncilSkill:case StoryAction::CouncilLabor:
-  if(i!=4||r.yorkAgreement<0||r.councilEnding>=0)return "York agreement and Harmony arrival required; council is one-time.";
-  if(!ready())return "Recover before accepting work.";
-  if(r.councilAttemptDay==d)return "Council assignment already attempted today.";
-  r.councilAttemptDay=d;effort();
-  if(action==StoryAction::CouncilSkill&&p.roll()>=nativeChance(r,career,std::array<int,3>{1,2,0}[faction],60))return "Council skill check failed. Try labor another day.";
-  r.councilEnding=faction;rep(5);t.stability=std::min(100,t.stability+8);p.awardXP(40);return "Harmony council agreement recorded. Chapter complete.";
+  return "Harmony does not hold the state. Justin chooses on the farm, after the chores.";
  case StoryAction::Post:
-  if(i!=4||r.councilEnding<0)return "Finish the council agreement first.";
+  if(r.coastStep<5)return "Portland has not counted yet.";
   if(!ready()||r.postDay==d||t.stock>98)return "Post-story job unavailable today.";
   if(!p.giveGood(276,2))return "Could not pay the scrap.";
   r.postDay=d;t.stock+=2;p.awardXP(8);effort();return "Harmony supply assignment paid in scrap.";

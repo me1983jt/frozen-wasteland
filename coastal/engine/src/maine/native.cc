@@ -472,11 +472,11 @@ bool maineInspectDeliveryProp(Object* target, void (*notify)(char*))
 static const char* deliveryJournalEntry()
 {
     switch (deliveryState()) {
-    case CheckRoad: return "Talk to Quinn Ames at York's road exit.";
+    case CheckRoad: return maine::story::beat("delivery", 0)->journal;
     case BringReport: case FixedCart: case ArrangedSupplies: case FoundBypass:
-        if (travelFlags & recoverCrate) return "Inspect a crate near the broken cart. Bring one back.";
+        if (travelFlags & recoverCrate) return maine::story::beat("delivery", 1)->journal;
         return "Report back to Jordan Ames in York Village.";
-    case DeliveryPaid: return "Complete. Jordan now sells supplies in York Village.";
+    case DeliveryPaid: return maine::story::beat("delivery", 0)->done;
     default: return nullptr;
     }
 }
@@ -531,10 +531,10 @@ bool maineExitMatchesPin(int map)
 static const char* shipmentJournalEntry()
 {
     switch (shipmentState()) {
-    case FindLedger: return "Ask Avery Frost at the Portland docks about the missing shipment.";
-    case Report: return "Tell Blair Clarke at Kittery yard what happened to the shipment.";
-    case RepairedLedger: return "Complete. You repaired the ledger and confirmed the shipment.";
-    case Reported: return "Complete. You reported the diverted shipment to Blair.";
+    case FindLedger: return maine::story::beat("shipment", 1)->journal;
+    case Report: return maine::story::beat("shipment", 2)->journal;
+    case RepairedLedger: return maine::story::beat("shipment", 3)->done;
+    case Reported: return maine::story::beat("shipment", 3)->miss;
     default: return nullptr;
     }
 }
@@ -560,12 +560,12 @@ void maineRecordLead(int pid, bool)
     };
     if (pid == 16777710 && mapGetCurrentMap() == 181) {
         if (deliveryState() == DeliveryNew) {
-            const char* body[] = {"Jordan Ames: That damn cart was due before noon. Find Quinn at the road exit and ask what's holding it up."};
+            const char* body[] = {maine::story::beat("delivery", 0)->say};
             if (showDialogBox("Overdue Delivery", body, 1, 0, 0, _colorTable[32308], nullptr,
                     _colorTable[32308], DIALOG_BOX_YES_NO) == 1 && !_game_user_wants_to_quit) {
                 setDelivery(CheckRoad);
                 togglePin(deliveryPin);
-                notify("New job: Find Quinn Ames at York's road exit.");
+                notify("New job: Find Quinn Ames at the York road exit.");
             }
         } else if (deliveryState() >= BringReport && deliveryState() < DeliveryPaid) {
             if (travelFlags & recoverCrate) {
@@ -588,7 +588,7 @@ void maineRecordLead(int pid, bool)
         const char* offer = job == 0 ? "Repair the cart axle?"
             : job == 4 ? "Arrange a replacement load with the roadside broker?"
             : job == 3 ? "Show Quinn a sheltered route around the ice?" : nullptr;
-        const char* body[] = {"Quinn Ames: Axle snapped on the ice. Damn near lost the whole load in the ditch.",
+        const char* body[] = {maine::story::beat("delivery", 1)->say,
             offer ? offer : "Tell Jordan the crates are dry. We'll need another cart before dark."};
         const int choice = showDialogBox("York road exit", body, 2, 0, 0, _colorTable[32308],
             nullptr, _colorTable[32308], offer ? DIALOG_BOX_YES_NO : 0);
@@ -600,18 +600,20 @@ void maineRecordLead(int pid, bool)
         }
     }
     if (pid == 16777755 && shipmentState() == Unheard) {
-        setShipment(FindLedger);
-        notify("Blair Clarke: A shipment went missing. Ask Avery Frost at the Portland docks.");
+        if (!session || session->coastStep < 1) {
+            notify(maine::story::beat("shipment", 0)->say);
+        } else {
+            setShipment(FindLedger);
+            notify(maine::story::beat("shipment", 1)->say);
+        }
     } else if (pid == 16777790 && shipmentState() == FindLedger) {
         setShipment(Report);
-        notify("Avery Frost: The ice forced a late unloading. Take this damaged ledger back to Blair.");
+        notify(maine::story::beat("shipment", 2)->say);
     } else if (pid == 16777755 && shipmentState() == Report) {
         const bool repaired = gDude != nullptr && skillRoll(gDude, SKILL_REPAIR, 0, nullptr) >= ROLL_SUCCESS;
         setShipment(repaired ? RepairedLedger : Reported);
         if (pinnedLead() == shipmentPin) togglePin(shipmentPin);
-        notify(repaired
-            ? "Blair Clarke: You pieced the ledger together. Now I can match the diverted shipment to its tally."
-            : "Blair Clarke: I'll note the diversion and send someone to match the tally. Thanks for checking.");
+        notify(repaired ? maine::story::beat("shipment", 3)->done : maine::story::beat("shipment", 3)->miss);
     }
 
     for (unsigned i = 0; i < std::size(leads); ++i) {
@@ -906,11 +908,12 @@ void maineTravelJournal()
     std::vector<Entry> entries;
     if (const auto* detail = deliveryJournalEntry())
         entries.push_back({deliveryPin, "Overdue Delivery", detail, deliveryState() == DeliveryPaid});
-    if (const auto* detail = shipmentJournalEntry())
-        entries.push_back({shipmentPin, "Missing Shipment", detail, shipmentState() >= RepairedLedger});
-    if (session)
+    if (session) {
         entries.push_back({coastPin, "Who Holds the State", arcJournal(), session->coastStep >= 5});
+        if (const auto* detail = shipmentJournalEntry())
+            entries.push_back({shipmentPin, "Missing Shipment", detail, shipmentState() >= RepairedLedger});
         entries.push_back({justinPin, "Harmony Farm", justinJournal(), session->justinStep >= 5});
+    }
     for (unsigned i = 0; i < std::size(leads); ++i) {
         if (travelFlags & leadMask(i))
             entries.push_back({i + 1, leads[i].town, leads[i].hint,
@@ -1162,6 +1165,8 @@ static const CoastStop* coastStopOnMap(int map)
 static const CoastStop* coastSpeaker(Object* npc)
 {
     if (!session || !npc || session->coastStep < 0 || session->coastStep > 4) return nullptr;
+    if (deliveryState() == DeliveryNew) return nullptr;
+    if (session->coastStep == 4 && (shipmentState() == FindLedger || shipmentState() == Report)) return nullptr;
     const auto& stop = coastStops[session->coastStep];
     const int map = mapGetCurrentMap();
     if (!stopHasMap(stop, map)) return nullptr;
@@ -1275,7 +1280,7 @@ static const char* coastChoose(int side)
         gameTimeAddSeconds(15 * 60);
         int tally[3];
         coastTally(tally);
-        snprintf(line, sizeof(line), "%s backs %s. Coast %d, inland %d, north %d. Next is %s. Ask %s.", place, sideName(side), tally[0], tally[1], tally[2], next, who);
+        snprintf(line, sizeof(line), "%s stands with %s. Coast %d, inland %d, north %d. Go to %s. Ask %s.", place, sideName(side), tally[0], tally[1], tally[2], next, who);
         return line;
     }
     const int bloc = coastBloc();
@@ -1283,13 +1288,13 @@ static const char* coastChoose(int side)
     if (winner < 0 || winner > 2) return "Name the coast, the inland, or the north.";
     closeCoast(winner, bloc >= 0 ? 1 : 3, player);
     if (bloc >= 0) {
-        if (winner == 1) return "Three towns agreed. The inland unifies the state.";
-        if (winner == 2) return "Three towns agreed. The north unifies the state.";
-        return "Three towns agreed. The coast stops bickering and unifies the state.";
+        if (winner == 1) return "Three towns agreed. The inland holds the state.";
+        if (winner == 2) return "Three towns agreed. The north holds the state.";
+        return "Three towns agreed. The coast holds the state.";
     }
-    if (winner == 1) return "You forced the bargain. The inland unifies a state that did not agree.";
-    if (winner == 2) return "You forced the bargain. The north unifies a state that did not agree.";
-    return "You forced the bargain. The coast unifies, and the towns are still angry.";
+    if (winner == 1) return "You forced it. The inland holds a state that did not agree.";
+    if (winner == 2) return "You forced it. The north holds a state that did not agree.";
+    return "You forced it. The coast holds the state, and the towns are still angry.";
 }
 static const char* coastSplit()
 {
@@ -1297,8 +1302,8 @@ static const char* coastSplit()
     NativeServicePlayer player;
     const int winner = coastWinner();
     closeCoast(winner, 2, player);
-    if (winner == 1) return "No union. The inland takes the state because the coast split.";
-    if (winner == 2) return "No union. The north takes the state because the coast split.";
+    if (winner == 1) return "No union. The inland takes it because the coast split.";
+    if (winner == 2) return "No union. The north takes it because the coast split.";
     return "No union. The coast keeps the pieces, and the state stays broken.";
 }
 static void refreshDaily()
@@ -1324,11 +1329,11 @@ static const char* dailyLabel()
 static const char* coastQuestion(int step)
 {
     switch (step) {
-    case 0: return "York goes first. Who keeps the harbors this winter?";
-    case 1: return "Wells and Ogunquit are the next beaches. Who holds the coast road?";
-    case 2: return "The mill in Biddeford will only spin for one. Who?";
-    case 3: return "Old Orchard is the last beach before the city. Who gets the boardwalk?";
-    default: return "Portland has the count. Who holds the state?";
+    case 0: return maine::story::beat("coast", 0)->say;
+    case 1: return maine::story::beat("coast", 1)->say;
+    case 2: return maine::story::beat("coast", 2)->say;
+    case 3: return maine::story::beat("coast", 3)->say;
+    default: return maine::story::beat("coast", 4)->say;
     }
 }
 static const char* coastArrival(char* buf, size_t n)
@@ -1337,6 +1342,14 @@ static const char* coastArrival(char* buf, size_t n)
     const CoastStop* here = coastStopOnMap(mapGetCurrentMap());
     if (!here) return nullptr;
     const int index = static_cast<int>(here - coastStops);
+    if (session->coastStep == 0 && deliveryState() == DeliveryNew && index == 0) {
+        snprintf(buf, n, "%s", maine::story::beat("delivery", 0)->say);
+        return buf;
+    }
+    if (session->coastStep == 4 && index == 4 && (shipmentState() == FindLedger || shipmentState() == Report)) {
+        snprintf(buf, n, "%s", maine::story::beat("shipment", shipmentState() == FindLedger ? 1 : 2)->say);
+        return buf;
+    }
     if (session->coastStep >= 5) {
         snprintf(buf, n, "%s", maine::integration::chapterObjective(*session));
         return buf;
@@ -1367,35 +1380,31 @@ static bool harmonyHere()
 }
 static const char* justinAsk(int step)
 {
-    switch (step) {
-    case 0: return "The woodpile is still outside. Haul it in before the snow takes it.";
-    case 1: return "The goose ran past the orchard. She will not come to a stranger.";
-    case 2: return "The bike by the barn will not turn. The chain is frozen.";
-    case 3: return "Cyndal's radio is dead. The tube is gone.";
-    default: return "The raids are coming. Stand with Harmony, deal, or keep the farm out of it.";
-    }
+    const auto* line = maine::story::beat("harmony", step);
+    return line && line->say ? line->say : "Justin has nothing more to say.";
 }
 static const char* justinJournal()
 {
     if (!session) return "Harmony. Justin has not started.";
-    switch (session->justinStep) {
-    case 0: return "Harmony farm. Haul the cordwood in for Justin.";
-    case 1: return "The goose ran past the orchard. Bring her back.";
-    case 2: return "The bike by the barn will not turn. Repair it.";
-    case 3: return "Cyndal's radio is dead. Find the tube.";
-    case 4: return "The chores are done. The raids are coming. Justin has not chosen.";
-    case 5:
+    if (session->justinStep >= 0 && session->justinStep <= 4) {
+        const auto* line = maine::story::beat("harmony", session->justinStep);
+        return line && line->journal ? line->journal : "Harmony. Justin has not chosen.";
+    }
+    if (session->justinStep == 5) {
         switch (session->justinChoice) {
         case 1: return "Justin dealt. The farm stays, and he owes the raiders.";
         case 2: return "Justin kept the Harmony farm out of the fight.";
         default: return "Justin stands with Harmony.";
         }
-    default: return "Harmony. Justin has not started.";
     }
+    return "Harmony. Justin has not started.";
 }
 static const char* arcJournal()
 {
     if (!session) return "Who holds the state is still open.";
+    if (session->coastStep == 0 && deliveryState() == DeliveryNew) return maine::story::beat("delivery", 0)->journal;
+    if (session->coastStep == 4 && (shipmentState() == FindLedger || shipmentState() == Report))
+        return maine::story::beat("shipment", shipmentState() == FindLedger ? 1 : 2)->journal;
     return maine::integration::chapterObjective(*session);
 }
 static void pinJustin()
@@ -1424,10 +1433,10 @@ static const char* justinChore()
     const int step = session->justinStep;
     const int skill = step >= 2 ? SKILL_REPAIR : SKILL_OUTDOORSMAN;
     if (randomBetween(0, 99) >= skillGetValue(gDude, skill)) {
-        return step == 0 ? "The pile is iced down. You did not move it."
-            : step == 1 ? "You lost the tracks in the orchard."
-            : step == 2 ? "The chain is still frozen. The bike will not turn."
-            : "The radio stays dead. The tube is still missing.";
+        return step == 0 ? maine::story::beat("harmony", 0)->miss
+            : step == 1 ? maine::story::beat("harmony", 1)->miss
+            : step == 2 ? maine::story::beat("harmony", 2)->miss
+            : maine::story::beat("harmony", 3)->miss;
     }
     session->justinStep = step + 1;
     auto& town = session->world.towns[4];
@@ -1662,7 +1671,7 @@ void maineLiveStory(){
     int oldFont=fontGetCurrent();fontSetCurrent(101);bool hidden=cursorIsHidden();if(hidden)mouseShowCursor();
     int faction=0;bool done=false;const char* message="Choose an assignment or shop action.";
     const char* names[]={"Civic","Trade","Independent"};
-    const char* labels[]={"Background intro","York skill","York labor","Council skill","Council labor","Harmony job","Buy shop (scrap)","Operate shop","Toggle automation","Collect goods"};
+    const char* labels[]={"Where the story is","The coast road","Harmony farm","After the count","Not a second vote","Supply run","Buy shop (scrap)","Operate shop","Toggle automation","Collect goods"};
     while(!done&&!_game_user_wants_to_quit){
         maineUpdate();if(clockError)break;auto&r=*session;
         int win=windowCreate((screenGetWidth()-600)/2,(screenGetHeight()-420)/2,600,420,_colorTable[0],WINDOW_MODAL|WINDOW_MOVE_ON_TOP);if(win<0)break;
@@ -1670,7 +1679,7 @@ void maineLiveStory(){
         line(8,"MAINE FIELD JOURNAL  /  STORY & BUSINESS");
         snprintf(b,sizeof(b),"%s | Day %d | Trade in goods",r.region==0?"York":r.region==4?"Harmony":"Unmapped area",r.world.day);line(30,b);
         snprintf(b,sizeof(b),"Background: %s | Introduction: %s",maine::backgrounds[r.world.background],r.introDone?"complete":"pending");line(52,b);
-        snprintf(b,sizeof(b),"York: %s | Council: %s",r.yorkAgreement<0?"pending":names[r.yorkAgreement],r.councilEnding<0?"pending":names[r.councilEnding]);line(74,b);
+        snprintf(b,sizeof(b),"Story: %s | Harmony: %s",r.coastStep>=5?"counted":"on the road",r.justinStep>=5?"chosen":"open");line(74,b);
         if(r.region>=0){int i=r.region;snprintf(b,sizeof(b),"Shop %s | Automation %s | Revenue %d | Stock %d",r.shop[i]?"owned":"none",r.shopAuto[i]?"on":"off",r.shopBalance[i],r.world.towns[i].stock);line(96,b);}
         snprintf(b,sizeof(b),"Selected faction: %s | Reputation %d",names[faction],r.reputation[faction]);line(118,b);line(140,message);
         bool ok=true;for(int i=0;i<10;i++)ok &= ui.button(maine::field_ui::storyRow(i),810+i,labels[i]);
