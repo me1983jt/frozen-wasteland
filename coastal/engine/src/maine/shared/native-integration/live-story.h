@@ -2,7 +2,11 @@
 #include "live-services.h"
 #include "live-careers.h"
 #include "story-script.h"
-#include <cstdio>
+#include "quest-generator.h"
+#include "minor-quests.h"
+#include <algorithm>
+#include <array>
+#include <string_view>
 namespace maine::integration {
 // Derived from existing schema-4 progress; no extra save fields or rewards.
 inline const char* chapterObjective(const Runtime& r){
@@ -16,16 +20,16 @@ inline const char* chapterObjective(const Runtime& r){
  switch(r.coastStep){
  case 0:return maine::story::beat("coast", 0)->journal;
  case 1:
-  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 1)->journal, tally[0], tally[1], tally[2]);
+  sprintf(line, sizeof(line), "Coast %d, inland %d, north %d.", maine::story::beat("coast", 1)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 2:
-  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 2)->journal, tally[0], tally[1], tally[2]);
+  sprintf(line, sizeof(line), "Coast %d, inland %d, north %d.", maine::story::beat("coast", 2)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 3:
-  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 3)->journal, tally[0], tally[1], tally[2]);
+  sprintf(line, sizeof(line), "Coast %d, inland %d, north %d.", maine::story::beat("coast", 3)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 4:
-  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 4)->journal, tally[0], tally[1], tally[2]);
+  sprintf(line, sizeof(line), "Coast %d, inland %d, north %d.", maine::story::beat("coast", 4)->journal, tally[0], tally[1], tally[2]);
   return line;
  default:
   switch(r.coastQuest){
@@ -50,13 +54,48 @@ inline const char* chapterObjective(const Runtime& r){
   }
  }
 }
+
+// Minor quest hook: after the chapter beat, offer the first open slot for this town.
+// Failure-aware: if the ripple flag for that town's route is the failure bool,
+// surface the fallout line instead of the normal slot.
+inline const char* minorQuestOffer(const Runtime& r, const char* town)
+{
+ static char line[220];
+ const maine::minor::TownRow* row = maine::minor::row(town);
+ if (!row || row->is_arc_town) return nullptr;
+
+ // Failure-aware fallout lines per town type.
+ bool route_failed = false;
+ if (r.seedFailed && (std::strcmp(town, "Industry") == 0 || std::strcmp(town, "Presque Isle") == 0)) route_failed = true;
+ if (r.sawFailed && std::strcmp(town, "Fort Kent") == 0) route_failed = true;
+ if (r.deliveryFailed && (std::strcmp(town, "Portland") == 0 || std::strcmp(town, "York") == 0 || std::strcmp(town, "Harmony") == 0)) route_failed = true;
+
+ if (route_failed) {
+  if (std::strcmp(town, "Presque Isle") == 0)
+   return "Ellis's field hand never came back. The seed buyer's gone, and the tax man's already at the cellar door.";
+  if (std::strcmp(town, "Fort Kent") == 0)
+   return "Ray's contact didn't make the crossing. The checkpoint's tighter now, and the Brotherhood is watching who asks why.";
+  if (std::strcmp(town, "Portland") == 0)
+   return "The dock's short on stock. Casey's ledger's thinner, and Quinn's people are collecting early.";
+  return "The route failed. The town knows, and the collector's already here.";
+ }
+
+ // Normal slot: first template with a noun, casting name swapped in.
+ const auto& nouns = row->nouns;
+ const char* npc = maine::casting::name_for(town, 0);
+ if (!npc) npc = "someone";
+
+  :: sprintf(line, maine::quests::slots[0].pattern, npc, nouns.fetch_noun);
+ return line;
+}
+
 enum class StoryAction { Intro, YorkSkill, YorkLabor, CouncilSkill, CouncilLabor, Post, BuyShop, OperateShop, AutomateShop, CollectShop };
 inline const char* storyAction(Runtime& r,ServicePlayer& p,CareerPlayer& career,StoryAction action,int faction){
  if(r.region!=0&&r.region!=4)return "Available in York or Harmony.";
  if(faction<0||faction>2)return "Invalid faction.";
  int i=r.region,d=r.world.day;auto& t=r.world.towns[i];
- auto ready=[&](){return !r.survival||*std::max_element(r.needs.begin(),r.needs.end())<90;};
- auto effort=[&](){if(r.survival)r.needs[3]=std::min(100,r.needs[3]+8);};
+ auto ready=[&](){return !r.survival||*std::max_element(r.needs.begin(),r.needs.end())<90;}
+ auto effort=[&](){if(r.survival)r.needs[3]=std::min(100,r.needs[3]+8);}
  switch(action){
  case StoryAction::Intro:
   return "Start with Jordan in York. The cart's late. Nobody votes until you find it.";
