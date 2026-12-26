@@ -21,4 +21,4 @@ The [current UI artwork checkpoint](coastal/maine/art/ui/README.md) includes the
 
 ## Story and town references
 
-For narrative work, read [WORLD-LORE.md](WORLD-LORE.md), [Maine-Frozen-Wasteland-Development-Note.md](Maine-Frozen-Wasteland-Development-Note.md), and the [recovered story and town archive](STORY-AND-TOWN-ARCHIVE.md). The archive preserves older planning and brainstorms; the current world lore and development note take precedence where details differ. See [GROK-HANDOFF.md](GROK-HANDOFF.md) for the current repository, branch, reading order, and collaboration rules.
+For narrative work, read [WORLD-LORE.md](WORLD-LORE.md), [Maine-Frozen-Wasteland-Development-Note.md](Maine-Frozen-Wasteland-Development-Note.md), the [town-by-town backstory atlas](TOWN-BACKSTORY-ATLAS.md), and the [recovered story and town archive](STORY-AND-TOWN-ARCHIVE.md). The archive preserves older planning and brainstorms; the current world lore and development note take precedence where details differ. See [GROK-HANDOFF.md](GROK-HANDOFF.md) for the current repository, branch, reading order, and collaboration rules.
