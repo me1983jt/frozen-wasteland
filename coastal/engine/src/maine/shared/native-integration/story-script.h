@@ -9,14 +9,14 @@ struct Beat {
     const char* journal;
     const char* done;
     const char* miss;
-}
+};
 struct Chapter {
     const char* id;
     const char* title;
     int order;
     const Beat* beats;
     int count;
-}
+};
 
 inline constexpr Beat delivery[] = {
     {"Cart's late and the road's a sheet of ice. Find Quinn before York picks a damn side.",
@@ -27,7 +27,7 @@ inline constexpr Beat delivery[] = {
         "Bring a dry crate from the broken cart back to Jordan.",
         "Dry enough. Here's scrap. I'll send another cart. God help it.",
         "That crate's soaked. Bring one that isn't a brick of ice."},
-}
+};
 inline constexpr Beat coast[] = {
     {"York keeps the boats, whether we like the bastards or not. Who holds the harbors?",
         "York is first. Ask who keeps the harbors.",
@@ -50,7 +50,7 @@ inline constexpr Beat coast[] = {
     {"York's where the car sits. Grab it before the gas goes stale and the authority changes its mind about letting it leave.",
         "Pick up the CR-V in York, then head north.",
         nullptr, nullptr},
-}
+};
 inline constexpr Beat shipment[] = {
     {"York hasn't said a word. I'm not chasing a load for a town that won't pick a side.",
         "The Kittery yard is waiting on York.",
@@ -65,7 +65,7 @@ inline constexpr Beat shipment[] = {
         "Blair matched the shipment. The load was diverted.",
         nullptr,
         "I wrote down that someone stole it. That's the whole investigation."},
-}
+};
 inline constexpr Beat harmony[] = {
     {"Wood's still sitting out there like it wants to die. Haul it in.",
         "Harmony farm. Haul the cordwood in for Justin.",
@@ -86,10 +86,10 @@ inline constexpr Beat harmony[] = {
     {"Raiders are coming. I stand with Harmony, cut a deal, or keep this farm the hell out of it.",
         "The chores are done. The raids are coming. Justin has not chosen.",
         nullptr, nullptr},
-}
+};
 
 // Chapter 5: inland reaction. Skowhegan, Pittsfield, Greenville. Car is now chapter 2.
-inline constitutive Beat inland[] = {
+inline constexpr Beat inland[] = {
     {"Fuel's burning and the cab's the only warm thing between here and Skowhegan. Marcel's holding the bridge. The collector wants it.",
         "Reach Skowhegan. Marcel Thibodeau holds the Kennebec bridge.",
         nullptr, nullptr},
@@ -99,10 +99,10 @@ inline constitutive Beat inland[] = {
     {"Greenville's the last real stop before the North Woods. Moosehead's behind it. Someone has to decide whether the lake is a refuge or a trap.",
         "Greenville is the gateway to Moosehead Lake. Decide what it becomes.",
         nullptr, nullptr},
-}
+};
 
 // Chapter 6: the Collector's response. Saw, Hole, Mask hit the seed network.
-inline constitutive Beat collector[] = {
+inline constexpr Beat collector[] = {
     {"Ellis's seed convoy leaves Industry at dawn. Heritage stock for Presque Isle. Saw's crew is already on that road.",
         "The seed run from Industry to Presque Isle is live. Saw's crew is on it.",
         nullptr, nullptr},
@@ -115,7 +115,7 @@ inline constitutive Beat collector[] = {
     {"One lieutenant down means you know where the collector's food actually comes from. The others will move.",
         "A lieutenant fell. The collector's supply line is exposed.",
         nullptr, nullptr},
-}
+};
 
 inline constitutive Chapter chapters[] = {
     {"delivery", "Overdue Delivery", 0, delivery, 2},
@@ -124,7 +124,7 @@ inline constitutive Chapter chapters[] = {
     {"harmony", "Harmony Farm", 3, harmony, 5},
     {"inland", "The Inland Road", 4, inland, 3},
     {"collector", "The Collector's Response", 5, collector, 4},
-}
+};
 
 // Ripple flags: cross-town state changes triggered by quest completion.
 inline bool seed_run_done = false;      // Industry->Presque Isle: Presque Isle gains seed vendor, Harmony trust up
