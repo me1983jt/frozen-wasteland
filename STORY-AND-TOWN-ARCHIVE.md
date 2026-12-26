@@ -415,3 +415,86 @@ When updating this file:
 - Add exact NPC names, map IDs, quest flags, dialogue references, and rewards only after checking the current source or an approved design decision.
 - Do not infer that a town is quest-complete merely because its map, art, or NPC prototypes exist.
 - Keep this document as the central questline and town-information index; link detailed implementation notes rather than duplicating technical handoff logs.
+
+
+---
+
+## 11. Additional town-by-town identity notes recovered from earlier discussions
+
+**Recovery update: 2026-12-26.** These details were missing from the first migration pass. They were recovered from earlier town-design conversations, including the November 30 town/NPC planning and the December 6 town-identity discussion.
+
+**Important provenance distinction:** The user's confirmed direction is that every town should have its own identity through architecture, geography, economy, population, environmental details, landmarks, businesses/interiors, roads, snow/vegetation/deterioration, and history. The specific town-style descriptions below were assistant-generated design proposals discussed in that conversation. They are preserved because they may be the town concepts the user remembers, but they must not silently be promoted to approved historical canon. Keep them as the discussed design baseline until the user confirms or corrects individual details.
+
+### 11.1 Town identities discussed
+
+| Town / region | Specific identity or backstory direction discussed | Provenance / status |
+|---|---|---|
+| **York** | Colonial / historic character. It is the first town standard and has five existing districts. Its market and public-space interactions are separately documented above. | Colonial/historic was an assistant-proposed identity direction; York as the first standard and inhabited settlement are established project direction. |
+| **Kittery** | Naval-industrial character, fitting its southern position and harbor/yard identity. Three existing districts. | Assistant-proposed identity direction; three-district layout is recorded production information. |
+| **Portland** | Brick, multistory city character, with docks and fish markets. Four existing districts. Casey Frost works at the dock office; Robin Frost at the chandlery. | Assistant-proposed city identity; named NPC roles are prior project notes. |
+| **Biddeford** | Textile mills and worker housing; two existing districts. The mill-office well and paved apron are recorded environmental details. | Assistant-proposed identity; two-district layout and well/apron notes are project records. |
+| **Wells** | Farms and marshland as the defining local landscape and settlement character. | Assistant-proposed identity direction. Wells also participates in the current *Who Holds the State* vote with Ogunquit. |
+| **Ogunquit** | Cottages, inns, and galleries as its coastal identity. The settlement was described as compact. Map key `og1`, map 239. | Assistant-proposed identity; compact settlement/map reference and prior shop/skill interaction work are project notes. |
+| **Old Orchard Beach** | Boardwalk, amusements, and hotels as the defining built environment. Separate earlier brainstorming considered an inhabited boardwalk community, local crime, residents watching ice conditions, and checking lanterns. | Boardwalk/amusement/hotel identity was an assistant-proposed design direction. Crime was explicitly an assistant suggestion, not approved canon; lantern/ice resident activity is an older brainstorm. |
+| **Harmony** | Rural / logging character. Harmony Farm is also a distinct inland story location; the current world lore identifies Justin's farm and its separate journal line. | Rural/logging was an assistant-proposed town identity; the farm and current side-story are documented in current canon. |
+| **Bangor** | Commercial, rail, and lumber character, with the Penobscot River as an important geographic feature. | Assistant-proposed identity direction. Bangor is named in world geography as a Downeast / river-access town, but this identity is not yet confirmed canon. |
+| **Northern Maine / Aroostook** | Logging camps, potato farms, and agricultural warehouses as regional identity elements. The Presque Isle/Aroostook harvest and heritage-seed storyline is a separate planned quest concept. | Assistant-proposed regional identity direction; the harvest/seed quest is a previously discussed planned concept. |
+| **Industry** | The Khadighar Farm / Scatterseed Project connection is the strongest recovered local identity: heritage seeds, farming knowledge, greenhouses, and a possible seed-exchange link to Harmony and Aroostook. | Planned story location and quest concept; do not claim the quest is implemented. |
+| **Fort Kent** | The established story hook is the covert Northern Brotherhood presence: agents blending in as residents/traders, wearing combat armor rather than openly displaying power armor. | User-established faction hook from prior discussion; full town history and agent identities remain unrecovered. |
+| **Ellsworth, Machias, Eastport** | These were included in an earlier coastal-location discussion. Bangor was mentioned for Penobscot River access. No more detailed individual town histories were recovered in that conversation search. | Town/location mentions are recovered; do not invent individual backstories. |
+| **Kennebunk, Brunswick/Bath, Bar Harbor, Pittsfield, Rockland** | The current world-lore file names these as towns on the game map / travel map. No town-specific historical backstory was recovered in this pass. | Current world map/town-list canon; local histories remain open. |
+| **Lewiston, Auburn, Augusta, Waterville, Skowhegan** | Identified in current world lore as inland river towns that support the inland authority's claim. No individual town backstories were recovered in this pass. | Current world lore establishes their regional/political grouping; individual histories remain open. |
+| **Rumford, Rangeley, Jackman, Greenville, Millinocket** | Identified in current world lore as towns/locations in the woods between the river and the north. No individual town histories were recovered in this pass. | Current world lore establishes their regional grouping; individual histories remain open. |
+| **Presque Isle** | Part of the northern/Aroostook region; the failing harvest and heritage-seed storyline begins in this area and leads to Industry. | Planned quest setting, not a fully recovered town history. |
+
+### 11.2 Existing town layouts and NPC planning recovered
+
+A November 30 planning checkpoint recorded that the towns/maps were already built and the instruction was to **populate the existing maps rather than rebuild their layouts**.
+
+The same checkpoint recorded these existing town layout groupings:
+- York: five districts.
+- Kittery: three districts.
+- Ogunquit: compact settlement.
+- Biddeford: two districts.
+- Portland: four districts.
+
+A planned NPC population pass listed the following target counts:
+
+| Town | Planned NPC count |
+|---|---:|
+| York | 13 |
+| Kittery | 15 |
+| Ogunquit | 15 |
+| Wells | 11 |
+| Biddeford | 11 |
+| Old Orchard Beach | 7 |
+| Portland | 21 |
+| **Total** | **93** |
+
+**Implementation warning:** The checkpoint explicitly said none of these planned NPCs were spawning in-game. A later audit recorded 46 matched map assignments and zero spawn-ready placements. These are planning counts, not proof of populated, functioning towns. The work required NPC prototypes, spawn points, scripts, entrances/exits/interiors/transitions, dialogue, merchants, and faction integration, followed by build/package testing.
+
+### 11.3 User's town-identity requirement
+
+The user's December 6 direction was that **all towns** should have their own:
+- Architecture and building character.
+- Geography and local environment.
+- Economy and population.
+- Environmental details and landmarks.
+- Businesses and enterable interiors.
+- Roads and local layout.
+- Snow, vegetation, and deterioration appropriate to the area.
+- History and settlement identity.
+
+The user also wanted shared ordinary structures where sensible, but unique landmarks and industries so towns do not feel like palette swaps of one another.
+
+This is a user-established design requirement. The specific identity suggestions in Section 11.1 are starting references to refine, not a replacement for the user's original town-history discussions.
+
+### 11.4 Recovery gaps
+
+This search recovered a set of town identity descriptions and implementation-planning details, but it did **not** recover a full prose history for every town, nor definitive leaders or governing factions for each. In particular, do not invent:
+- Founding dates, pre-war or post-collapse events, named mayors, chiefs, councils, or rulers.
+- Which faction controls each town unless the current canon says so.
+- Town-specific wars, disasters, betrayals, settlements, or named historical figures.
+- Additional towns beyond those on the established game map.
+
+The user has indicated that more town backstory was discussed previously. These notes are an expanded recovery, not a claim that every past discussion has been found. Continue looking for the original town-by-town descriptions before replacing gaps with fresh brainstorming.
