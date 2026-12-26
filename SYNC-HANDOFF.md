@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 25, 2026 (8:17 PM ET) by RPG Bot*
+*Last updated: December 25, 2026 (8:24 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -127,6 +127,10 @@ Justin approved the v3 stance fix (straighter legs, toes turned slightly outward
   - **Terrain, roads & sidewalks:** replaced checkerboard curbs and brown `crbm` strips with continuous raised `curb16` concrete slabs and directional curb lips across all 49 towns; filled scattered black road patches with matching Maine asphalt; smoothed winter ground blending; made brown checkerboard exit-grid tiles transparent.
   - **Solid NCR-style city hub perimeter walls & matching gatehouses:** continuous zero-gap perimeter walls and 42 grounded matching-wall gatehouses on concrete pads across the 17 major city hub districts (Portland `p1port`/`p2cong`/`p3west`/`p4east`/`meport`, Bangor `mebang`, Augusta `aug1`, Lewiston `lew1`/`lew2`, Biddeford `bid1`/`bid2`/`mebid`, Fort Kent `fk1`/`fk2`, Bar Harbor `mebarh`, Bath `mebath`, Presque Isle `mepresq`); smaller towns remain open/unwalled. (10 of 52 hub gates had water, roof, or road beside them and keep piers without a gatehouse.)
   - **Outdoor cleanup:** removed 12,566+ clutter props from roads, sidewalks, gate zones, and wall edges (plus 452 diagonal `ypole1` spike props and 266 road/curb-island benches).
+
+- **Live 32-bit RGBA art packs pushed to `frozen-wasteland` (packs #14–#15):**
+  - `assets/art-32bit/walls-v14/` (165 RGBA PNGs + `manifest.json`): all 160 0-px aligned, 3D-capped, weathered hand-painted Maine wall pieces across all 11 sets (8 exterior + 3 indoor) matching v14.
+  - `assets/art-32bit/v10-props/` (8 RGBA PNGs + `manifest.json`): the 8 worn-down Maine street & interior props (`v10_barrl`, `v10_bench`, `v10_board`, `v10_post1`, `v10_post2`, `v10_post3`, `v10_rubbl`, `v10_rug02`).
 
 ### C0. Earlier Phase B+C Dressed Maine Town Maps Checkpoint — Drive Fallback (Dec 25, 2026, 9:41 AM ET)
 - **Drive file:** `patch001-bc-upgraded-2026-12-25.dat` (4.00 MB / 4,192,883 bytes, 1,725 entries, no `color.pal`, **Drive only — never commit `.dat` to git**)

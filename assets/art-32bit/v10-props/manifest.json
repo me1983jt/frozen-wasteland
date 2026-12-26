@@ -1,0 +1,63 @@
+{
+  "pack": "v10-props",
+  "description": "8 worn-down Maine street & interior props (barrels, bench, notice board, 3 weathered posters, rubble, rug) matching patch001-fo2-v14-2026-12-25.dat",
+  "count": 8,
+  "props": [
+    {
+      "id": "v10_barrl",
+      "file": "v10_barrl.png",
+      "width": 60,
+      "height": 50,
+      "bytes": 3737
+    },
+    {
+      "id": "v10_bench",
+      "file": "v10_bench.png",
+      "width": 64,
+      "height": 46,
+      "bytes": 3110
+    },
+    {
+      "id": "v10_board",
+      "file": "v10_board.png",
+      "width": 56,
+      "height": 76,
+      "bytes": 4314
+    },
+    {
+      "id": "v10_post1",
+      "file": "v10_post1.png",
+      "width": 34,
+      "height": 46,
+      "bytes": 2313
+    },
+    {
+      "id": "v10_post2",
+      "file": "v10_post2.png",
+      "width": 32,
+      "height": 42,
+      "bytes": 2181
+    },
+    {
+      "id": "v10_post3",
+      "file": "v10_post3.png",
+      "width": 26,
+      "height": 52,
+      "bytes": 2042
+    },
+    {
+      "id": "v10_rubbl",
+      "file": "v10_rubbl.png",
+      "width": 62,
+      "height": 42,
+      "bytes": 3069
+    },
+    {
+      "id": "v10_rug02",
+      "file": "v10_rug02.png",
+      "width": 74,
+      "height": 44,
+      "bytes": 5236
+    }
+  ]
+}
