@@ -83,7 +83,7 @@ inline const char* minorQuestOffer(const Runtime& r, const char* town)
  // Normal slot: first template with a noun, casting name swapped in.
  const auto& nouns = row->nouns;
  const char* npc = maine::casting::name_for(town, 0);
- if (!npc) npc = "someone";
+ if (!npc) npc = "Elias";
 
   :: sprintf(line, maine::quests::slots[0].pattern, npc, nouns.fetch_noun);
  return line;
