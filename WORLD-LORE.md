@@ -22,7 +22,7 @@ Three towns on one side make a union. Otherwise the player forces a winner, or l
 
 ## Justin
 
-Justin is not the player. He keeps a farm in Harmony, inland of the coast road. The raids are coming. He stands with Harmony, makes a deal, or keeps the farm out of it. That changes how much Harmony trusts him. It does not change who holds the state. The old farm chores — woodpile, lost goose, barn bike, radio tube — are not this quest.
+Justin is not the player. He keeps a farm in Harmony, inland of the coast road. Before he chooses, the player hauls the cordwood, brings the goose back from the orchard, frees the frozen bike chain, and finds the tube for Cyndal's radio. Then the raids are coming. He stands with Harmony, makes a deal, or keeps the farm out of it. That changes how much Harmony trusts him. It does not change who holds the state.
 
 ## Towns that exist and do not vote
 

@@ -12,7 +12,7 @@ The coast is bickering over who feeds and orders the state this winter. Four tow
 
 Kittery is south of York. The yard follows whoever keeps the harbors, so it does not get its own vote. Kennebunk, Bath, Bar Harbor, Pittsfield, and Rockland are in the game and on the travel map. They are not stops in the vote.
 
-After the count, **Justin in Harmony** stands with the town, makes a deal, or keeps the farm out of the raids. That changes Harmony's trust. It does not decide the state.
+After the count, **Harmony Farm** is its own journal line. Talk to Justin on the farm or at the market. Haul the wood, find the goose, free the bike, and fix the radio. Then he stands with the town, makes a deal, or keeps the farm out of the raids. That changes Harmony's trust. It does not decide the state.
 
 Full town list and what is not this chapter: [WORLD-LORE.md](WORLD-LORE.md).
 

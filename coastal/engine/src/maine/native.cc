@@ -909,7 +909,8 @@ void maineTravelJournal()
     if (const auto* detail = shipmentJournalEntry())
         entries.push_back({shipmentPin, "Missing Shipment", detail, shipmentState() >= RepairedLedger});
     if (session)
-        entries.push_back({coastPin, "Who Holds the State", arcJournal(), session->coastStep >= 5 && session->justinStep >= 5});
+        entries.push_back({coastPin, "Who Holds the State", arcJournal(), session->coastStep >= 5});
+        entries.push_back({justinPin, "Harmony Farm", justinJournal(), session->justinStep >= 5});
     for (unsigned i = 0; i < std::size(leads); ++i) {
         if (travelFlags & leadMask(i))
             entries.push_back({i + 1, leads[i].town, leads[i].hint,
@@ -1364,30 +1365,38 @@ static bool harmonyHere()
     const int map = mapGetCurrentMap();
     return map == 152 || map == 157;
 }
-static const char* justinBlurb(int)
+static const char* justinAsk(int step)
 {
-    return "The raids are coming. Stand with Harmony, deal, or keep the farm out of it.";
+    switch (step) {
+    case 0: return "The woodpile is still outside. Haul it in before the snow takes it.";
+    case 1: return "The goose ran past the orchard. She will not come to a stranger.";
+    case 2: return "The bike by the barn will not turn. The chain is frozen.";
+    case 3: return "Cyndal's radio is dead. The tube is gone.";
+    default: return "The raids are coming. Stand with Harmony, deal, or keep the farm out of it.";
+    }
 }
 static const char* justinJournal()
 {
-    if (!session || session->justinStep < 5) return "Harmony. Justin has not chosen.";
-    switch (session->justinChoice) {
-    case 1: return "Justin dealt. The farm stays, and he owes the raiders.";
-    case 2: return "Justin kept the Harmony farm out of the fight.";
-    default: return "Justin stands with Harmony.";
+    if (!session) return "Harmony. Justin has not started.";
+    switch (session->justinStep) {
+    case 0: return "Harmony farm. Haul the cordwood in for Justin.";
+    case 1: return "The goose ran past the orchard. Bring her back.";
+    case 2: return "The bike by the barn will not turn. Repair it.";
+    case 3: return "Cyndal's radio is dead. Find the tube.";
+    case 4: return "The chores are done. The raids are coming. Justin has not chosen.";
+    case 5:
+        switch (session->justinChoice) {
+        case 1: return "Justin dealt. The farm stays, and he owes the raiders.";
+        case 2: return "Justin kept the Harmony farm out of the fight.";
+        default: return "Justin stands with Harmony.";
+        }
+    default: return "Harmony. Justin has not started.";
     }
 }
 static const char* arcJournal()
 {
-    static char line[240];
     if (!session) return "Who holds the state is still open.";
-    const char* coast = maine::integration::chapterObjective(*session);
-    if (session->justinStep < 5) {
-        snprintf(line, sizeof(line), "%s Justin is in Harmony and has not chosen.", coast);
-        return line;
-    }
-    snprintf(line, sizeof(line), "%s %s", coast, justinJournal());
-    return line;
+    return maine::integration::chapterObjective(*session);
 }
 static void pinJustin()
 {
@@ -1396,7 +1405,7 @@ static void pinJustin()
 }
 static const char* justinAdvance(int choice)
 {
-    if (!session || !harmonyHere() || session->justinStep < 0 || session->justinStep > 4) return "Justin has already said his piece.";
+    if (!session || !harmonyHere() || session->justinStep != 4) return justinAsk(session ? session->justinStep : 0);
     if (choice < 0 || choice > 2) return "Stand with Harmony, deal, or keep the farm out of it.";
     session->justinChoice = choice;
     session->justinStep = 5;
@@ -1408,6 +1417,26 @@ static const char* justinAdvance(int choice)
     gameTimeAddSeconds(20 * 60);
     if (pinnedLead() == justinPin) travelFlags &= ~pinMask;
     return justinJournal();
+}
+static const char* justinChore()
+{
+    if (!session || !harmonyHere() || session->justinStep < 0 || session->justinStep > 3) return justinAsk(session ? session->justinStep : 0);
+    const int step = session->justinStep;
+    const int skill = step >= 2 ? SKILL_REPAIR : SKILL_OUTDOORSMAN;
+    if (randomBetween(0, 99) >= skillGetValue(gDude, skill)) {
+        return step == 0 ? "The pile is iced down. You did not move it."
+            : step == 1 ? "You lost the tracks in the orchard."
+            : step == 2 ? "The chain is still frozen. The bike will not turn."
+            : "The radio stays dead. The tube is still missing.";
+    }
+    session->justinStep = step + 1;
+    auto& town = session->world.towns[4];
+    town.trust = std::min(100, town.trust + 1);
+    NativeServicePlayer player;
+    player.giveGood(276, 1);
+    player.awardXP(10);
+    gameTimeAddSeconds(15 * 60);
+    return justinAsk(session->justinStep);
 }
 static const char* dailyWork()
 {
@@ -1456,7 +1485,7 @@ int maineOpenDialogue(Object* npc, const char* greeting)
     } else if (harmonyHere() && session->justinStep < 5) {
         mode = 2;
         pinJustin();
-        answer = "Justin keeps the Harmony farm. The raids are coming. Stand with the town, deal, or keep the farm out of it.";
+        answer = justinAsk(session->justinStep);
     }
     while (!done && !_game_user_wants_to_quit) {
         maineUpdate();
@@ -1465,7 +1494,7 @@ int maineOpenDialogue(Object* npc, const char* greeting)
         const bool night = !::maine::town_life::open(hour);
         const bool merchant = maineStockTrader(npc);
         const bool sneaking = dudeIsSneaking();
-        char speech[80], work[80], outdoors[80], repair[80], quiet[88], trade[64], stateLine[96], coastLine[96], sideCoast[80], sideInland[80], sideNorth[80], justinLine[64];
+        char speech[80], work[80], outdoors[80], repair[80], quiet[88], trade[64], stateLine[96], coastLine[96], sideCoast[80], sideInland[80], sideNorth[80], justinLine[96], choreLine[96];
         snprintf(speech, sizeof(speech), "[Speech %d] What's the town short on?", skillGetValue(gDude, SKILL_SPEECH));
         snprintf(work, sizeof(work), "[Barter %d] I'll take a day's work.", skillGetValue(gDude, SKILL_BARTER));
         snprintf(outdoors, sizeof(outdoors), "[Outdoorsman %d] Where's worth searching?", skillGetValue(gDude, SKILL_OUTDOORSMAN));
@@ -1475,7 +1504,16 @@ int maineOpenDialogue(Object* npc, const char* greeting)
         const char* labels[10];
         int id[10];
         int count = 0;
-        if (mode == 2 && harmonyHere() && session->justinStep >= 0 && session->justinStep <= 4) {
+        if (mode == 2 && harmonyHere() && session->justinStep >= 0 && session->justinStep < 4) {
+            const int skill = session->justinStep >= 2 ? SKILL_REPAIR : SKILL_OUTDOORSMAN;
+            const char* verb = session->justinStep == 0 ? "Haul the wood in."
+                : session->justinStep == 1 ? "Find the goose."
+                : session->justinStep == 2 ? "Free the bike chain."
+                : "Find the radio tube.";
+            snprintf(choreLine, sizeof(choreLine), "[%s %d] %s", skill == SKILL_REPAIR ? "Repair" : "Outdoorsman", skillGetValue(gDude, skill), verb);
+            labels[count] = choreLine; id[count] = 23; ++count;
+            labels[count] = "Not now."; id[count] = 21; ++count;
+        } else if (mode == 2 && harmonyHere() && session->justinStep == 4) {
             labels[count] = "Stand with Harmony."; id[count] = 18; ++count;
             labels[count] = "Make a deal."; id[count] = 19; ++count;
             labels[count] = "Keep the farm out of it."; id[count] = 20; ++count;
@@ -1571,7 +1609,8 @@ int maineOpenDialogue(Object* npc, const char* greeting)
         if (!ok) { result = 0; break; }
         auto fail = [&](int skill) { return randomBetween(0, 99) >= skill; };
         if (pick == 7 || pick == 13 || pick == 21) { mode = 0; if (pick == 7) done = true; }
-        else if (pick == 16) { mode = 2; answer = justinBlurb(0); }
+        else if (pick == 16) { mode = 2; answer = justinAsk(session->justinStep); }
+        else if (pick == 23) { answer = justinChore(); mode = session && session->justinStep < 5 ? 2 : 0; }
         else if (pick == 18 || pick == 19 || pick == 20) {
             answer = justinAdvance(pick - 18);
             mode = 0;
