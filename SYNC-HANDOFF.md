@@ -1,6 +1,6 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 25, 2026 (9:41 AM ET) by RPG Bot*
+*Last updated: December 25, 2026 (8:17 PM ET) by RPG Bot*
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -116,7 +116,19 @@ Justin approved the v3 stance fix (straighter legs, toes turned slightly outward
 - **Manifest:** `png32_missing` is now empty for every code, `counts.png32_sheets` = 168, and every animation has `png32`, `png32_bytes`, `png32_size`, `png32_frames_per_direction`, and `png32_cell`.
 - **Engine note for Grok Build:** these sheets are 2x the previous pixel size. If the game was drawing the old 56×88 human cells at 1:1, draw the new 112×176 cells at 0.5× (or use the cell size from `png32_cell`) so characters keep their size next to props and tiles.
 
-### C. Upgraded Dressed Maine Town Maps Checkpoint — LIVE on Drive (Dec 25, 2026)
+### C. Maine Town Maps Visual Overhaul v14 — LIVE on Drive (Dec 25, 2026, 8:17 PM ET)
+- **Drive file:** `patch001-fo2-v14-2026-12-25.dat` (4.79 MiB / 5,018,088 bytes, 2,086 entries, no `color.pal`, **Drive only — never commit `.dat` to git**)
+  - **Drive file ID:** `1ubySH0MMJ0DN9AaCITYSF7VPK777yD0y` (`https://drive.google.com/file/d/1ubySH0MMJ0DN9AaCITYSF7VPK777yD0y/view?usp=drivesdk`)
+  - **SHA-256:** `9002eb4d31f77adbd1a83bd681e2cbd3e7a1c883598e1a6ecea2529f09de8d8f`
+  - **Validation:** **202/202** `.map` files pass `gecko-cli` cleanly (0 problems, 0 missing resources, 0 reachability failures).
+- **What changed from Phase B+C (v5 → v14):**
+  - **0-px aligned 3D hand-painted Maine walls (160 pieces across 11 sets):** thick beveled top caps, corner/gatepost piers, unified muted New England winter palette (weathered gray concrete, granite, brick, clapboard, cedar, seafoam, batten, shingle, plus 3 indoor-only wall sets; 0/406 town buildings and 0/134 interiors use outdoor walls inside; 0 animated palette indices 229–254).
+  - **Multi-room interiors & curated furnishing:** 1,577 subdivided rooms across all 49 town districts and 134 separate interiors with interior partitions, doors, per-room flooring, lamps, posters/signs, and 8 new worn-down Maine props.
+  - **Terrain, roads & sidewalks:** replaced checkerboard curbs and brown `crbm` strips with continuous raised `curb16` concrete slabs and directional curb lips across all 49 towns; filled scattered black road patches with matching Maine asphalt; smoothed winter ground blending; made brown checkerboard exit-grid tiles transparent.
+  - **Solid NCR-style city hub perimeter walls & matching gatehouses:** continuous zero-gap perimeter walls and 42 grounded matching-wall gatehouses on concrete pads across the 17 major city hub districts (Portland `p1port`/`p2cong`/`p3west`/`p4east`/`meport`, Bangor `mebang`, Augusta `aug1`, Lewiston `lew1`/`lew2`, Biddeford `bid1`/`bid2`/`mebid`, Fort Kent `fk1`/`fk2`, Bar Harbor `mebarh`, Bath `mebath`, Presque Isle `mepresq`); smaller towns remain open/unwalled. (10 of 52 hub gates had water, roof, or road beside them and keep piers without a gatehouse.)
+  - **Outdoor cleanup:** removed 12,566+ clutter props from roads, sidewalks, gate zones, and wall edges (plus 452 diagonal `ypole1` spike props and 266 road/curb-island benches).
+
+### C0. Earlier Phase B+C Dressed Maine Town Maps Checkpoint — Drive Fallback (Dec 25, 2026, 9:41 AM ET)
 - **Drive file:** `patch001-bc-upgraded-2026-12-25.dat` (4.00 MB / 4,192,883 bytes, 1,725 entries, no `color.pal`, **Drive only — never commit `.dat` to git**)
   - **Drive file ID:** `1aAqruxmijkHK1P5xcMxG3iwfZnNKN_J8` (`https://drive.google.com/file/d/1aAqruxmijkHK1P5xcMxG3iwfZnNKN_J8/view?usp=drivesdk`)
   - **SHA-256:** `fd7c17231c9f31355de1cd2010579d9d7e85f2372e582cf528f2ae6f0bb1bd1a`
