@@ -1,6 +1,7 @@
 #pragma once
 #include "event-bridge.h"
 #include <string>
+#include <sstream>
 #include <algorithm>
 #include <array>
 #include <vector>
@@ -89,7 +90,7 @@ struct Runtime {
  }
  // Only serialize extension-owned fields. No simulated native player fields.
  std::string encode()const{
-  std::string o;o<<"MAINE_NATIVE 10 "<<absoluteHour<<' '<<region<<' '<<world.background<<' '<<world.primary<<' '<<world.day<<' '<<world.hour<<' ';
+  std::ostringstream o;o<<"MAINE_NATIVE 10 "<<absoluteHour<<' '<<region<<' '<<world.background<<' '<<world.primary<<' '<<world.day<<' '<<world.hour<<' ';
   for(auto& t:world.towns){o<<t.population<<' '<<t.stock<<' ';for(int v:t.goods)o<<v<<' ';o<<t.authority<<' '<<t.stability<<' ';}
   for(auto* a:{&world.snow,&world.wildlife})for(int v:*a)o<<v<<' ';
   for(int v:world.diplomacy)o<<v<<' ';o<<world.shipments<<' ';for(const auto& p:world.professions)o<<p.rank<<' '<<p.practice<<' '<<p.lessons<<' '<<p.apprentice<<' ';for(int d:practiceDay)o<<d<<' ';o<<world.personality<<' ';o<<survival<<' '<<bankBalance<<' ';for(int v:needs)o<<v<<' ';for(auto* a:{&jobDay,&restDay,&trustDay,&projectDay,&house,&rentUntil})for(int v:*a)o<<v<<' ';for(auto* a:{&membership,&reputation})for(int v:*a)o<<v<<' ';for(const auto& t:world.towns)o<<t.power<<' '<<t.trust<<' ';o<<introDone<<' '<<yorkAgreement<<' '<<councilEnding<<' '<<storyAttemptDay<<' '<<councilAttemptDay<<' '<<postDay<<' ';for(auto* a:{&shop,&shopAuto,&shopBalance,&shopDay,&liftDay,&forageDay,&lockDay,&gambleDay})for(int v:*a)o<<v<<' ';o<<aidDay<<' '<<coastQuest<<' '<<coastStep<<' '<<coastSides<<' '<<coastTwist<<' '<<dailyDay<<' '<<dailyDone<<' '<<justinStep<<' '<<justinChoice<<' '<<seedFailed<<' '<<sawFailed<<' '<<deliveryFailed<<' ';o<<'\n';return o.str();}
