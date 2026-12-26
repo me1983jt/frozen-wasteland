@@ -16,6 +16,8 @@ public class MainActivity extends SDLActivity {
         System.exit(0);
     }
     @Override protected String[] getLibraries() {
-        return new String[]{"fallout2-ce"};
+        // SDLActivity requires SDL2 to be loaded before the game entry library.
+        // Omitting SDL2 can leave the SDL surface blank on Android at launch.
+        return new String[]{"SDL2", "fallout2-ce"};
     }
 }
