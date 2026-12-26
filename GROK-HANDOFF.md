@@ -28,3 +28,9 @@
 - Update the current lore documents when the user approves a canon change.
 - Keep speculative ideas labeled as proposals until the user approves them.
 - Before code changes, follow the active repository README and `coastal/HANDOFF-LATEST.md` / `coastal/READ-FIRST.txt` technical instructions.
+
+## Town-by-town backstory atlas
+
+Read [TOWN-BACKSTORY-ATLAS.md](TOWN-BACKSTORY-ATLAS.md) for the consolidated town-by-town reference covering every settlement named in the current world-lore town list. It combines current chapter canon, recovered earlier town discussions, named NPCs, known town identities, regional ties, faction hooks, map / population planning, and explicit recovery gaps.
+
+**Important:** The atlas is a recovery document, not permission to invent missing histories. Preserve its provenance labels: current canon, user-established direction, previously discussed plan, assistant brainstorm, source-documented implementation, and unknown / not recovered. Current `WORLD-LORE.md` and `Maine-Frozen-Wasteland-Development-Note.md` remain authoritative where they differ. Do not promote proposed identities (for example, town industry themes) or old faction brainstorming to canon without user approval. The user believes additional town backstory exists in prior conversations; continue searching prior project notes before treating an entry as permanently unknown.
