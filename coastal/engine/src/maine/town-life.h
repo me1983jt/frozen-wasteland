@@ -275,7 +275,7 @@ inline constexpr Resident residents[] = {
 inline const Resident* find(int pid) { for (const auto& r : residents) if (r.pid == pid) return &r; return nullptr; }
 inline bool canWander(int pid, int hhmm) {
     const auto* resident = find(pid);
-    return resident && !resident->merchant && hhmm >= 600 && hhmm < 1800;
+    return resident && !resident->merchant && hhmm >= 600 && hhmm < 2100;
 }
 inline constexpr bool open(int hhmm) { return hhmm >= 800 && hhmm < 1800; }
 

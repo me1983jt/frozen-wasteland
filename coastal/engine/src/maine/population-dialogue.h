@@ -267,6 +267,7 @@ inline constexpr Greeting greetings[] = {
     {16777967, "Quinn Page: I work here as a resident in Old Orchard Beach. Stay warm out there."},
     {16777968, "Jamie Page: I work here as a shopkeeper in Old Orchard Beach. Stay warm out there."},
     {16777969, "Cameron Page: I work here as a entertainer in Old Orchard Beach. Stay warm out there."},
+    {16777976, "Justin: Farm's still here. The raids are coming, and the wood does not stack itself."},
 };
 inline const char* greeting(int pid) {
     for (const auto& row : greetings) if (row.pid == pid) return row.text;
