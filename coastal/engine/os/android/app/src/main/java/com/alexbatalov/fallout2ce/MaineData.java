@@ -20,6 +20,7 @@ final class MaineData {
     static final String CONSOLIDATED_PATCH_SHA256 = "acb7fd1085dcd439fc68e0853307822bd48428623b214fc8e8ebcc6f11abb132";
     static final String DRESSED_CONSOLIDATED_PATCH_SHA256 = "02c07b0f0ac105531813a2f32a7679e08919b46a83e426cbca06e505923fc609";
     static final String COASTAL_PATCH_SHA256 = "a536169b5b564eb0b874f14bdb3161ee26975fb7871b370daf04614ca3201eed";
+    static final String COASTAL_V14_PATCH_SHA256 = "9002eb4d31f77adbd1a83bd681e2cbd3e7a1c883598e1a6ecea2529f09de8d8f";
     static final String COASTAL_DRESSED_PATCH_SHA256 = "5b478bef9ae59b3784274592f844c1e8b2b587a83768c544a57be2684608cd67";
     static final String COASTAL_PREVIOUS_PATCH_SHA256 = "dbcdd42f673bdcf0bf2890fd9fcb69636fa01cc8709d47c827b8251b47343006";
     static final String COASTAL_HOUSES_PATCH_SHA256 = "d079eae0d5d6d6149e54539db88834831d8b1dd8a9c4895d47ae3b49140fd75b";
@@ -148,6 +149,7 @@ final class MaineData {
         if (environment.exists()) validateEnvPack(environment);
         String patchHash = sha256(new File(dir, "patch001.dat"));
         if (!COASTAL_PATCH_SHA256.equals(patchHash)
+                && !COASTAL_V14_PATCH_SHA256.equals(patchHash)
                 && !COASTAL_PREVIOUS_PATCH_SHA256.equals(patchHash)
                 && !COASTAL_HOUSES_PATCH_SHA256.equals(patchHash)
                 && !COASTAL_DRESSED_PATCH_SHA256.equals(patchHash)) {

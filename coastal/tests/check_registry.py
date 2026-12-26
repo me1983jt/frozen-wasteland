@@ -7,17 +7,17 @@ for _ in range(count):
  c,u,s,o=struct.unpack_from('<BIII',p,pos);pos+=13
  d=p[len(p)-size+o:len(p)-size+o+s];d=zlib.decompress(d) if c else d
  assert len(d)==u and name not in files;files[name]=d
-assert pos==len(p)-8 and count==967
+assert pos==len(p)-8 and count==2086
 maps=files['data\\maps.txt'].decode('latin1');city=files['data\\city.txt'].decode('latin1');lookup=collections.defaultdict(list)
 for m in re.finditer(r'^\[Map (\d+)\].*?^lookup_name\s*=\s*([^\r\n;]+)',maps,re.M|re.S):lookup[m[2].strip().lower()].append(int(m[1]))
-parts=re.split(r'^\[Area (\d+)\]',city,flags=re.M);assert len(parts)//2==69
+parts=re.split(r'^\[Area (\d+)\]',city,flags=re.M);assert len(parts)//2==74
 n=0
 for i in range(1,len(parts),2):
  entries=re.findall(r'^entrance_(\d+)\s*=\s*([^;\r\n]+)',parts[i+1],re.M);n+=len(entries)
  assert [int(j) for j,v in entries]==list(range(len(entries))) and len(entries)<=10
  for j,v in entries:
   f=[a.strip() for a in v.split(',')];assert len(f)>=7 and len(lookup[f[3].lower()])==1,(parts[i],j,v)
-print(f'{count} DAT entries, 69 areas, {n} entrance references validated')
+print(f'{count} DAT entries, 74 areas, {n} entrance references validated')
 
 # Coastal custom NPC script/dialogue pairs; base-game scripts may reside in master.dat.
 script_names=[line.split(';')[0].strip().lower() for line in files['scripts\\scripts.lst'].decode('latin1').splitlines()]

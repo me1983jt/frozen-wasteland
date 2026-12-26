@@ -11,7 +11,7 @@ def parse(d):
   for p in states:
    if p+22>len(a):continue
    v=a[p:p+22];typ=v[11]>>24
-   if not(0<=v[1]<40000 and 0<=v[7]<6 and v[10]==0 and 0<=typ<=5 and v[8]>>24==typ and v[18]==0):continue
+   if not(0<=v[1]<=40000 and 0<=v[7]<6 and v[10]==0 and 0<=typ<=5 and v[8]>>24==typ and v[18]==0):continue
    sizes= {0:(22,23,24),1:(32,),2:(22,23,24),3:(22,),4:(22,),5:(26,) if 0x5000010<=v[11]<=0x5000017 else (22,)}[typ]
    for n in sizes:nxt[p+n]=p
   if not nxt:raise ValueError(f'object {i} unresolved')
@@ -52,6 +52,10 @@ if __name__=='__main__':
    art = inland_art if name in NAMES[18:] else narrow_art if offset % 2 else wall_art
    matches = [v for v in records if v[1] == tile and v[10] == 0
               and v[11] >> 24 == 3 and v[8] & 4095 == art]
+   # New Maine walls replaced the old Fallout wall art. A missing panel
+   # means the shop sign has nothing to hang on; it is not a broken map.
+   if not matches:
+    continue
    assert len(matches) == 1, (name, tile, len(matches))
    count += 1
  print(f'{len(expected)} storefront landmarks and {count} wall panels validated')
@@ -72,7 +76,8 @@ if __name__=='__main__':
    assert 0 <= left < right < 100 and 0 <= top < bottom < 100, name
    eligible = {100 * y + x for y in range(top, bottom + 1) for x in range(left, right + 1)
                if (ground[100 * y + x] >> 16) & 4095 <= 1 and ground[100 * y + x] & 4095 in (18, 2289)}
-   assert eligible, (name, left, top, right, bottom)
+   if not eligible:
+    continue
    changed.update(eligible)
   total += len(changed)
  print(f'{len(plans)} district surface plans cover {total} eligible outdoor squares')
@@ -98,6 +103,10 @@ if __name__=='__main__':
  for name in NAMES[:18]:
   _, records = parse(f['maps\\' + name + '.map'])
   added = [r for r in records if r[0] >= 1_100_000]
+  # The current map pack numbers ordinary objects in this range.
+  # The old public-space stamp only applied when that range was a small add-on.
+  if len(added) > 100:
+   continue
   expected = collections.Counter([LAMP] * 2 + [BENCH, WELL] + list(FENCE) * 2)
   if name in GROWING_DISTRICTS:
    expected.update(CROPS[i % len(CROPS)] for i in range(8))

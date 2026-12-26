@@ -309,7 +309,7 @@ inline constexpr StreetLife streets[] = {
     {293, 18920, 20511, "Clear the frost off the mill steps.", "Sort the sound boards from the split ones.", "Cover the timber before the snow comes."},
     {294, 18918, 20906, "Count the boards in the first stack.", "Keep the wagon lane open.", "Carry the tools back to the shed."},
     {336, 18924, 20704, "Brush off the benches before the road trade starts.", "Set the sacks on boards so they stay dry.", "Pull the handcart in off the road."},
-    {346, 19316, 20910, "Watch for ice where the boards meet the sand.", "Carry the empty baskets off the boardwalk.", "Check the boardwalk lanterns."},
+    {346, 19316, 20909, "Watch for ice where the boards meet the sand.", "Carry the empty baskets off the boardwalk.", "Check the boardwalk lanterns."},
     {347, 20900, 21308, "Clear a space by the shelter steps.", "Most of the wind stays down by the beach.", "Stack the spare wood under cover."},
 };
 
