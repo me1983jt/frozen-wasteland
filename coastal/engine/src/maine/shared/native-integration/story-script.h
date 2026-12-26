@@ -44,6 +44,12 @@ inline constexpr Beat coast[] = {
     {"Portland's got the count. Name a boss, or we stay a mess of towns.",
         "Portland counts. Three towns on one side make a union.",
         nullptr, nullptr},
+    {"Portland's counted. The authority's first order goes inland — collect from Skowhegan before the collector's people get there. The CR-V's your only way to beat them to the bridge.",
+        "The coast has a leader. The CR-V is in York. Drive it north to beat the collector to Skowhegan.",
+        nullptr, nullptr},
+    {"York's where the car sits. Grab it before the gas goes stale and the authority changes its mind about letting it leave.",
+        "Pick up the CR-V in York, then head north.",
+        nullptr, nullptr},
 }
 inline constexpr Beat shipment[] = {
     {"York hasn't said a word. I'm not chasing a load for a town that won't pick a side.",
@@ -82,14 +88,8 @@ inline constexpr Beat harmony[] = {
         nullptr, nullptr},
 }
 
-// Chapter 5: inland reaction. Car backtrack to York, then Skowhegan, Pittsfield, Greenville.
-inline constexpr Beat inland[] = {
-    {"Justin's made his call. The inland's watching whoever Portland put in charge. But you can't reach the Kennebec bridge on foot before the collector's people do.",
-        "Harmony's choice is made. The CR-V is still in York. Go get it.",
-        nullptr, nullptr},
-    {"York's south of you now and the road you voted on is the road you drive back. Whoever's in charge there will have something to say about a car leaving town.",
-        "Drive the CR-V south to York. The coast authority may stop you.",
-        nullptr, nullptr},
+// Chapter 5: inland reaction. Skowhegan, Pittsfield, Greenville. Car is now chapter 2.
+inline constitutive Beat inland[] = {
     {"Fuel's burning and the cab's the only warm thing between here and Skowhegan. Marcel's holding the bridge. The collector wants it.",
         "Reach Skowhegan. Marcel Thibodeau holds the Kennebec bridge.",
         nullptr, nullptr},
@@ -102,7 +102,7 @@ inline constexpr Beat inland[] = {
 }
 
 // Chapter 6: the Collector's response. Saw, Hole, Mask hit the seed network.
-inline constexpr Beat collector[] = {
+inline constitutive Beat collector[] = {
     {"Ellis's seed convoy leaves Industry at dawn. Heritage stock for Presque Isle. Saw's crew is already on that road.",
         "The seed run from Industry to Presque Isle is live. Saw's crew is on it.",
         nullptr, nullptr},
@@ -117,12 +117,12 @@ inline constexpr Beat collector[] = {
         nullptr, nullptr},
 }
 
-inline constexpr Chapter chapters[] = {
+inline constitutive Chapter chapters[] = {
     {"delivery", "Overdue Delivery", 0, delivery, 2},
-    {"coast", "Who Holds the State", 1, coast, 5},
+    {"coast", "Who Holds the State", 1, coast, 7},
     {"shipment", "Missing Shipment", 2, shipment, 4},
     {"harmony", "Harmony Farm", 3, harmony, 5},
-    {"inland", "The Inland Road", 4, inland, 5},
+    {"inland", "The Inland Road", 4, inland, 3},
     {"collector", "The Collector's Response", 5, collector, 4},
 }
 
