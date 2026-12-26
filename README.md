@@ -17,3 +17,8 @@ The [character creation reference](https://chatgpt.com/library?file_id=libfile_4
 The UI redesign now includes Field Skills, a two-column touch panel with the original skill-use events and current skill percentages. The local map has full-face Scanner and Close controls. The tabbed character editor handles unnamed-character confirmation directly. In creation, More Options opens Maine's Character Setup window with age, gender, a derived-stat summary, and the existing save, load, export, and reset operations. The classic editor remains a fallback and still serves the in-game detailed character record. Remaining work includes original layouts and larger touch targets for inventory, dialogue, and the combat HUD.
 
 The [current UI artwork checkpoint](coastal/maine/art/ui/README.md) includes the final HUD reference, packaged components and the mapping for button and screen integration.
+
+
+## Story and town references
+
+For narrative work, read [WORLD-LORE.md](WORLD-LORE.md), [Maine-Frozen-Wasteland-Development-Note.md](Maine-Frozen-Wasteland-Development-Note.md), and the [recovered story and town archive](STORY-AND-TOWN-ARCHIVE.md). The archive preserves older planning and brainstorms; the current world lore and development note take precedence where details differ. See [GROK-HANDOFF.md](GROK-HANDOFF.md) for the current repository, branch, reading order, and collaboration rules.
