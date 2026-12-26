@@ -17,25 +17,37 @@ inline std::unordered_map<std::string, Sprite>& index()
     if (ready) return sprites;
     ready = true;
     namespace fs = std::filesystem;
-    const char* roots[] = {"assets/art-32bit", "../assets/art-32bit", "../../assets/art-32bit", "../../../assets/art-32bit"};
+    const char* roots[] = {
+        "art-32bit",
+        "assets/art-32bit",
+        "../assets/art-32bit",
+        "../../assets/art-32bit",
+        "../../../assets/art-32bit",
+        "../../../../assets/art-32bit",
+        "../../../../../assets/art-32bit",
+    };
     fs::path root;
+    std::error_code error;
     for (const char* candidate : roots) {
-        std::error_code error;
         if (fs::is_directory(candidate, error)) { root = candidate; break; }
     }
     if (root.empty()) return sprites;
     const char* packs[][2] = {
         {"walls-v14", "100"}, {"v10-props", "90"}, {"southern-coast", "80"},
         {"indoor-furniture", "70"}, {"nature-vehicles", "60"}, {"central-north-props", "50"},
-        {"shared-walls-tiles", "40"}, {"items", "30"}, {"critters", "20"},
+        {"shared-walls-tiles", "40"}, {"inventory-icons", "35"}, {"items", "30"},
+        {"intrface", "28"}, {"icons", "27"}, {"misc", "26"}, {"backgrnd-16x9", "25"},
+        {"critters", "20"}, {"worldmap", "15"},
     };
-    for (const auto& pack : packs) {
-        const fs::path dir = root / pack[0];
-        std::error_code error;
-        if (!fs::is_directory(dir, error)) continue;
-        const int rank = std::atoi(pack[1]);
-        const bool sheetPack = pack[0] == std::string("critters");
-        for (fs::recursive_directory_iterator it(dir, error), end; it != end; it.increment(error)) {
+    std::unordered_map<std::string, int> ranks;
+    for (const auto& pack : packs) ranks[pack[0]] = std::atoi(pack[1]);
+    for (fs::directory_iterator packIt(root, error), packEnd; packIt != packEnd; packIt.increment(error)) {
+        if (error || !packIt->is_directory()) continue;
+        const std::string packName = packIt->path().filename().string();
+        const auto ranked = ranks.find(packName);
+        const int rank = ranked == ranks.end() ? 10 : ranked->second;
+        const bool sheetPack = packName == "critters";
+        for (fs::recursive_directory_iterator it(packIt->path(), error), end; it != end; it.increment(error)) {
             if (error || !it->is_regular_file()) continue;
             auto name = it->path().filename().string();
             for (char& c : name) if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
@@ -109,6 +121,33 @@ inline bool paint(int fid, Art* art, int rotation, int frame, int destX, int des
         image->rgba.data(), image->w, image->h, srcX, srcY, cellW, cellH, light);
     return true;
 }
+inline bool paintWindow(int window, const uint8_t* native, int pitch, int winW, int winH,
+    int x, int y, int w, int h, int fid)
+{
+    if (!hd_character::enabled() || !native || pitch < winW || w < 1 || h < 1) return false;
+    bool sheet = false;
+    const std::string key = artKey(fid);
+    if (key.empty()) return false;
+    const auto* image = imageFor(key, sheet);
+    if (!image || sheet) return false;
+    std::vector<hd_ui::Pixel> pixels(static_cast<size_t>(w) * h);
+    for (int row = 0; row < h; ++row) {
+        const int sampleY = std::min(image->h - 1, row * image->h / h);
+        for (int col = 0; col < w; ++col) {
+            const int sampleX = std::min(image->w - 1, col * image->w / w);
+            const uint8_t* q = image->rgba.data() + (static_cast<size_t>(sampleY) * image->w + sampleX) * 4;
+            auto& pixel = pixels[static_cast<size_t>(row) * w + col];
+            pixel.expected = native[(y + row) * pitch + x + col];
+            for (int sample = 0; sample < 4; ++sample) {
+                pixel.rgba[sample * 4] = q[0];
+                pixel.rgba[sample * 4 + 1] = q[1];
+                pixel.rgba[sample * 4 + 2] = q[2];
+                pixel.rgba[sample * 4 + 3] = q[3] < 16 ? 0 : 255;
+            }
+        }
+    }
+    return hd_ui::put(window, winW, winH, x, y, w, h, pixels);
+}
 inline const png_decode::Image* travelMap()
 {
     static png_decode::Image image;
@@ -116,10 +155,12 @@ inline const png_decode::Image* travelMap()
     if (tried) return image.w ? &image : nullptr;
     tried = true;
     const char* paths[] = {
+        "art-32bit/worldmap/wm_maine_base_1920x1080.png",
         "assets/art-32bit/worldmap/wm_maine_base_1920x1080.png",
         "../assets/art-32bit/worldmap/wm_maine_base_1920x1080.png",
         "../../assets/art-32bit/worldmap/wm_maine_base_1920x1080.png",
         "../../../assets/art-32bit/worldmap/wm_maine_base_1920x1080.png",
+        "../../../../assets/art-32bit/worldmap/wm_maine_base_1920x1080.png",
     };
     for (const char* path : paths) {
         if (png_decode::load(path, image)) return &image;

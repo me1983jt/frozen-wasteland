@@ -12,9 +12,12 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 /** Validate before starting SDL; import into an isolated folder without touching existing saves. */
 public class ImportActivity extends Activity {
@@ -23,6 +26,7 @@ public class ImportActivity extends Activity {
     private static final int ATLAS_REQUEST_CODE = 3;
     private static final int EXPORT_SAVES = 4;
     private static final int RESTORE_SAVES = 5;
+    private static final String ART_STAMP = "2026-12-26-png32";
     private boolean pickerOpen;
 
     @Override protected void onCreate(Bundle state) {
@@ -51,7 +55,7 @@ public class ImportActivity extends Activity {
     private void showPlayMenu() {
         new AlertDialog.Builder(this).setTitle("Maine Frozen Wasteland")
             .setItems(new String[]{"Play Maine world", "Import artwork", "Restore default artwork", "Preview Maine Gazetteer", "Export saves", "Restore saves"},(d,w)->{
-                if(w==0) startMainActivity();
+                if(w==0) playMaine();
                 else if(w==1) {
                     pickerOpen=true;
                     Intent picker=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE);
@@ -233,7 +237,7 @@ public class ImportActivity extends Activity {
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 progress.dismiss();
-                if (error == null) startMainActivity(); else showError(error, true);
+                if (error == null) playMaine(); else showError(error, true);
             });
         }).start();
     }
@@ -242,6 +246,82 @@ public class ImportActivity extends Activity {
         if (retry) b.setPositiveButton("Choose another folder", (d,w) -> chooseFolder()).setNegativeButton("Exit", (d,w) -> finish());
         else b.setPositiveButton("Exit", (d,w) -> finish());
         b.show();
+    }
+    private void playMaine() {
+        File root = getExternalFilesDir(null);
+        if (root == null) { showError("Game storage is unavailable.", false); return; }
+        File game = MaineData.activeDirectory(root);
+        if (artCurrent(game)) { startMainActivity(); return; }
+        ProgressDialog progress = new ProgressDialog(this);
+        progress.setTitle("Maine art");
+        progress.setMessage("Installing the town pictures. This happens once.");
+        progress.setCancelable(false);
+        progress.show();
+        new Thread(() -> {
+            String failure = null;
+            try { installArt(game); }
+            catch (IOException e) { failure = e.getMessage() == null ? e.toString() : e.getMessage(); }
+            final String error = failure;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                progress.dismiss();
+                if (error != null) {
+                    new AlertDialog.Builder(this).setTitle("Art not installed")
+                        .setMessage(error + " The game can still open with plain pictures.")
+                        .setPositiveButton("Play", (d, w) -> startMainActivity())
+                        .setCancelable(false).show();
+                } else startMainActivity();
+            });
+        }).start();
+    }
+    private static boolean artCurrent(File game) {
+        File ready = new File(game, "art-32bit/.ready");
+        if (!ready.isFile() || ready.length() != ART_STAMP.length()) return false;
+        try (InputStream in = new java.io.FileInputStream(ready)) {
+            byte[] stamp = new byte[ART_STAMP.length()];
+            return in.read(stamp) == stamp.length && ART_STAMP.equals(new String(stamp, StandardCharsets.US_ASCII));
+        } catch (IOException e) { return false; }
+    }
+    private static void deleteTree(File file) {
+        File[] kids = file.listFiles();
+        if (kids != null) for (File kid : kids) deleteTree(kid);
+        file.delete();
+    }
+    private void installArt(File game) throws IOException {
+        File dest = new File(game, "art-32bit");
+        if (dest.exists()) deleteTree(dest);
+        if (!dest.mkdirs()) throw new IOException("Cannot create the art folder.");
+        byte[] buffer = new byte[65536];
+        int count = 0;
+        try (InputStream raw = getAssets().open("art-32bit.zip");
+             ZipInputStream zip = new ZipInputStream(raw)) {
+            ZipEntry entry;
+            while ((entry = zip.getNextEntry()) != null) {
+                String name = entry.getName().replace('\\', '/');
+                if (name.startsWith("/") || name.contains("..") || name.isEmpty()) throw new IOException("Bad art entry.");
+                File out = new File(dest, name);
+                String destPath = dest.getCanonicalPath();
+                String outPath = out.getCanonicalPath();
+                if (!outPath.equals(destPath) && !outPath.startsWith(destPath + File.separator)) throw new IOException("Bad art entry.");
+                if (entry.isDirectory()) {
+                    if (!out.isDirectory() && !out.mkdirs()) throw new IOException("Cannot create the art folder.");
+                    continue;
+                }
+                File parent = out.getParentFile();
+                if (parent != null && !parent.isDirectory() && !parent.mkdirs()) throw new IOException("Cannot create the art folder.");
+                try (FileOutputStream output = new FileOutputStream(out)) {
+                    int n;
+                    while ((n = zip.read(buffer)) != -1) output.write(buffer, 0, n);
+                }
+                if (name.endsWith(".png")) count++;
+                zip.closeEntry();
+            }
+        }
+        if (count < 1000) throw new IOException("The art pack is incomplete (" + count + " pictures).");
+        try (FileOutputStream stamp = new FileOutputStream(new File(dest, ".ready"))) {
+            stamp.write(ART_STAMP.getBytes(StandardCharsets.US_ASCII));
+            stamp.getFD().sync();
+        }
     }
     private void startMainActivity() {
         startActivity(new Intent(this, MainActivity.class));

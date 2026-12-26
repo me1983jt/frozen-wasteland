@@ -2,6 +2,15 @@ plugins {
     id 'com.android.application'
 }
 
+def maineArtOut = file("${buildDir}/generated/maine-assets")
+maineArtOut.mkdirs()
+def maineArt = tasks.register('packMaineArt', Zip) {
+    from file('../../../../../assets/art-32bit')
+    include '**/*.png'
+    archiveFileName = 'art-32bit.zip'
+    destinationDirectory = maineArtOut
+}
+
 android {
     compileSdk 32
     ndkVersion "23.1.7779620"
@@ -85,9 +94,13 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
+    aaptOptions {
+        noCompress 'zip'
+    }
+
     applicationVariants.all { variant ->
         tasks["merge${variant.name.capitalize()}Assets"]
-            .dependsOn("externalNativeBuild${variant.name.capitalize()}")
+            .dependsOn("externalNativeBuild${variant.name.capitalize()}", maineArt)
     }
 
     if (!project.hasProperty('EXCLUDE_NATIVE_LIBS')) {
@@ -101,6 +114,7 @@ android {
             }
         }
     }
+    sourceSets.main.assets.srcDir("${buildDir}/generated/maine-assets")
 }
 
 dependencies {

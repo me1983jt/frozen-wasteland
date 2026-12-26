@@ -1,5 +1,6 @@
 #include "maine/menu-button.h"
 #include "maine/hd-ui-art.h"
+#include "maine/png-art.h"
 #include "inventory.h"
 
 #include <assert.h>
@@ -565,6 +566,10 @@ static void inventoryDrawItemIcon(Object* item, int x, int y, int width, int hei
     inventoryPaintMaineItemIcon(item, destination, size, pitch);
     ::maine::true_color_ui::loadArtwork(owner, pitch, windowHeight, ix, iy, size, size,
         destination, pitch, icon.path, nullptr, icon.sourceSize, icon.sourceSize);
+    const int inventoryFid = itemGetInventoryFid(item);
+    if (inventoryFid != -1) {
+        ::maine::png_art::paintWindow(owner, pixels, pitch, pitch, windowHeight, ix, iy, size, size, inventoryFid);
+    }
 }
 
 static void inventoryPaintWornMetal(unsigned char* buffer, int pitch, int x, int y, int width, int height)
