@@ -1,95 +1,47 @@
 #pragma once
 #include "event-bridge.h"
 #include <string>
-#include < SSOSS >
-#include < cstring >
-#include < cstdio >
-#include < cstdlib >
-#include < climits >
-#include < cmath >
-#include < algorithm >
-#include < array >
-#include < vector >
-#include < map >
-#include < set >
-#include < unordered_map >
-#include < unordered_set >
-#include < memory >
-#include < functional >
-#include < utility >
-#include < tuple >
-#include < type_traits >
-#include < limits >
-#include < numeric >
-#include < random >
-#include < chrono >
-#include < thread >
-#include < mutex >
-#include < condition_variable >
-#include < atomic >
-#include < future >
-#include < exception >
-#include < stdexcept >
-#include < system_error >
-#include < cstring >
-#include < cstdio >
-#include < cstdlib >
-#include < climits >
-#include < cmath >
-#include < algorithm >
-#include < array >
-#include < vector >
-#include < map >
-#include < set >
-#include < unordered_map >
-#include < unordered_set >
-#include < memory >
-#include < functional >
-#include < utility >
-#include < tuple >
-#include < type_traits >
-#include < limits >
-#include < numeric >
-#include < random >
-#include < chrono >
-#include < thread >
-#include < mutex >
-#include < condition_variable >
-#include < atomic >
-#include < future >
-#include < exception >
-#include < stdexcept >
-#include < system_error >
-#include < sstream >
-#include < cstring >
-#include < cstdio >
-#include < cstdlib >
-#include < climits >
-#include < cmath >
-#include < algorithm >
-#include < array >
-#include < vector >
-#include < map >
-#include < set >
-#include < unordered_map >
-#include < unordered_set >
-#include < memory >
-#include < functional >
-#include < utility >
-#include < tuple >
-#include < type_traits >
-#include < limits >
-#include < numeric >
-#include < random >
-#include < chrono >
-#include < thread >
-#include < mutex >
-#include < condition_variable >
-#include < atomic >
-#include < future >
-#include < exception >
-#include < stdexcept >
-#include < system_error >
+#include <algorithm>
+#include <array>
+#include <vector>
+#include <map>
+#include <set>
+#include <unordered_map>
+#include <unordered_set>
+#include <memory>
+#include <functional>
+#include <utility>
+#include <tuple>
+#include <type_traits>
+#include <limits>
+#include <numeric>
+#include <random>
+#include <chrono>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
+#include <atomic>
+#include <future>
+#include <exception>
+#include <stdexcept>
+#include <system_error>
+#include <string>
+#include <ostream>
+#include <istream>
+#include <ios>
+#include <iomanip>
+#include <locale>
+#include <cwchar>
+#include <cwctype>
+#include <cstdarg>
+#include <cerrno>
+#include <csignal>
+#include <csetjmp>
+#include <cfloat>
+#include <climits>
+#include <climits>
+#include <cinttypes>
+#include <inttypes.h>
 namespace maine::integration {
 // Live extension owns regional simulation and origin only. Never copies wallet,
 // inventory, HP, SPECIAL or XP to/from the engine. Intermediate maps unbound.
@@ -137,11 +89,10 @@ struct Runtime {
  }
  // Only serialize extension-owned fields. No simulated native player fields.
  std::string encode()const{
-  std::ostringstream o;o<<"MAINE_NATIVE 10 "<<absoluteHour<<' '<<region<<' '<<world.background<<' '<<world.primary<<' '<<world.day<<' '<<world.hour<<' ';
+  std::string o;o<<"MAINE_NATIVE 10 "<<absoluteHour<<' '<<region<<' '<<world.background<<' '<<world.primary<<' '<<world.day<<' '<<world.hour<<' ';
   for(auto& t:world.towns){o<<t.population<<' '<<t.stock<<' ';for(int v:t.goods)o<<v<<' ';o<<t.authority<<' '<<t.stability<<' ';}
   for(auto* a:{&world.snow,&world.wildlife})for(int v:*a)o<<v<<' ';
-  for(int v:world.diplomacy)o<<v<<' ';o<<world.shipments<<' ';for(const auto& p:world.professions)o<<p.rank<<' '<<p.practice<<' '<<p.lessons<<' '<<p.apprentice<<' ';for(int d:practiceDay)o<<d<<' ';o<<world.personality<<' ';o<<survival<<' '<<bankBalance<<' ';for(int v:needs)o<<v<<' ';for(auto* a:{&jobDay,&restDay,&trustDay,&projectDay,&house,&rentUntil})for(int v:*a)o<<v<<' ';for(auto* a:{&membership,&reputation})for(int v:*a)o<<v<<' ';for(const auto& t:world.towns)o<<t.power<<' '<<t.trust<<' ';o<<introDone<<' '<<yorkAgreement<<' '<<councilEnding<<' '<<storyAttemptDay<<' '<<councilAttemptDay<<' '<<postDay<<' ';for(auto* a:{&shop,&shopAuto,&shopBalance,&shopDay,&liftDay,&forageDay,&lockDay,&gambleDay})for(int v:*a)o<<v<<' ';o<<aidDay<<' '<<coastQuest<<' '<<coastStep<<' '<<coastSides<<' '<<coastTwist<<' '<<dailyDay<<' '<<dailyDone<<' '<<justinStep<<' '<<justinChoice<<' '<<seedFailed<<' '<<sawFailed<<' '<<deliveryFailed<<' ';o<<'\n';return o.str();
- }
+  for(int v:world.diplomacy)o<<v<<' ';o<<world.shipments<<' ';for(const auto& p:world.professions)o<<p.rank<<' '<<p.practice<<' '<<p.lessons<<' '<<p.apprentice<<' ';for(int d:practiceDay)o<<d<<' ';o<<world.personality<<' ';o<<survival<<' '<<bankBalance<<' ';for(int v:needs)o<<v<<' ';for(auto* a:{&jobDay,&restDay,&trustDay,&projectDay,&house,&rentUntil})for(int v:*a)o<<v<<' ';for(auto* a:{&membership,&reputation})for(int v:*a)o<<v<<' ';for(const auto& t:world.towns)o<<t.power<<' '<<t.trust<<' ';o<<introDone<<' '<<yorkAgreement<<' '<<councilEnding<<' '<<storyAttemptDay<<' '<<councilAttemptDay<<' '<<postDay<<' ';for(auto* a:{&shop,&shopAuto,&shopBalance,&shopDay,&liftDay,&forageDay,&lockDay,&gambleDay})for(int v:*a)o<<v<<' ';o<<aidDay<<' '<<coastQuest<<' '<<coastStep<<' '<<coastSides<<' '<<coastTwist<<' '<<dailyDay<<' '<<dailyDone<<' '<<justinStep<<' '<<justinChoice<<' '<<seedFailed<<' '<<sawFailed<<' '<<deliveryFailed<<' ';o<<'\n';return o.str();}
  static Runtime decode(const std::string& data){
   if(data.size()>16384)throw std::runtime_error("oversize native extension");
   std::istringstream i(data);std::string tag;int version,bg,job,day,hour,reg;long long absolute;
