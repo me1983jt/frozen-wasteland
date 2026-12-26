@@ -123,7 +123,7 @@ struct Runtime {
 }; 
 // Length and checksum detect accidental damage, not malicious tampering.
 inline uint32_t checksum(const std::string& s){uint32_t h=2166136261u;for(unsigned char c:s){h^=c;h*=16777619u;}return h;}
-inline void put32(std::string& s,uint32_t x){for(int i=0;i<4;i++)s.push_back(char(x>>((i*8)));}
+inline void put32(std::string& s,uint32_t x){for(int i=0;i<4;i++)s.push_back(static_cast<char>(x >> (i * 8)));}
 inline uint32_t get32(const std::string&s,size_t p){uint32_t x=0;for(int i=0;i<4;i++)x|=uint32_t(static_cast<unsigned char>(s.at(p+i)))<<((i*8));return x;}
 inline std::string frame(const Runtime& r){auto p=r.encode(); (void)Runtime::decode(p); std::string s="MFW1";put32(s,uint32_t(p.size()));put32(s,checksum(p));return s+p;}
 inline Runtime unframe(const std::string& s){if(s.size()<12||s.size()>16396||s.compare(0,4,"MFW1")||get32(s,4)!=s.size()-12)throw std::runtime_error("native frame length");auto p=s.substr(12);if(get32(s,8)!=checksum(p))throw std::runtime_error("native frame checksum");return Runtime::decode(p);}
