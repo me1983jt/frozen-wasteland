@@ -1,5 +1,6 @@
 #include "maine/hd-ui-art.h"
 #include "maine/york-playtest.h"
+#include "maine/native.h"
 #include "worldmap.h"
 
 #include <assert.h>
@@ -56,6 +57,7 @@
 #include "maine/atlas-travel-data.h"
 #include "maine/live-world.h"
 #include "maine/live-world-art.h"
+#include "maine/png-art.h"
 
 namespace fallout {
 namespace live = maine::live_world;
@@ -65,6 +67,29 @@ static size_t maineRouteStep=0;
 static constexpr bool maineLegacyEncountersEnabled=false;
 static void wmPartyInitWalkingSegment(int x,int y);
 static int maineTownIndex(int area){for(int i=0;i<maine::atlas_travel::townCount;++i) if(maine::atlas_travel::areas[i]==area)return i;return -1;}
+static void maineTownWorld(int town, int& x, int& y)
+{
+    int imageX = 0, imageY = 0;
+    if (::maine::png_art::townImagePin(town, imageX, imageY)) {
+        x = imageX * (350 * 5) / 1920;
+        y = imageY * (300 * 4) / 1080;
+    } else {
+        x = live::centers[town][0];
+        y = live::centers[town][1];
+    }
+    if (!live::paintedReady || live::passable({x, y})) return;
+    for (int radius = live::cell; radius <= live::cell * 8; radius += live::cell) {
+        for (int dy = -radius; dy <= radius; dy += live::cell) {
+            for (int dx = -radius; dx <= radius; dx += live::cell) {
+                const live::Point spot{x + dx, y + dy};
+                if (!live::passable(spot)) continue;
+                x = spot.x;
+                y = spot.y;
+                return;
+            }
+        }
+    }
+}
 
 #define CITY_NAME_SIZE (40)
 #define TILE_WALK_MASK_NAME_SIZE (40)
@@ -910,8 +935,7 @@ static int wmGenDataInit()
     wmGenData.didMeetFrankHorrigan = false;
     wmGenData.currentAreaId = -1;
     maineRoute.clear(); maineRouteStep=0;
-    wmGenData.worldPosX = live::centers[1][0];
-    wmGenData.worldPosY = live::centers[1][1];
+    wmGenData.worldPosX = 0; wmGenData.worldPosY = 0; maineTownWorld(1, wmGenData.worldPosX, wmGenData.worldPosY);
     wmGenData.currentSubtile = nullptr;
     wmGenData.dword_672E18 = 0;
     wmGenData.isWalking = false;
@@ -977,8 +1001,7 @@ static int wmGenDataReset()
     wmGenData.mousePressed = false;
     wmGenData.currentAreaId = -1;
     maineRoute.clear(); maineRouteStep=0;
-    wmGenData.worldPosX = live::centers[1][0];
-    wmGenData.worldPosY = live::centers[1][1];
+    wmGenData.worldPosX = 0; wmGenData.worldPosY = 0; maineTownWorld(1, wmGenData.worldPosX, wmGenData.worldPosY);
     wmGenData.walkDestinationX = -1;
     wmGenData.walkDestinationY = -1;
     wmGenData.encounterMapId = -1;
@@ -1418,6 +1441,12 @@ static int wmConfigInit()
     configFree(&config);
     if (wmMaxTileNum != 20 || wmMaxAreaNum != maine::atlas_travel::areaCount) return -1;
     wmNumHorizontalTiles = 5;
+    {
+        uint8_t mask[live::cols * live::rows];
+        if (::maine::png_art::fillLandMask(mask, live::cols, live::rows, live::cell, live::width, live::height)) {
+            live::usePainted(mask, live::cols * live::rows);
+        }
+    }
     int plains=-1,mountains=-1;
     if(wmParseFindTerrainTypeMatch(const_cast<char*>("Desert"),&plains)==-1 || wmParseFindTerrainTypeMatch(const_cast<char*>("Mountain"),&mountains)==-1) return -1;
     for(int i=0;i<wmMaxTileNum;++i){
@@ -1435,7 +1464,9 @@ static int wmConfigInit()
         auto& city=wmAreaInfoList[id];int i=maineTownIndex(id);
         if(i<0){city.state=CITY_STATE_UNKNOWN;city.visitedState=0;continue;}
         // The 12px small sphere center is compensated for native viewport offsets.
-        city.x=live::centers[i][0]+WM_VIEW_X-6;city.y=live::centers[i][1]+WM_VIEW_Y-6;
+        int worldX = 0, worldY = 0;
+        maineTownWorld(i, worldX, worldY);
+        city.x=worldX+WM_VIEW_X-6;city.y=worldY+WM_VIEW_Y-6;
         city.size=CITY_SIZE_SMALL;city.state=CITY_STATE_KNOWN;city.visitedState=1;
         city.labelFid=-1;city.mapFid=-1;
     }
@@ -3218,20 +3249,6 @@ static int wmWorldMapFunc(int a1)
                 wmPartyWalkingStep();
                 wmPartyWalkingStep();
 
-                if (gameGetGlobalVar(GVAR_CAR_BLOWER)) {
-                    wmPartyWalkingStep();
-                }
-
-                if (gameGetGlobalVar(GVAR_NEW_RENO_CAR_UPGRADE)) {
-                    wmPartyWalkingStep();
-                }
-
-                if (gameGetGlobalVar(GVAR_NEW_RENO_SUPER_CAR)) {
-                    wmPartyWalkingStep();
-                    wmPartyWalkingStep();
-                    wmPartyWalkingStep();
-                }
-
                 wmGenData.carImageCurrentFrameIndex++;
                 if (wmGenData.carImageCurrentFrameIndex >= artGetFrameCount(wmGenData.carImageFrm)) {
                     wmGenData.carImageCurrentFrameIndex = 0;
@@ -3289,6 +3306,7 @@ static int wmWorldMapFunc(int a1)
             wmInterfaceRefresh();
 
             if (wmGameTimeIncrement(18000)) {
+                maineRoadWear(wmGenData.isInCar);
                 if (_game_user_wants_to_quit != 0) {
                     break;
                 }
@@ -3365,10 +3383,11 @@ static int wmWorldMapFunc(int a1)
                 if (mouseHitTestInWindow(wmBkWin, WM_VIEW_X, WM_VIEW_Y, 472, 465)) {
                     int closest=-1,best=15*15;
                     for(int i=0;i<maine::atlas_travel::townCount;++i){
-                        int dx=worldX-live::centers[i][0],dy=worldY-live::centers[i][1],d=dx*dx+dy*dy;
+                        int pinX=0,pinY=0;maineTownWorld(i,pinX,pinY);
+                    int dx=worldX-pinX,dy=worldY-pinY,d=dx*dx+dy*dy;
                         if(d<=best){closest=i;best=d;}
                     }
-                    if(closest>=0)wmPartyInitWalking(live::centers[closest][0],live::centers[closest][1]);
+                    if(closest>=0){int pinX=0,pinY=0;maineTownWorld(closest,pinX,pinY);wmPartyInitWalking(pinX,pinY);}
                     else wmPartyInitWalking(worldX, worldY);
                 }
 
@@ -5493,6 +5512,11 @@ static int wmInterfaceRefresh()
         v30 += v29;
     }
 
+    ::maine::png_art::paintTravelMap(wmBkWin, wmBkWinBuf, WM_WINDOW_WIDTH, WM_WINDOW_WIDTH, WM_WINDOW_HEIGHT,
+        WM_VIEW_X, WM_VIEW_Y, WM_VIEW_WIDTH, WM_VIEW_HEIGHT,
+        wmWorldOffsetX, wmWorldOffsetY, WM_TILE_WIDTH * wmNumHorizontalTiles,
+        WM_TILE_HEIGHT * (wmMaxTileNum / wmNumHorizontalTiles));
+
     wmDrawCursorStopped();
 
     wmRefreshInterfaceOverlay(true);
@@ -6188,18 +6212,7 @@ static int wmTownMapExit()
 // 0x4C4DA4
 int wmCarUseGas(int amount)
 {
-    if (gameGetGlobalVar(GVAR_NEW_RENO_SUPER_CAR) != 0) {
-        amount -= amount * 90 / 100;
-    }
-
-    if (gameGetGlobalVar(GVAR_NEW_RENO_CAR_UPGRADE) != 0) {
-        amount -= amount * 10 / 100;
-    }
-
-    if (gameGetGlobalVar(GVAR_CAR_UPGRADE_FUEL_CELL_REGULATOR) != 0) {
-        amount /= 2;
-    }
-
+    // The CR-V has no New Reno blower, upgrade, or fuel-cell regulator.
     wmGenData.carFuel -= amount;
 
     if (wmGenData.carFuel < 0) {
@@ -6238,6 +6251,11 @@ bool wmCarIsOutOfGas()
     return wmGenData.carFuel <= 0;
 }
 
+bool wmPartyIsInCar()
+{
+    return wmGenData.isInCar;
+}
+
 // 0x4C4E8C
 int wmCarCurrentArea()
 {
@@ -6247,13 +6265,8 @@ int wmCarCurrentArea()
 // 0x4C4E94
 int wmCarGiveToParty()
 {
-    MessageListItem messageListItem;
-    memcpy(&messageListItem, &gWorldmapMessageListItem, sizeof(MessageListItem));
-
     if (wmGenData.carFuel <= 0) {
-        // The car is out of power.
-        char* msg = getmsg(&wmMsgFile, &messageListItem, 1502);
-        displayMonitorAddMessage(msg);
+        displayMonitorAddMessage(const_cast<char*>("The CR-V is out of gas."));
         return -1;
     }
 
@@ -6806,8 +6819,7 @@ int wmTeleportToArea(int areaIdx)
     wmGenData.walkDestinationY = 0;
     wmGenData.isWalking = false;
 
-    wmGenData.worldPosX = live::centers[town][0];
-    wmGenData.worldPosY = live::centers[town][1];
+    maineTownWorld(town, wmGenData.worldPosX, wmGenData.worldPosY);
 
     return 0;
 }

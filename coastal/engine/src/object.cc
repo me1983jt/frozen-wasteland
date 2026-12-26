@@ -3,6 +3,7 @@
 #include "object.h"
 #include "maine/hd-character.h"
 #include "maine/hd-environment.h"
+#include "maine/png-art.h"
 
 #include <assert.h>
 #include <string.h>
@@ -3125,6 +3126,10 @@ char* objectGetName(Object* obj)
     case OBJ_TYPE_CRITTER:
         return critterGetName(obj);
     default:
+        if (obj->pid == PROTO_ID_CAR) {
+            static char crv[] = "2014 Honda CR-V";
+            return crv;
+        }
         return protoGetName(obj->pid);
     }
 }
@@ -5145,7 +5150,8 @@ static void _obj_render_object(Object* object, Rect* rect, int light)
         if (hd && ::maine::hd_character::maskMatches(*hd, src2)) {
             overlay.put(*hd, object->sx, object->sy, objectRect,
                 src2, gObjectsWindowBuffer, gObjectsWindowPitch, light);
-        } else {
+        } else if (!::maine::png_art::paint(object->fid, art, object->rotation, object->frame,
+            object->sx, object->sy, objectRect, light)) {
             overlay.putIndexedArt(objectRect, object->sx, object->sy, frameWidth, src2, light, _cmap);
         }
     }

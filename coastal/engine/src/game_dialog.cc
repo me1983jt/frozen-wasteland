@@ -1,6 +1,7 @@
 #include "maine/menu-button.h"
 #include "maine/painted-button.h"
 #include "maine/hd-ui-art.h"
+#include "maine/native.h"
 #include "game_dialog.h"
 
 #include <assert.h>
@@ -3378,6 +3379,13 @@ int _gdCanBarter()
     }
 
     if (proto->critter.data.flags & CRITTER_BARTER) {
+        if (!maineMerchantOpen(gGameDialogSpeaker->pid)) {
+            const char* closed = maineYorkMarketStatus(gGameDialogSpeaker->pid);
+            char line[120];
+            snprintf(line, sizeof(line), "%s", closed != nullptr ? closed : "The shop is closed. It trades from eight until six.");
+            gameDialogRenderSupplementaryMessage(line);
+            return 0;
+        }
         return 1;
     }
 

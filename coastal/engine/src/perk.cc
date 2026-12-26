@@ -270,6 +270,89 @@ int perksInit()
     gPerkDescriptions[PERK_PHOENIX_ARMOR_IMPLANTS].name = burn;
     gPerkDescriptions[PERK_PHOENIX_ASSAULT_ENHANCEMENT].name = burnPlates;
 
+    static const char* mainePerkNames[PERK_COUNT] = {};
+    mainePerkNames[PERK_AWARENESS] = "Keen eye";
+    mainePerkNames[PERK_BONUS_HTH_ATTACKS] = "Extra swing";
+    mainePerkNames[PERK_BONUS_HTH_DAMAGE] = "Heavy hands";
+    mainePerkNames[PERK_BONUS_MOVE] = "Long stride";
+    mainePerkNames[PERK_BONUS_RANGED_DAMAGE] = "Hard shot";
+    mainePerkNames[PERK_BONUS_RATE_OF_FIRE] = "Quick trigger";
+    mainePerkNames[PERK_EARLIER_SEQUENCE] = "Fast draw";
+    mainePerkNames[PERK_FASTER_HEALING] = "Quick mend";
+    mainePerkNames[PERK_MORE_CRITICALS] = "Mean strike";
+    mainePerkNames[PERK_NIGHT_VISION] = "Night eyes";
+    mainePerkNames[PERK_PRESENCE] = "Local standing";
+    mainePerkNames[PERK_TOUGHNESS] = "Thick coat";
+    mainePerkNames[PERK_STRONG_BACK] = "Pack frame";
+    mainePerkNames[PERK_SHARPSHOOTER] = "Steady aim";
+    mainePerkNames[PERK_SILENT_RUNNING] = "Quiet step";
+    mainePerkNames[PERK_SURVIVALIST] = "Woods craft";
+    mainePerkNames[PERK_MASTER_TRADER] = "Fair trade";
+    mainePerkNames[PERK_EDUCATED] = "Book learning";
+    mainePerkNames[PERK_HEALER] = "Field medic";
+    mainePerkNames[PERK_BETTER_CRITICALS] = "Clean hit";
+    mainePerkNames[PERK_EMPATHY] = "Read the room";
+    mainePerkNames[PERK_SLAYER] = "Finisher";
+    mainePerkNames[PERK_SNIPER] = "Dead eye";
+    mainePerkNames[PERK_SILENT_DEATH] = "Quiet kill";
+    mainePerkNames[PERK_ACTION_BOY] = "Extra breath";
+    mainePerkNames[PERK_LIFEGIVER] = "Hard to kill";
+    mainePerkNames[PERK_DODGER] = "Sidestep";
+    mainePerkNames[PERK_MR_FIXIT] = "Shop hand";
+    mainePerkNames[PERK_MEDIC] = "Clinic hand";
+    mainePerkNames[PERK_MASTER_THIEF] = "Light fingers";
+    mainePerkNames[PERK_SPEAKER] = "Town voice";
+    mainePerkNames[PERK_HEAVE_HO] = "Long throw";
+    mainePerkNames[PERK_PICKPOCKET] = "Cut purse";
+    mainePerkNames[PERK_GHOST] = "Unseen";
+    mainePerkNames[PERK_EXPLORER] = "Trail finder";
+    mainePerkNames[PERK_PATHFINDER] = "Short cuts";
+    mainePerkNames[PERK_SCOUT] = "Lookout";
+    mainePerkNames[PERK_RANGER] = "Range hand";
+    mainePerkNames[PERK_QUICK_POCKETS] = "Fast hands";
+    mainePerkNames[PERK_SMOOTH_TALKER] = "Easy talk";
+    mainePerkNames[PERK_SWIFT_LEARNER] = "Quick study";
+    mainePerkNames[PERK_TAG] = "Extra tag";
+    mainePerkNames[PERK_MUTATE] = "Second look";
+    mainePerkNames[PERK_HARMLESS] = "Looks safe";
+    mainePerkNames[PERK_HERE_AND_NOW] = "Right now";
+    mainePerkNames[PERK_HTH_EVADE] = "Close dodge";
+    mainePerkNames[PERK_LIGHT_STEP] = "Soft feet";
+    mainePerkNames[PERK_LIVING_ANATOMY] = "Know the body";
+    mainePerkNames[PERK_MAGNETIC_PERSONALITY] = "Draws a crowd";
+    mainePerkNames[PERK_NEGOTIATOR] = "Deal maker";
+    mainePerkNames[PERK_PACK_RAT] = "Holds more";
+    mainePerkNames[PERK_PYROMANIAC] = "Fire bug";
+    mainePerkNames[PERK_QUICK_RECOVERY] = "Back up";
+    mainePerkNames[PERK_SALESMAN] = "Counter talk";
+    mainePerkNames[PERK_STONEWALL] = "Planted feet";
+    mainePerkNames[PERK_THIEF] = "Second story";
+    mainePerkNames[PERK_WEAPON_HANDLING] = "Small arms";
+    mainePerkNames[PERK_CAUTIOUS_NATURE] = "Careful";
+    mainePerkNames[PERK_COMPREHENSION] = "Reads well";
+    mainePerkNames[PERK_GAMBLER] = "House edge";
+    mainePerkNames[PERK_GAIN_STRENGTH] = "Stronger";
+    mainePerkNames[PERK_GAIN_PERCEPTION] = "Sharper";
+    mainePerkNames[PERK_GAIN_ENDURANCE] = "Tougher";
+    mainePerkNames[PERK_GAIN_CHARISMA] = "Warmer";
+    mainePerkNames[PERK_GAIN_INTELLIGENCE] = "Clearer";
+    mainePerkNames[PERK_GAIN_AGILITY] = "Quicker";
+    mainePerkNames[PERK_GAIN_LUCK] = "Luckier";
+    mainePerkNames[PERK_ADRENALINE_RUSH] = "Last wind";
+    mainePerkNames[PERK_WEAPON_LONG_RANGE] = "Long barrel";
+    mainePerkNames[PERK_WEAPON_ACCURATE] = "True sights";
+    mainePerkNames[PERK_WEAPON_PENETRATE] = "Hard point";
+    mainePerkNames[PERK_WEAPON_KNOCKBACK] = "Hard kick";
+    mainePerkNames[PERK_WEAPON_SCOPE_RANGE] = "Scoped";
+    mainePerkNames[PERK_WEAPON_FAST_RELOAD] = "Fast reload";
+    mainePerkNames[PERK_WEAPON_NIGHT_SIGHT] = "Night sight";
+    mainePerkNames[PERK_WEAPON_ENHANCED_KNOCKOUT] = "Hard knockout";
+    for (int perk = 0; perk < PERK_COUNT; ++perk) {
+        if (mainePerkNames[perk] != nullptr) {
+            gPerkDescriptions[perk].name = const_cast<char*>(mainePerkNames[perk]);
+        }
+    }
+
     messageListRepositorySetStandardMessageList(STANDARD_MESSAGE_LIST_PERK, &gPerksMessageList);
 
     return 0;
@@ -559,6 +642,20 @@ static bool mainePerkOffered(int perk)
     case PERK_NUKA_COLA_ADDICTION:
     case PERK_RADAWAY_ADDICTION:
     case PERK_TRAGIC_ADDICTION:
+    case PERK_VAULT_CITY_INOCULATIONS:
+    case PERK_VAULT_CITY_TRAINING:
+    case PERK_KAMA_SUTRA_MASTER:
+    case PERK_EXPERT_EXCREMENT_EXPEDITOR:
+    case PERK_FRIENDLY_FOE:
+    case PERK_WEAPON_FLAMEBOY:
+    case PERK_ALCOHOL_RAISED_HIT_POINTS:
+    case PERK_ALCOHOL_RAISED_HIT_POINTS_II:
+    case PERK_ALCOHOL_LOWERED_HIT_POINTS:
+    case PERK_ALCOHOL_LOWERED_HIT_POINTS_II:
+    case PERK_AUTODOC_RAISED_HIT_POINTS:
+    case PERK_AUTODOC_RAISED_HIT_POINTS_II:
+    case PERK_AUTODOC_LOWERED_HIT_POINTS:
+    case PERK_AUTODOC_LOWERED_HIT_POINTS_II:
         return false;
     default:
         return true;

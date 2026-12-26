@@ -703,6 +703,69 @@ char* itemGetName(Object* obj)
         const int pid = obj->pid & 0xFFFFFF;
         const char* maine = nullptr;
         switch (pid) {
+        case PROTO_ID_STIMPACK:
+            maine = "Bandage roll";
+            break;
+        case PROTO_ID_SUPER_STIMPACK:
+            maine = "Trauma kit";
+            break;
+        case PROTO_ID_FIRST_AID_KIT:
+        case PROTO_ID_FIELD_MEDIC_FIRST_AID_KIT:
+            maine = "Aid kit";
+            break;
+        case PROTO_ID_DOCTORS_BAG:
+        case PROTO_ID_PARAMEDICS_BAG:
+            maine = "Medic bag";
+            break;
+        case PROTO_ID_HEALING_POWDER:
+            maine = "Bandages";
+            break;
+        case PROTO_ID_STEALTH_BOY_I:
+        case PROTO_ID_STEALTH_BOY_II:
+            maine = "Quiet rig";
+            break;
+        case PROTO_ID_GEIGER_COUNTER_I:
+        case PROTO_ID_GEIGER_COUNTER_II:
+            maine = "Old meter";
+            break;
+        case PROTO_ID_MOTION_SENSOR:
+            maine = "Motion box";
+            break;
+        case PROTO_ID_SMALL_ENERGY_CELL:
+            maine = "Gas can";
+            break;
+        case PROTO_ID_MICRO_FUSION_CELL:
+            maine = "Gas jug";
+            break;
+        case PROTO_ID_SOLAR_SCORCHER:
+            maine = "Sun rifle";
+            break;
+        case PROTO_ID_SUPER_CATTLE_PROD:
+            maine = "Shock stick";
+            break;
+        case PROTO_ID_MEGA_POWER_FIST:
+            maine = "Power glove";
+            break;
+        case PROTO_ID_PIP_BOY_LINGUAL_ENHANCER:
+        case PROTO_ID_PIP_BOY_MEDICAL_ENHANCER:
+            maine = "Old notes";
+            break;
+        case PROTO_ID_CATS_PAW_ISSUE_5:
+            maine = "Old magazine";
+            break;
+        case PROTO_ID_RAIDERS_MAP:
+            maine = "Trail map";
+            break;
+        case PROTO_ID_MIRRORED_SHADES:
+            maine = "Shades";
+            break;
+        case PROTO_ID_PLASTIC_EXPLOSIVES_I:
+        case PROTO_ID_PLASTIC_EXPLOSIVES_II:
+            maine = "Blasting charge";
+            break;
+        case PROTO_ID_MOLOTOV_COCKTAIL:
+            maine = "Fire bottle";
+            break;
         case PROTO_ID_JET:
             maine = "Meth";
             break;
@@ -732,10 +795,6 @@ char* itemGetName(Object* obj)
             break;
         case PROTO_ID_DECK_OF_TRAGIC_CARDS:
             maine = "Cards";
-            break;
-        case PROTO_ID_GEIGER_COUNTER_I:
-        case PROTO_ID_GEIGER_COUNTER_II:
-            maine = "Counter";
             break;
         case PROTO_ID_BIG_BOOK_OF_SCIENCE:
             maine = "Field guide";

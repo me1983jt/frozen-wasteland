@@ -82,6 +82,71 @@ int traitsInit()
         }
     }
 
+    static char nFast[] = "Runs hot";
+    static char nBruiser[] = "Big swing";
+    static char nSmall[] = "Small frame";
+    static char nOne[] = "One hand";
+    static char nFine[] = "Precision";
+    static char nKami[] = "First in";
+    static char nHeavy[] = "Heavy handed";
+    static char nShot[] = "Fast shot";
+    static char nMess[] = "Messy kills";
+    static char nJinx[] = "Bad luck";
+    static char nGood[] = "Good neighbor";
+    static char nReliant[] = "Needs a dose";
+    static char nResist[] = "Hard to dose";
+    static char nCompany[] = "Easy company";
+    static char nSkilled[] = "Skilled";
+    static char nGifted[] = "Gifted";
+    static char dFast[] = "You mend faster, and doses hit you harder.";
+    static char dBruiser[] = "You hit harder in close and act a little slower.";
+    static char dSmall[] = "You carry less and are harder to knock down.";
+    static char dOne[] = "One-handed weapons suit you. Two-handed weapons do not.";
+    static char dFine[] = "You hit more often and do a little less damage.";
+    static char dKami[] = "You act first and get hit more.";
+    static char dHeavy[] = "Your blows are heavier and less careful.";
+    static char dShot[] = "You shoot faster and cannot take careful aim.";
+    static char dMess[] = "Kills are loud and ugly.";
+    static char dJinx[] = "Luck fails around you, and around everyone nearby.";
+    static char dGood[] = "You talk and treat wounds better, and fight worse.";
+    static char dReliant[] = "Doses work better on you, and you want them more.";
+    static char dResist[] = "Doses do less, and you shake them off faster.";
+    static char dCompany[] = "People warm up to you faster.";
+    static char dSkilled[] = "You learn skills faster and gain levels slower.";
+    static char dGifted[] = "You are sharper all around and learn skills slower.";
+    gTraitDescriptions[TRAIT_FAST_METABOLISM].name = nFast;
+    gTraitDescriptions[TRAIT_BRUISER].name = nBruiser;
+    gTraitDescriptions[TRAIT_SMALL_FRAME].name = nSmall;
+    gTraitDescriptions[TRAIT_ONE_HANDER].name = nOne;
+    gTraitDescriptions[TRAIT_FINESSE].name = nFine;
+    gTraitDescriptions[TRAIT_KAMIKAZE].name = nKami;
+    gTraitDescriptions[TRAIT_HEAVY_HANDED].name = nHeavy;
+    gTraitDescriptions[TRAIT_FAST_SHOT].name = nShot;
+    gTraitDescriptions[TRAIT_BLOODY_MESS].name = nMess;
+    gTraitDescriptions[TRAIT_JINXED].name = nJinx;
+    gTraitDescriptions[TRAIT_GOOD_NATURED].name = nGood;
+    gTraitDescriptions[TRAIT_CHEM_RELIANT].name = nReliant;
+    gTraitDescriptions[TRAIT_CHEM_RESISTANT].name = nResist;
+    gTraitDescriptions[TRAIT_SEX_APPEAL].name = nCompany;
+    gTraitDescriptions[TRAIT_SKILLED].name = nSkilled;
+    gTraitDescriptions[TRAIT_GIFTED].name = nGifted;
+    gTraitDescriptions[TRAIT_FAST_METABOLISM].description = dFast;
+    gTraitDescriptions[TRAIT_BRUISER].description = dBruiser;
+    gTraitDescriptions[TRAIT_SMALL_FRAME].description = dSmall;
+    gTraitDescriptions[TRAIT_ONE_HANDER].description = dOne;
+    gTraitDescriptions[TRAIT_FINESSE].description = dFine;
+    gTraitDescriptions[TRAIT_KAMIKAZE].description = dKami;
+    gTraitDescriptions[TRAIT_HEAVY_HANDED].description = dHeavy;
+    gTraitDescriptions[TRAIT_FAST_SHOT].description = dShot;
+    gTraitDescriptions[TRAIT_BLOODY_MESS].description = dMess;
+    gTraitDescriptions[TRAIT_JINXED].description = dJinx;
+    gTraitDescriptions[TRAIT_GOOD_NATURED].description = dGood;
+    gTraitDescriptions[TRAIT_CHEM_RELIANT].description = dReliant;
+    gTraitDescriptions[TRAIT_CHEM_RESISTANT].description = dResist;
+    gTraitDescriptions[TRAIT_SEX_APPEAL].description = dCompany;
+    gTraitDescriptions[TRAIT_SKILLED].description = dSkilled;
+    gTraitDescriptions[TRAIT_GIFTED].description = dGifted;
+
     // NOTE: Uninline.
     traitsReset();
 

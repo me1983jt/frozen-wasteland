@@ -5,6 +5,7 @@ inline constexpr int residentSpawnRadius = 18;
 inline constexpr int wanderRadius = 20;
 struct Resident { int pid; bool merchant; const char* town; };
 inline constexpr Resident residents[] = {
+    {16777976, false, "Harmony"},
     {16777705, false, "York"},
     {16777706, false, "York"},
     {16777707, false, "York"},
@@ -274,7 +275,7 @@ inline constexpr Resident residents[] = {
 inline const Resident* find(int pid) { for (const auto& r : residents) if (r.pid == pid) return &r; return nullptr; }
 inline bool canWander(int pid, int hhmm) {
     const auto* resident = find(pid);
-    return resident && !resident->merchant && hhmm >= 600 && hhmm < 2100;
+    return resident && !resident->merchant && hhmm >= 600 && hhmm < 1800;
 }
 inline constexpr bool open(int hhmm) { return hhmm >= 800 && hhmm < 1800; }
 
@@ -322,8 +323,11 @@ inline const StreetLife* district(int map)
 
 inline int destination(const StreetLife* street, int hhmm, int pid)
 {
-    if (!street || !canWander(pid, hhmm)) return -1;
-    return hhmm < 1700 ? street->workTile : street->eveningTile;
+    const auto* resident = find(pid);
+    if (!street || resident == nullptr || resident->merchant) return -1;
+    if (hhmm >= 1700 && hhmm < 2100) return street->eveningTile;
+    if (hhmm >= 600 && hhmm < 1700) return street->workTile;
+    return -1;
 }
 
 inline const char* ambient(int pid, int hhmm, unsigned tick, const StreetLife* street = nullptr) {

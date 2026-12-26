@@ -28,8 +28,10 @@
 #include "../draw.h"
 #include "../pipboy.h"
 #include "../word_wrap.h"
+#include <cstring>
 #include <optional>
 #include <cstdio>
+#include "../art.h"
 #include "../scripts.h"
 #include "../map.h"
 #include "../stat.h"
@@ -43,6 +45,7 @@
 #include "../input.h"
 #include "../mouse.h"
 #include "../game.h"
+#include "../worldmap.h"
 #include "../kb.h"
 
 namespace fallout {
@@ -144,6 +147,27 @@ enum Shipment { Unheard, FindLedger, Report, RepairedLedger, Reported };
 constexpr unsigned deliveryShift = 23;
 constexpr unsigned deliveryMask = 7u << deliveryShift;
 constexpr unsigned deliveryPin = 9;
+constexpr unsigned coastPin = 11;
+constexpr unsigned justinPin = 12;
+struct CoastStop { int pid, first, last, extra, town; const char* place; const char* who; };
+static constexpr CoastStop coastStops[] = {
+    {16777705, 181, 185, 0, 0, "York", "Avery Ames"},
+    {16777902, 239, 239, 336, 1, "Wells", "Drew Lane"},
+    {16777864, 293, 294, 0, 2, "Biddeford", "Riley Jones"},
+    {16777935, 346, 347, 0, 3, "Old Orchard", "Cameron Norton"},
+    {16777763, 219, 222, 0, 4, "Portland", "Quinn Dyer"},
+};
+static bool stopHasMap(const CoastStop& stop, int map)
+{
+    return (map >= stop.first && map <= stop.last) || (stop.extra != 0 && map == stop.extra);
+}
+static bool coastMap(int map)
+{
+    for (const auto& stop : coastStops) {
+        if (stopHasMap(stop, map)) return true;
+    }
+    return false;
+}
 enum Delivery { DeliveryNew, CheckRoad, BringReport, FixedCart, ArrangedSupplies, FoundBypass, DeliveryPaid };
 static unsigned deliveryState() { return (travelFlags & deliveryMask) >> deliveryShift; }
 static void setDelivery(Delivery state)
@@ -167,7 +191,6 @@ bool maineYorkWellRepaired()
 }
 
 constexpr unsigned yorkStreetlampRepaired = 1u << 31;
-constexpr int yorkStreetlampTile = 20508;
 constexpr int streetlampPid = 0x020000F8;
 
 bool maineIsYorkStreetlamp(Object* object)
@@ -180,6 +203,43 @@ static bool yorkStreetlampIsLit()
 {
     const int time = gameTimeGetHour();
     return (travelFlags & yorkStreetlampRepaired) && (time >= 1800 || time < 600);
+}
+
+bool maineYorkLampLit()
+{
+    return yorkStreetlampIsLit();
+}
+
+static bool yorkMarketOpen();
+
+bool maineMerchantOpen(int pid)
+{
+    const auto* who = ::maine::town_life::find(pid);
+    if (who == nullptr || !who->merchant) return true;
+    if (pid == 16777710 && mapGetCurrentMap() == 181) return yorkMarketOpen();
+    return ::maine::town_life::open(gameTimeGetHour());
+}
+
+bool maineIsForageSpot(Object* object)
+{
+    if (object == nullptr || PID_TYPE(object->pid) != OBJ_TYPE_SCENERY || object->sid != -1) return false;
+    if ((object->pid & 0xFFFFFF) == 262) return true;
+    const char* path = artBuildFilePath(object->fid);
+    if (path == nullptr) return false;
+    char name[64];
+    const char* base = path;
+    for (const char* scan = path; *scan != '\0'; ++scan) {
+        if (*scan == '\\' || *scan == '/') base = scan + 1;
+    }
+    int length = 0;
+    for (; base[length] != '\0' && length < static_cast<int>(sizeof(name) - 1); ++length) {
+        char letter = base[length];
+        if (letter >= 'A' && letter <= 'Z') letter = static_cast<char>(letter - 'A' + 'a');
+        name[length] = letter;
+    }
+    name[length] = '\0';
+    return std::strstr(name, "tree") != nullptr || std::strstr(name, "snow") != nullptr
+        || std::strstr(name, "spruce") != nullptr || std::strstr(name, "pine") != nullptr;
 }
 
 static bool yorkMarketOpen()
@@ -227,6 +287,96 @@ const char* maineYorkRecoveryDescription(Object* object)
             : "The streetlamp is repaired. It comes on at dusk.";
     }
     return nullptr;
+}
+
+bool maineUseForage(Object* user, Object* target)
+{
+    if (!maineIsForageSpot(target)) return false;
+    if (user != gDude) return true;
+    const char* message;
+    if (isInCombat() || user->elevation != target->elevation || tileDistanceBetween(user->tile, target->tile) > 2) {
+        message = "Stand beside the tree or snowbank outside combat to forage.";
+    } else {
+        message = maineServiceAction(16, 0);
+        if (message != nullptr && std::strncmp(message, "Already", 7) != 0 && std::strncmp(message, "Not enough", 10) != 0
+            && std::strncmp(message, "Live ", 5) != 0 && std::strncmp(message, "Clock", 5) != 0) {
+            gameTimeAddSeconds(10 * 60);
+        }
+    }
+    char line[140];
+    snprintf(line, sizeof(line), "%s", message != nullptr ? message : "Nothing to forage.");
+    displayMonitorAddMessage(line);
+    return true;
+}
+
+const char* maineForageDescription(Object* object)
+{
+    if (!maineIsForageSpot(object)) return nullptr;
+    return "Snow is caught in the branches. Use it to forage. Outdoorsman decides what you find.";
+}
+
+static bool artNameHas(Object* object, const char* needle)
+{
+    const char* path = artBuildFilePath(object->fid);
+    if (path == nullptr || needle == nullptr) return false;
+    char name[64];
+    const char* base = path;
+    for (const char* scan = path; *scan != '\0'; ++scan) {
+        if (*scan == '\\' || *scan == '/') base = scan + 1;
+    }
+    int length = 0;
+    for (; base[length] != '\0' && length < static_cast<int>(sizeof(name) - 1); ++length) {
+        char letter = base[length];
+        if (letter >= 'A' && letter <= 'Z') letter = static_cast<char>(letter - 'A' + 'a');
+        name[length] = letter;
+    }
+    name[length] = '\0';
+    return std::strstr(name, needle) != nullptr;
+}
+
+bool maineIsWorkSpot(Object* object)
+{
+    if (object == nullptr || PID_TYPE(object->pid) != OBJ_TYPE_SCENERY || object->sid != -1) return false;
+    if (maineIsForageSpot(object) || maineIsYorkWell(object) || maineIsYorkStreetlamp(object)) return false;
+    const auto* street = ::maine::town_life::district(mapGetCurrentMap());
+    if (street != nullptr && object->elevation == 0 && tileDistanceBetween(object->tile, street->workTile) <= 2) return true;
+    return artNameHas(object, "wood") || artNameHas(object, "crate") || artNameHas(object, "bench");
+}
+
+bool maineUseWork(Object* user, Object* target)
+{
+    if (!maineIsWorkSpot(target)) return false;
+    if (user != gDude) return true;
+    const char* message;
+    if (isInCombat() || user->elevation != target->elevation || tileDistanceBetween(user->tile, target->tile) > 2) {
+        message = "Stand beside the work pile outside combat.";
+    } else {
+        const int time = gameTimeGetHour();
+        const bool day = ::maine::town_life::open(time);
+        if (!day && !dudeIsSneaking()) {
+            message = "It's shut for the night. Sneak if you mean to force the cache.";
+        } else {
+            message = maineServiceAction(day ? 8 : 18, 0);
+            if (message != nullptr && (std::strncmp(message, "Supply job", 10) == 0 || std::strncmp(message, "The cache", 9) == 0 || std::strncmp(message, "The lock", 8) == 0)) {
+                gameTimeAddSeconds((day ? 20 : 10) * 60);
+            }
+        }
+    }
+    char line[160];
+    snprintf(line, sizeof(line), "%s", message != nullptr ? message : "Nothing to do here.");
+    displayMonitorAddMessage(line);
+    return true;
+}
+
+void maineRoadWear(bool inCar)
+{
+    if (!session || clockError || !session->survival) return;
+    auto& needs = session->needs;
+    if (!inCar) needs[2] = std::min(100, needs[2] + 2);
+    needs[3] = std::min(100, needs[3] + 1);
+    if (!inCar && (needs[2] == 40 || needs[2] == 80)) {
+        displayMonitorAddMessage(needs[2] >= 80 ? "The walk is freezing you." : "The road is taking the warmth out of you.");
+    }
 }
 
 bool maineUseYorkRecovery(Object* user, Object* target)
@@ -343,6 +493,11 @@ static void togglePin(unsigned pin)
 const char* mainePinnedDestination()
 {
     const auto pin = pinnedLead();
+    if (pin == coastPin && session && session->coastStep >= 0 && session->coastStep <= 4) {
+        const char* where[] = {"York", "Wells", "Biddeford mill", "Old Orchard", "Portland docks"};
+        return where[session->coastStep];
+    }
+    if (pin == justinPin && session && session->justinStep >= 0 && session->justinStep < 5) return "Harmony";
     if (pin == deliveryPin) {
         if (deliveryState() == CheckRoad) return "York road exit";
         if (deliveryState() >= BringReport && deliveryState() < DeliveryPaid) return (travelFlags & recoverCrate) ? "Roadside cart" : "York Village";
@@ -358,6 +513,10 @@ const char* mainePinnedDestination()
 bool maineExitMatchesPin(int map)
 {
     const auto pin = pinnedLead();
+    if (pin == coastPin && session && session->coastStep >= 0 && session->coastStep <= 4) {
+        return stopHasMap(coastStops[session->coastStep], map);
+    }
+    if (pin == justinPin) return map == 152 || map == 157;
     if (pin == deliveryPin) {
         return (deliveryState() == CheckRoad && map == 183)
             || (deliveryState() >= BringReport && deliveryState() < DeliveryPaid && !(travelFlags & recoverCrate) && map == 181);
@@ -392,7 +551,7 @@ bool maineWalked(int tile, int elevation)
     const auto it = trails.find(trailKey(elevation));
     return it != trails.end() && (it->second[tile / 8] & (1 << (tile % 8))) != 0;
 }
-void maineRecordLead(int pid)
+void maineRecordLead(int pid, bool)
 {
     const auto notify = [](const char* message) {
         char line[160];
@@ -637,7 +796,10 @@ bool maineChooseOrigin(){
 static long long hour(){return gameTimeGetTime()/GAME_TIME_TICKS_PER_HOUR;}
 void maineReset(){companionFollowOrders.clear();companionOrderMap=-1;trails.clear();travelFlags=0;merchantStockDay.fill(0);currentDistrict=previousDistrict=-1;session.reset();testLab.reset();clockError=false;}
 void maineNewGame(){maineReset();try {session=maine::integration::Runtime::start(origin,profession,hour(),mapGetCurrentMap());}catch(const std::exception& e){debugPrint("Maine init skipped: %s\n",e.what());}}
-void maineUpdate(){trackTravel();updateDeliveryScenery();updateYorkStreetlamp();if(!session||clockError)return;try{auto now=hour();auto map=mapGetCurrentMap();if(now!=session->absoluteHour||maine::integration::knownRegion(map)!=session->region)session->observe(now,map,gDude?skillGetValue(gDude,SKILL_OUTDOORSMAN):0);}catch(const std::exception& e){debugPrint("Maine clock observation disabled: %s\n",e.what());clockError=true;}}
+static void holdCoast();
+static const char* justinJournal();
+static const char* arcJournal();
+void maineUpdate(){trackTravel();updateDeliveryScenery();updateYorkStreetlamp();if(!session||clockError)return;try{auto now=hour();auto map=mapGetCurrentMap();if(now!=session->absoluteHour||maine::integration::knownRegion(map)!=session->region)session->observe(now,map,gDude?skillGetValue(gDude,SKILL_OUTDOORSMAN):0);holdCoast();}catch(const std::exception& e){debugPrint("Maine clock observation disabled: %s\n",e.what());clockError=true;}}
 // Write as part of SAVE.DAT so the engine's existing backup/restore covers the extension.
 bool maineWriteSave(File* stream)
 {
@@ -746,6 +908,8 @@ void maineTravelJournal()
         entries.push_back({deliveryPin, "Overdue Delivery", detail, deliveryState() == DeliveryPaid});
     if (const auto* detail = shipmentJournalEntry())
         entries.push_back({shipmentPin, "Missing Shipment", detail, shipmentState() >= RepairedLedger});
+    if (session)
+        entries.push_back({coastPin, "Who Holds the State", arcJournal(), session->coastStep >= 5 && session->justinStep >= 5});
     for (unsigned i = 0; i < std::size(leads); ++i) {
         if (travelFlags & leadMask(i))
             entries.push_back({i + 1, leads[i].town, leads[i].hint,
@@ -920,12 +1084,532 @@ public:
         return true;
     }
 };
+int maineTownCount()
+{
+    return 5;
+}
+
+const char* maineTownName(int index)
+{
+    static const char* names[] = {
+        "York", "Coastal outpost", "River settlement", "Northern crossroads", "Harmony"
+    };
+    if (index < 0 || index >= 5) return "Town";
+    return names[index];
+}
+
+int maineTownTrust(int index)
+{
+    if (!session || index < 0 || index >= 5) return 0;
+    return session->world.towns[index].trust;
+}
+
+static const char* maineClaimCrv()
+{
+    if (!gDude || !session || clockError) return "The CR-V is not available.";
+    if (session->region != 0 && session->region != 4) return "The CR-V is kept in York or Harmony.";
+    NativeServicePlayer player;
+    if (gameGetGlobalVar(GVAR_PLAYER_GOT_CAR) == 0) {
+        if (!player.takeGood(276, 2)) return "The 2014 Honda CR-V costs two bundles of scrap.";
+        gameSetGlobalVar(GVAR_PLAYER_GOT_CAR, 1);
+        if (wmCarGasAmount() < 40000) wmCarFillGas(40000 - wmCarGasAmount());
+    } else if (wmCarGasAmount() < CAR_FUEL_MAX) {
+        if (!player.takeGood(276, 1)) return "A can of gas costs one bundle of scrap.";
+        wmCarFillGas(20000);
+    }
+    if (wmCarIsOutOfGas()) return "The CR-V is still out of gas.";
+    if (!wmPartyIsInCar()) wmCarGiveToParty();
+    return wmCarGasAmount() >= CAR_FUEL_MAX
+        ? "The 2014 Honda CR-V is ready, tank full of gas."
+        : "The 2014 Honda CR-V is ready, with gas in the tank.";
+}
+
 const char* maineServiceAction(int action,int faction){
     if(!gDude||isInCombat()||!session||clockError)return "Live services unavailable.";
     if(action<0||action>19)return "Invalid service.";
     maineUpdate();if(clockError)return "Clock error; services unavailable.";
     NativeServicePlayer p;
     return maine::integration::serviceAction(*session,p,static_cast<maine::integration::Service>(action),faction);
+}
+
+static const char* sideName(int side)
+{
+    return side == 1 ? "the inland" : side == 2 ? "the north" : "the coast";
+}
+static int coastTwistNow()
+{
+    if (session->coastTwist < 0 || session->coastTwist > 2) {
+        session->coastTwist = (session->world.day + session->coastStep * 2 + session->world.background) % 3;
+    }
+    return session->coastTwist;
+}
+static int twistSkill(int twist)
+{
+    return twist == 0 ? SKILL_OUTDOORSMAN : twist == 1 ? SKILL_BARTER : SKILL_SPEECH;
+}
+static const char* twistWord(int twist)
+{
+    return twist == 0 ? "Outdoorsman" : twist == 1 ? "Barter" : "Speech";
+}
+static const CoastStop* coastStopOnMap(int map)
+{
+    for (const auto& stop : coastStops) {
+        if (stopHasMap(stop, map)) return &stop;
+    }
+    return nullptr;
+}
+static const CoastStop* coastSpeaker(Object* npc)
+{
+    if (!session || !npc || session->coastStep < 0 || session->coastStep > 4) return nullptr;
+    const auto& stop = coastStops[session->coastStep];
+    const int map = mapGetCurrentMap();
+    if (!stopHasMap(stop, map)) return nullptr;
+    return &stop;
+}
+static void pinCoast()
+{
+    if (pinnedLead() != coastPin) travelFlags = (travelFlags & ~pinMask) | (coastPin << pinShift);
+}
+static void holdCoast()
+{
+    if (!session || session->coastStep < 0) return;
+    auto keep = [](maine::sim::Town& town, int side) {
+        if (side < 0 || side > 2) return;
+        town.authority = side;
+        if (town.stability < 40) town.stability = 40;
+    };
+    if (session->coastStep >= 5) {
+        const int winner = std::clamp(session->world.towns[4].authority, 0, 2);
+        if (session->coastQuest == 2) {
+            for (int i = 0; i < 4; ++i) keep(session->world.towns[i], (session->coastSides >> (i * 2)) & 3);
+            keep(session->world.towns[4], winner);
+        } else {
+            for (auto& town : session->world.towns) keep(town, winner);
+        }
+        return;
+    }
+    for (int i = 0; i < session->coastStep && i < 4; ++i) {
+        keep(session->world.towns[i], (session->coastSides >> (i * 2)) & 3);
+    }
+}
+static void coastTally(int tally[3])
+{
+    tally[0] = tally[1] = tally[2] = 0;
+    if (!session || session->coastStep <= 0) return;
+    const int heard = session->coastStep >= 4 ? 4 : session->coastStep;
+    for (int i = 0; i < heard; ++i) {
+        const int side = (session->coastSides >> (i * 2)) & 3;
+        if (side < 3) ++tally[side];
+    }
+}
+static int coastBloc()
+{
+    int tally[3];
+    coastTally(tally);
+    for (int side = 0; side < 3; ++side) {
+        if (tally[side] >= 3) return side;
+    }
+    return -1;
+}
+static int coastWinner()
+{
+    int tally[3];
+    coastTally(tally);
+    int best = 0;
+    for (int side = 1; side < 3; ++side) {
+        if (tally[side] > tally[best]) best = side;
+    }
+    int tied = 0;
+    for (int side = 0; side < 3; ++side) {
+        if (tally[side] == tally[best]) ++tied;
+    }
+    if (tied == 1) return best;
+    if (tally[1] == tally[2]) return 2;
+    return tally[1] > tally[2] ? 1 : 2;
+}
+static void closeCoast(int winner, int how, NativeServicePlayer& player)
+{
+    session->world.towns[4].authority = winner;
+    session->world.towns[4].trust = std::min(100, session->world.towns[4].trust + (how == 1 ? 8 : 4));
+    session->world.towns[4].stability = std::min(100, session->world.towns[4].stability + (how == 1 ? 10 : 2));
+    session->coastQuest = how;
+    session->coastStep = 5;
+    session->coastTwist = -1;
+    holdCoast();
+    if (pinnedLead() == coastPin) travelFlags &= ~pinMask;
+    player.awardXP(how == 2 ? 15 : 40);
+    gameTimeAddSeconds(20 * 60);
+}
+static const char* coastChoose(int side)
+{
+    static char line[200];
+    if (!session || session->coastStep < 0 || session->coastStep > 4) return "That argument is already over.";
+    const int twist = coastTwistNow();
+    int skill = skillGetValue(gDude, twistSkill(twist));
+    if (session->dailyDay == session->world.day && session->dailyDone) skill = std::min(100, skill + 25);
+    NativeServicePlayer player;
+    bool pass = randomBetween(0, 99) < skill;
+    if (!pass && twist == 1 && player.takeGood(276, 1)) pass = true;
+    if (!pass) {
+        if (twist == 0) return "The ice has the road. They will not settle the state until you can read it.";
+        if (twist == 1) return "The tally is short. Talk it down, or cover it with one bundle of scrap.";
+        return "The room does not believe you. The coast is still bickering.";
+    }
+    if (session->coastStep < 4) {
+        if (side < 0 || side > 2) return "Back the coast, the inland, or the north.";
+        const int shift = session->coastStep * 2;
+        session->coastSides = (session->coastSides & ~(3 << shift)) | (side << shift);
+        auto& town = session->world.towns[coastStops[session->coastStep].town];
+        town.authority = side;
+        town.trust = std::min(100, town.trust + 4);
+        town.stability = std::min(100, town.stability + (side == 0 ? 4 : 2));
+        player.awardXP(20);
+        const char* place = coastStops[session->coastStep].place;
+        const char* next = coastStops[session->coastStep + 1].place;
+        const char* who = coastStops[session->coastStep + 1].who;
+        session->coastStep += 1;
+        session->coastTwist = -1;
+        holdCoast();
+        pinCoast();
+        gameTimeAddSeconds(15 * 60);
+        int tally[3];
+        coastTally(tally);
+        snprintf(line, sizeof(line), "%s backs %s. Coast %d, inland %d, north %d. Next is %s. Ask %s.", place, sideName(side), tally[0], tally[1], tally[2], next, who);
+        return line;
+    }
+    const int bloc = coastBloc();
+    const int winner = bloc >= 0 ? bloc : side;
+    if (winner < 0 || winner > 2) return "Name the coast, the inland, or the north.";
+    closeCoast(winner, bloc >= 0 ? 1 : 3, player);
+    if (bloc >= 0) {
+        if (winner == 1) return "Three towns agreed. The inland unifies the state.";
+        if (winner == 2) return "Three towns agreed. The north unifies the state.";
+        return "Three towns agreed. The coast stops bickering and unifies the state.";
+    }
+    if (winner == 1) return "You forced the bargain. The inland unifies a state that did not agree.";
+    if (winner == 2) return "You forced the bargain. The north unifies a state that did not agree.";
+    return "You forced the bargain. The coast unifies, and the towns are still angry.";
+}
+static const char* coastSplit()
+{
+    if (!session || session->coastStep != 4) return "It is too early to let the state split.";
+    NativeServicePlayer player;
+    const int winner = coastWinner();
+    closeCoast(winner, 2, player);
+    if (winner == 1) return "No union. The inland takes the state because the coast split.";
+    if (winner == 2) return "No union. The north takes the state because the coast split.";
+    return "No union. The coast keeps the pieces, and the state stays broken.";
+}
+static void refreshDaily()
+{
+    if (session->dailyDay != session->world.day) {
+        session->dailyDay = session->world.day;
+        session->dailyDone = 0;
+    }
+}
+static const char* dailyLabel()
+{
+    if (!session || !coastMap(mapGetCurrentMap())) return nullptr;
+    refreshDaily();
+    const int open = (session->dailyDone & 1) == 0 ? session->world.day % 3 : (session->dailyDone & 2) == 0 ? (session->world.day + 1) % 3 : -1;
+    if (open < 0) return nullptr;
+    static char label[80];
+    const char* name = open == 0 ? "Haul cordwood" : open == 2 ? "Fix the shutter" : "Find the short crate";
+    const char* skill = open == 0 ? "Outdoorsman" : open == 2 ? "Repair" : "Barter";
+    const int value = skillGetValue(gDude, open == 0 ? SKILL_OUTDOORSMAN : open == 2 ? SKILL_REPAIR : SKILL_BARTER);
+    snprintf(label, sizeof(label), "[%s %d] %s.", skill, value, name);
+    return label;
+}
+static const char* coastQuestion(int step)
+{
+    switch (step) {
+    case 0: return "York goes first. Who keeps the harbors this winter?";
+    case 1: return "Wells and Ogunquit are the next beaches. Who holds the coast road?";
+    case 2: return "The mill in Biddeford will only spin for one. Who?";
+    case 3: return "Old Orchard is the last beach before the city. Who gets the boardwalk?";
+    default: return "Portland has the count. Who holds the state?";
+    }
+}
+static const char* coastArrival(char* buf, size_t n)
+{
+    if (!session || !buf || n < 8) return nullptr;
+    const CoastStop* here = coastStopOnMap(mapGetCurrentMap());
+    if (!here) return nullptr;
+    const int index = static_cast<int>(here - coastStops);
+    if (session->coastStep >= 5) {
+        snprintf(buf, n, "%s", maine::integration::chapterObjective(*session));
+        return buf;
+    }
+    if (session->coastStep < 0 || session->coastStep > 4) return nullptr;
+    if (index > session->coastStep) {
+        snprintf(buf, n, "%s will not vote until %s answers.", here->place, coastStops[session->coastStep].place);
+        return buf;
+    }
+    if (index < session->coastStep) {
+        const int side = (session->coastSides >> (index * 2)) & 3;
+        snprintf(buf, n, "%s already backed %s. The argument is in %s now.", here->place, sideName(side > 2 ? 0 : side), coastStops[session->coastStep].place);
+        return buf;
+    }
+    int tally[3];
+    coastTally(tally);
+    if (session->coastStep == 0) {
+        snprintf(buf, n, "%s", coastQuestion(0));
+    } else {
+        snprintf(buf, n, "%s Coast %d, inland %d, north %d.", coastQuestion(session->coastStep), tally[0], tally[1], tally[2]);
+    }
+    return buf;
+}
+static bool harmonyHere()
+{
+    const int map = mapGetCurrentMap();
+    return map == 152 || map == 157;
+}
+static const char* justinBlurb(int)
+{
+    return "The raids are coming. Stand with Harmony, deal, or keep the farm out of it.";
+}
+static const char* justinJournal()
+{
+    if (!session || session->justinStep < 5) return "Harmony. Justin has not chosen.";
+    switch (session->justinChoice) {
+    case 1: return "Justin dealt. The farm stays, and he owes the raiders.";
+    case 2: return "Justin kept the Harmony farm out of the fight.";
+    default: return "Justin stands with Harmony.";
+    }
+}
+static const char* arcJournal()
+{
+    static char line[240];
+    if (!session) return "Who holds the state is still open.";
+    const char* coast = maine::integration::chapterObjective(*session);
+    if (session->justinStep < 5) {
+        snprintf(line, sizeof(line), "%s Justin is in Harmony and has not chosen.", coast);
+        return line;
+    }
+    snprintf(line, sizeof(line), "%s %s", coast, justinJournal());
+    return line;
+}
+static void pinJustin()
+{
+    const unsigned pin = pinnedLead();
+    if (pin == 0 || pin == justinPin) travelFlags = (travelFlags & ~pinMask) | (justinPin << pinShift);
+}
+static const char* justinAdvance(int choice)
+{
+    if (!session || !harmonyHere() || session->justinStep < 0 || session->justinStep > 4) return "Justin has already said his piece.";
+    if (choice < 0 || choice > 2) return "Stand with Harmony, deal, or keep the farm out of it.";
+    session->justinChoice = choice;
+    session->justinStep = 5;
+    auto& town = session->world.towns[4];
+    town.trust = std::min(100, town.trust + (choice == 2 ? 2 : 6));
+    town.stability = std::min(100, town.stability + (choice == 0 ? 8 : choice == 1 ? 4 : 0));
+    NativeServicePlayer player;
+    player.awardXP(30);
+    gameTimeAddSeconds(20 * 60);
+    if (pinnedLead() == justinPin) travelFlags &= ~pinMask;
+    return justinJournal();
+}
+static const char* dailyWork()
+{
+    static char line[120];
+    if (!session || !coastMap(mapGetCurrentMap())) return "That work is on the coast.";
+    refreshDaily();
+    const int slot = (session->dailyDone & 1) == 0 ? 0 : (session->dailyDone & 2) == 0 ? 1 : -1;
+    if (slot < 0) return "Nothing left on the coast today.";
+    const int kind = (session->world.day + slot) % 3;
+    const int skill = kind == 0 ? SKILL_OUTDOORSMAN : kind == 2 ? SKILL_REPAIR : SKILL_BARTER;
+    if (randomBetween(0, 99) >= skillGetValue(gDude, skill)) {
+        return kind == 0 ? "The cordwood was under the ice. You came back empty."
+            : kind == 2 ? "The shutter beat you. Try again when your hands know the work."
+            : "You could not find the crate. The tally stays short.";
+    }
+    NativeServicePlayer player;
+    if (!player.giveGood(276, 1)) return "The work is done, but you have no room for the scrap.";
+    session->dailyDone |= 1 << slot;
+    if (session->region >= 0 && session->region < 5) {
+        auto& town = session->world.towns[session->region];
+        town.trust = std::min(100, town.trust + 1);
+    }
+    player.awardXP(8);
+    gameTimeAddSeconds(10 * 60);
+    snprintf(line, sizeof(line), "Done. One bundle of scrap. The town saw you work.");
+    return line;
+}
+
+int maineOpenDialogue(Object* npc, const char* greeting)
+{
+    if (!npc || !greeting || !gDude || isInCombat() || !session || clockError) return 0;
+    if (screenGetWidth() < 600 || screenGetHeight() < 360) return 0;
+    int oldFont = fontGetCurrent();
+    fontSetCurrent(101);
+    bool hidden = cursorIsHidden();
+    if (hidden) mouseShowCursor();
+    const char* answer = greeting;
+    char storyGreet[240];
+    if (const char* arrived = coastArrival(storyGreet, sizeof(storyGreet))) answer = arrived;
+    bool done = false;
+    int result = 1;
+    int mode = 0;
+    if (coastSpeaker(npc)) {
+        mode = 1;
+        pinCoast();
+    } else if (harmonyHere() && session->justinStep < 5) {
+        mode = 2;
+        pinJustin();
+        answer = "Justin keeps the Harmony farm. The raids are coming. Stand with the town, deal, or keep the farm out of it.";
+    }
+    while (!done && !_game_user_wants_to_quit) {
+        maineUpdate();
+        if (clockError) break;
+        const int hour = gameTimeGetHour();
+        const bool night = !::maine::town_life::open(hour);
+        const bool merchant = maineStockTrader(npc);
+        const bool sneaking = dudeIsSneaking();
+        char speech[80], work[80], outdoors[80], repair[80], quiet[88], trade[64], stateLine[96], coastLine[96], sideCoast[80], sideInland[80], sideNorth[80], justinLine[64];
+        snprintf(speech, sizeof(speech), "[Speech %d] What's the town short on?", skillGetValue(gDude, SKILL_SPEECH));
+        snprintf(work, sizeof(work), "[Barter %d] I'll take a day's work.", skillGetValue(gDude, SKILL_BARTER));
+        snprintf(outdoors, sizeof(outdoors), "[Outdoorsman %d] Where's worth searching?", skillGetValue(gDude, SKILL_OUTDOORSMAN));
+        snprintf(repair, sizeof(repair), "[Repair %d] Anything around here broken?", skillGetValue(gDude, SKILL_REPAIR));
+        snprintf(quiet, sizeof(quiet), "[Lockpick %d] The cache, while they're looking away.", skillGetValue(gDude, SKILL_LOCKPICK));
+        snprintf(trade, sizeof(trade), "%s", night ? "Trade. If you're still open." : "Let's trade.");
+        const char* labels[10];
+        int id[10];
+        int count = 0;
+        if (mode == 2 && harmonyHere() && session->justinStep >= 0 && session->justinStep <= 4) {
+            labels[count] = "Stand with Harmony."; id[count] = 18; ++count;
+            labels[count] = "Make a deal."; id[count] = 19; ++count;
+            labels[count] = "Keep the farm out of it."; id[count] = 20; ++count;
+            labels[count] = "Not now.";
+            id[count] = 21;
+            ++count;
+        } else if (mode == 1 && coastSpeaker(npc)) {
+            const int twist = coastTwistNow();
+            const int value = skillGetValue(gDude, twistSkill(twist));
+            if (session->coastStep >= 4) {
+                const int bloc = coastBloc();
+                if (bloc >= 0) {
+                    snprintf(stateLine, sizeof(stateLine), "[%s %d] Confirm the union.", twistWord(twist), value);
+                    labels[count] = stateLine;
+                    id[count] = 14;
+                    ++count;
+                } else {
+                    snprintf(sideCoast, sizeof(sideCoast), "[%s %d] Unify under the coast.", twistWord(twist), value);
+                    snprintf(sideInland, sizeof(sideInland), "[%s %d] Unify under the inland.", twistWord(twist), value);
+                    snprintf(sideNorth, sizeof(sideNorth), "[%s %d] Unify under the north.", twistWord(twist), value);
+                    labels[count] = sideCoast; id[count] = 10; ++count;
+                    labels[count] = sideInland; id[count] = 11; ++count;
+                    labels[count] = sideNorth; id[count] = 12; ++count;
+                    labels[count] = "Let the state split.";
+                    id[count] = 15;
+                    ++count;
+                }
+            } else {
+                snprintf(sideCoast, sizeof(sideCoast), "[%s %d] The coast keeps it.", twistWord(twist), value);
+                snprintf(sideInland, sizeof(sideInland), "[%s %d] The inland takes it.", twistWord(twist), value);
+                snprintf(sideNorth, sizeof(sideNorth), "[%s %d] The north takes it.", twistWord(twist), value);
+                labels[count] = sideCoast; id[count] = 10; ++count;
+                labels[count] = sideInland; id[count] = 11; ++count;
+                labels[count] = sideNorth; id[count] = 12; ++count;
+            }
+            labels[count] = "Not today.";
+            id[count] = 13;
+            ++count;
+        } else {
+            mode = 0;
+            if (const auto* stop = coastSpeaker(npc)) {
+                const int twist = coastTwistNow();
+                pinCoast();
+                snprintf(coastLine, sizeof(coastLine), "[%s %d] Who should hold the state, %s?", twistWord(twist), skillGetValue(gDude, twistSkill(twist)), stop->place);
+                labels[count] = coastLine;
+                id[count] = 8;
+                ++count;
+            }
+            if (const char* job = dailyLabel()) {
+                labels[count] = job;
+                id[count] = 9;
+                ++count;
+            }
+            if (harmonyHere() && session->justinStep >= 0 && session->justinStep <= 4) {
+                pinJustin();
+                snprintf(justinLine, sizeof(justinLine), "Justin, at the farm.");
+                labels[count] = justinLine;
+                id[count] = 16;
+                ++count;
+            } else if (harmonyHere() && session->justinStep >= 5) {
+                labels[count] = "What Justin decided.";
+                id[count] = 22;
+                ++count;
+            }
+            labels[count] = speech; id[count] = 1; ++count;
+            labels[count] = work; id[count] = 2; ++count;
+            labels[count] = outdoors; id[count] = 3; ++count;
+            labels[count] = repair; id[count] = 4; ++count;
+            if (sneaking) { labels[count] = quiet; id[count] = 5; ++count; }
+            if (merchant) { labels[count] = trade; id[count] = 6; ++count; }
+            labels[count] = "Bye.";
+            id[count] = 7;
+            ++count;
+        }
+        int win = windowCreate((screenGetWidth() - 600) / 2, (screenGetHeight() - 360) / 2, 600, 360, _colorTable[0], WINDOW_MODAL | WINDOW_MOVE_ON_TOP);
+        if (win < 0) { result = 0; break; }
+        FieldPanel ui(win, 360);
+        ui.line(8, "TALK");
+        ui.line(36, answer);
+        bool ok = true;
+        for (int i = 0; i < count; ++i) ok &= ui.button({16, 64 + 28 * i, 568, 26}, 900 + i, labels[i]);
+        windowRefresh(win);
+        int pick = -1;
+        while (ok && pick < 0 && !_game_user_wants_to_quit) {
+            sharedFpsLimiter.mark();
+            int key = inputGetInput();
+            if (key >= 900 && key < 900 + count) pick = id[key - 900];
+            else if (key == KEY_ESCAPE) pick = 7;
+            renderPresent();
+            sharedFpsLimiter.throttle();
+        }
+        windowDestroy(win);
+        if (!ok) { result = 0; break; }
+        auto fail = [&](int skill) { return randomBetween(0, 99) >= skill; };
+        if (pick == 7 || pick == 13 || pick == 21) { mode = 0; if (pick == 7) done = true; }
+        else if (pick == 16) { mode = 2; answer = justinBlurb(0); }
+        else if (pick == 18 || pick == 19 || pick == 20) {
+            answer = justinAdvance(pick - 18);
+            mode = 0;
+        } else if (pick == 22) answer = justinJournal();
+        else if (pick == 8) {
+            mode = 1;
+            coastTwistNow();
+            answer = session->coastStep >= 4
+                ? (coastBloc() >= 0
+                    ? "Three towns already agree. Confirm it, and the state is one."
+                    : "The towns split. Force a union, or let the state fall apart.")
+                : coastQuestion(session->coastStep);
+        } else if (pick == 9) answer = dailyWork();
+        else if (pick == 15) answer = coastSplit();
+        else if (pick == 10 || pick == 11 || pick == 12 || pick == 14) {
+            answer = coastChoose(pick == 14 ? 0 : pick - 10);
+            mode = session && session->coastStep < 5 && coastSpeaker(npc) ? 1 : 0;
+        }
+        else if (pick == 1) answer = fail(skillGetValue(gDude, SKILL_SPEECH)) ? "They keep it short. You didn't earn more than that." : maineServiceAction(9, 0);
+        else if (pick == 2) {
+            if (night) answer = "Come by between eight and six. Nobody's hiring in the dark.";
+            else if (fail(skillGetValue(gDude, SKILL_BARTER))) answer = "They look you over and shake their head. No work today.";
+            else answer = maineServiceAction(8, 0);
+        } else if (pick == 3) answer = fail(skillGetValue(gDude, SKILL_OUTDOORSMAN)) ? "You wouldn't know a trail if you were standing on it." : "Use a tree at the edge of town. What you find depends on what you know.";
+        else if (pick == 4) {
+            if (fail(skillGetValue(gDude, SKILL_REPAIR))) answer = "Best not to take that apart.";
+            else if (mapGetCurrentMap() == 181 && !maineYorkWellRepaired()) answer = "The well's crank is off. Use it if you mean to fix it.";
+            else if (mapGetCurrentMap() == 181) answer = "If the lamp by the well stays dark after dusk, it still needs a repair.";
+            else answer = "Nothing here wants fixing today.";
+        } else if (pick == 5) answer = !night ? "Too many eyes on the street for that." : maineServiceAction(18, 0);
+        else if (pick == 6) {
+            if (!maineMerchantOpen(npc->pid)) answer = maineYorkMarketStatus(npc->pid) != nullptr ? maineYorkMarketStatus(npc->pid) : "The shop is closed. It trades from eight until six.";
+            else { result = 2; done = true; }
+        }
+    }
+    if (hidden) mouseHideCursor();
+    fontSetCurrent(oldFont);
+    return result;
 }
 const char* maineStoryAction(int action,int faction){
     if(!gDude||isInCombat()||!session||clockError)return "Live story unavailable.";
@@ -953,7 +1637,7 @@ void maineLiveStory(){
         bool ok=true;for(int i=0;i<10;i++)ok &= ui.button(maine::field_ui::storyRow(i),810+i,labels[i]);
         for(int i=0;i<3;i++)ok &= ui.button({10+i*190,335,174,23},825+i,names[i],faction==i);
         ok &= ui.button({450,388,138,27},829,"Close");
-        line(365,maine::integration::chapterObjective(r));windowRefresh(win);bool refresh=false;
+        line(365,arcJournal());windowRefresh(win);bool refresh=false;
         while(ok&&!refresh&&!done&&!_game_user_wants_to_quit){sharedFpsLimiter.mark();int key=inputGetInput();if(key>=810&&key<820){message=maineStoryAction(key-810,faction);refresh=true;}else if(key>=825&&key<828){faction=key-825;refresh=true;}else if(key==829||key==KEY_ESCAPE)done=true;renderPresent();sharedFpsLimiter.throttle();}
         windowDestroy(win);if(!ok){debugPrint("Maine: background button creation failed.\n");showMesageBox("Could not create character background controls.");done=true;}
     }
@@ -975,11 +1659,12 @@ void maineLiveServices(){
         if(r.region>=0){auto&t=r.world.towns[r.region];snprintf(b,sizeof(b),"%s | Stock %d | Meal jerky, water scrap | Power %s",r.region==0?"York":"Harmony",t.stock,t.power?"on":"off");line(74,b);snprintf(b,sizeof(b),"Trust %d | Stability %d | Lodging %s | Snow %d%%",t.trust,t.stability,r.house[r.region]?"owned":r.rentUntil[r.region]>r.world.day?"rented":"none",r.world.snow[r.region]);line(96,b);}else line(74,"Unmapped area: travel to York or Harmony for services.");
         snprintf(b,sizeof(b),"Selected faction: %s | Member %s | Reputation %d",names[faction],r.membership[faction]?"yes":"no",r.reputation[faction]);line(118,b);line(140,message);
         bool ok=true;for(int i=0;i<20;i++)ok &= ui.button(maine::field_ui::serviceRow(i),780+i,labels[i]);
+        ok &= ui.button(maine::field_ui::serviceRow(20),806,"CR-V (gas)");
         for(int i=0;i<3;i++)ok &= ui.button({10+i*190,340,174,22},800+i,names[i],faction==i);
         ok &= ui.button({450,388,138,27},804,"Close");
         ok &= ui.button({10,388,250,27},805,"Story and business");
         line(366,"Needs tracked; no native health penalty yet.");windowRefresh(win);bool refresh=false,story=false;
-        while(ok&&!refresh&&!done&&!_game_user_wants_to_quit){sharedFpsLimiter.mark();int key=inputGetInput();if(key>=780&&key<800){message=maineServiceAction(key-780,faction);refresh=true;}else if(key>=800&&key<803){faction=key-800;refresh=true;}else if(key==805){story=true;done=true;}else if(key==804||key==KEY_ESCAPE)done=true;renderPresent();sharedFpsLimiter.throttle();}
+        while(ok&&!refresh&&!done&&!_game_user_wants_to_quit){sharedFpsLimiter.mark();int key=inputGetInput();if(key>=780&&key<800){message=maineServiceAction(key-780,faction);refresh=true;}else if(key==806){message=maineClaimCrv();refresh=true;}else if(key>=800&&key<803){faction=key-800;refresh=true;}else if(key==805){story=true;done=true;}else if(key==804||key==KEY_ESCAPE)done=true;renderPresent();sharedFpsLimiter.throttle();}
         windowDestroy(win);if(!ok){debugPrint("Maine: background button creation failed.\n");showMesageBox("Could not create character background controls.");done=true;}if(story)maineLiveStory();
     }
     if(hidden)mouseHideCursor();fontSetCurrent(oldFont);

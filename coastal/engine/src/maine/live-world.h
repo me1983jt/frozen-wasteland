@@ -6,8 +6,15 @@
 namespace maine::live_world {
 inline constexpr int width=1750,height=1200,cell=10,cols=175,rows=120;
 struct Point {int x,y;};
+inline uint8_t painted[cols * rows]{};
+inline bool paintedReady=false;
+inline void usePainted(const uint8_t* mask, int count){
+ if(!mask||count!=cols*rows)return;
+ std::copy(mask,mask+count,painted);
+ paintedReady=true;
+}
 inline bool inBounds(Point p){return p.x>=0&&p.y>=0&&p.x<width&&p.y<height;}
-inline int type(Point p){return inBounds(p)?terrain[p.y/cell*cols+p.x/cell]:0;}
+inline int type(Point p){if(!inBounds(p))return 0;const int i=p.y/cell*cols+p.x/cell;return paintedReady?painted[i]:terrain[i];}
 inline bool passable(Point p){return type(p)!=0;}
 inline bool line(Point a,Point b){
  if(!passable(a)||!passable(b))return false;

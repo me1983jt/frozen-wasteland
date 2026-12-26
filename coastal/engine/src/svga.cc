@@ -1,10 +1,13 @@
 #include "svga.h"
 
+#include <algorithm>
 #include <array>
+#include <cstdlib>
 #include <cstring>
 #include <vector>
 #include <limits.h>
-#include <string.h>
+#include <stdio.h>
+#include <unistd.h>
 
 #include <SDL.h>
 
@@ -155,11 +158,25 @@ void _zero_vid_mem()
     }
 }
 
+static bool maineDeviceIsWeak()
+{
+    const long cores = sysconf(_SC_NPROCESSORS_ONLN);
+    long long memoryKb = 0;
+    FILE* info = fopen("/proc/meminfo", "r");
+    if (info != nullptr) {
+        char line[128];
+        if (fgets(line, sizeof(line), info) != nullptr) sscanf(line, "MemTotal: %lld kB", &memoryKb);
+        fclose(info);
+    }
+    return (cores > 0 && cores <= 4) || (memoryKb > 0 && memoryKb <= 3LL * 1024 * 1024);
+}
+
 // 0x4CAE1C
 int _GNW95_init_mode_ex(int width, int height, int bpp)
 {
     bool fullscreen = true;
     int scale = 1;
+    bool trueColorChosen = false;
 
     // Optional classic fallback, read from the imported configuration.
     Config graphicsConfig;
@@ -172,10 +189,16 @@ int _GNW95_init_mode_ex(int width, int height, int bpp)
                 trueColorUiRequested = enabled != 0;
             if (configGetInt(&graphicsConfig, "Maine", "ProfileFrames", &enabled))
                 profileFrames = enabled != 0;
-            if (configGetInt(&graphicsConfig, "Maine", "TrueColorWorld", &enabled))
+            if (configGetInt(&graphicsConfig, "Maine", "TrueColorWorld", &enabled)) {
+                trueColorChosen = true;
                 ::maine::hd_character::trueColorWorld = enabled != 0;
+            }
         }
         configFree(&graphicsConfig);
+    }
+    if (!trueColorChosen && maineDeviceIsWeak()) {
+        ::maine::hd_character::trueColorWorld = false;
+        SDL_Log("MFW: weak device, TrueColorWorld off. Set [Maine] TrueColorWorld=1 to force it on.");
     }
 
     Config resolutionConfig;
@@ -559,6 +582,43 @@ void handleWindowSizeChanged()
     }
     if (gSdlSurface) SDL_BlitSurface(gSdlSurface, nullptr, gSdlTextureSurface, nullptr);
     enhancedFullRefresh = true;
+}
+
+static void scrollPresentedBytes(unsigned char* pixels, int pitch, int width, int height, int bpp, int shiftX, int shiftY)
+{
+    if (pixels == nullptr || bpp <= 0 || width <= 0 || height <= 0) return;
+    const int destX = std::max(shiftX, 0);
+    const int destY = std::max(shiftY, 0);
+    const int srcX = destX - shiftX;
+    const int srcY = destY - shiftY;
+    const int copyW = width - std::abs(shiftX);
+    const int copyH = height - std::abs(shiftY);
+    if (copyW <= 0 || copyH <= 0) return;
+    const int rowBytes = copyW * bpp;
+    const bool downward = shiftY > 0 || (shiftY == 0 && shiftX > 0);
+    for (int row = 0; row < copyH; ++row) {
+        const int y = downward ? copyH - 1 - row : row;
+        unsigned char* src = pixels + (srcY + y) * pitch + srcX * bpp;
+        unsigned char* dst = pixels + (destY + y) * pitch + destX * bpp;
+        memmove(dst, src, static_cast<size_t>(rowBytes));
+    }
+}
+
+void displayScroll(int shiftX, int shiftY)
+{
+    if (gSdlSurface == nullptr || gSdlTextureSurface == nullptr || (shiftX == 0 && shiftY == 0)) return;
+    if (std::abs(shiftX) >= gSdlSurface->w || std::abs(shiftY) >= gSdlSurface->h) return;
+    if (!SDL_MUSTLOCK(gSdlSurface)) {
+        scrollPresentedBytes(static_cast<unsigned char*>(gSdlSurface->pixels), gSdlSurface->pitch,
+            gSdlSurface->w, gSdlSurface->h, 1, shiftX, shiftY);
+    }
+    if (!SDL_MUSTLOCK(gSdlTextureSurface) && gSdlTextureSurface->format != nullptr) {
+        scrollPresentedBytes(static_cast<unsigned char*>(gSdlTextureSurface->pixels), gSdlTextureSurface->pitch,
+            gSdlTextureSurface->w, gSdlTextureSurface->h, gSdlTextureSurface->format->BytesPerPixel, shiftX, shiftY);
+    }
+    baseDirtyRect = {0, 0, gSdlTextureSurface->w, gSdlTextureSurface->h};
+    worldNativeDirty = baseDirtyRect;
+    if (enhancedTexture) enhancedFullRefresh = true;
 }
 
 // Draw only native-visible player pixels. Native clipping, map ownership,

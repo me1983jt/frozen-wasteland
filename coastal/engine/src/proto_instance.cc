@@ -250,6 +250,12 @@ int _obj_examine_func(Object* critter, Object* target, void (*fn)(char* string))
             fn(text);
             return 0;
         }
+        if (const char* description = maineForageDescription(target)) {
+            char text[140];
+            snprintf(text, sizeof(text), "%s", description);
+            fn(text);
+            return 0;
+        }
     }
     if (critter == gDude && maineInspectDeliveryProp(target, fn)) return 0;
     if (critterIsDead(critter)) {
@@ -473,23 +479,13 @@ int _obj_examine_func(Object* critter, Object* target, void (*fn)(char* string))
         fn(formattedText);
     } else if (type == OBJ_TYPE_SCENERY) {
         if (target->pid == PROTO_ID_CAR) {
-            MessageListItem carMessageListItem;
-            carMessageListItem.num = 549; // The car is running at %d%% power.
-
             int car = gameGetGlobalVar(GVAR_PLAYER_GOT_CAR);
             if (car == 0) {
-                carMessageListItem.num = 548; // The car doesn't look like it's working right now.
-            }
-
-            if (!messageListGetItem(&gProtoMessageList, &carMessageListItem)) {
-                debugPrint("\nError: Can't find msg num!");
-                exit(1);
-            }
-
-            if (car != 0) {
-                snprintf(formattedText, sizeof(formattedText), carMessageListItem.text, 100 * wmCarGasAmount() / 80000);
+                strcpy(formattedText, "A 2014 Honda CR-V. It is locked and empty.");
             } else {
-                strcpy(formattedText, carMessageListItem.text);
+                int percent = CAR_FUEL_MAX > 0 ? 100 * wmCarGasAmount() / CAR_FUEL_MAX : 0;
+                snprintf(formattedText, sizeof(formattedText),
+                    "A 2014 Honda CR-V. The tank is %d%% full of gas.", percent);
             }
 
             fn(formattedText);
@@ -938,51 +934,43 @@ static int _obj_use_explosive(Object* explosive)
 // 0x49BDE8
 static int _obj_use_power_on_car(Object* item)
 {
-    MessageListItem messageListItem;
-    int messageNum;
-
-    memcpy(&messageListItem, &stru_49A990, sizeof(messageListItem));
-
-    bool isEnergy = false;
+    bool isGas = false;
     int energyDensity;
 
     switch (item->pid) {
     case PROTO_ID_SMALL_ENERGY_CELL:
         energyDensity = 16000;
-        isEnergy = true;
+        isGas = true;
         break;
     case PROTO_ID_MICRO_FUSION_CELL:
         energyDensity = 40000;
-        isEnergy = true;
+        isGas = true;
         break;
     }
 
-    if (!isEnergy) {
+    if (!isGas) {
         return -1;
     }
 
-    // SFALL: Fix for cells getting consumed even when the car is already fully
-    // charged.
     int rc;
+    static char filled[] = "You pour gas into the 2014 Honda CR-V.";
+    static char full[] = "The CR-V tank is already full of gas.";
+    char* text;
     if (wmCarGasAmount() < CAR_FUEL_MAX) {
         int energy = ammoGetQuantity(item) * energyDensity;
         int capacity = ammoGetCapacity(item);
 
-        // NOTE: that function will never return -1
-        if (wmCarFillGas(energy / capacity) == -1) {
+        if (capacity <= 0 || wmCarFillGas(energy / capacity) == -1) {
             return -1;
         }
 
-        // You charge the car with more power.
-        messageNum = 595;
+        text = filled;
         rc = 1;
     } else {
-        // The car is already full of power.
-        messageNum = 596;
+        text = full;
         rc = 0;
     }
 
-    char* text = getmsg(&gProtoMessageList, &messageListItem, messageNum);
     displayMonitorAddMessage(text);
 
     return rc;
@@ -1440,6 +1428,8 @@ int _check_scenery_ap_cost(Object* obj, Object* a2)
 int _obj_use(Object* user, Object* targetObj)
 {
     if (maineUseYorkRecovery(user, targetObj)) return 0;
+    if (maineUseForage(user, targetObj)) return 0;
+    if (maineUseWork(user, targetObj)) return 0;
     int type = FID_TYPE(targetObj->fid);
     if (user == gDude) {
         if (type != OBJ_TYPE_SCENERY) {

@@ -1,6 +1,11 @@
 # Maine: Frozen Wasteland — Shared Sync & Handoff Log (RPG Bot <-> Grok Build)
 
-*Last updated: December 25, 2026 (8:24 PM ET) by RPG Bot*
+*Last updated: December 25, 2026 (9:25 PM ET) — working copy, not committed*
+
+Applied on top of `f7c1ae7` (GitHub is already that commit; nothing newer to pull):
+
+- All 23 town pins sit on the 1920×1080 Maine travel map. Roads follow that painted coast instead of the old land mask.
+- Story arc follows the map north from York: York, Wells and Ogunquit, Biddeford, Old Orchard, then Portland counts. Justin in Harmony is one choice on that same journal entry. World background is WORLD-LORE.md. Not pushed.
 
 This file keeps **RPG Bot** (art, Critter Press v3 sprites, map audits, Drive packs) and **Grok Build** (engine code, Android/ChromeOS builds, gameplay systems) on the same page in `me1983jt/frozen-wasteland`.
 
@@ -175,4 +180,10 @@ Justin approved the v3 stance fix (straighter legs, toes turned slightly outward
 - The two older workflows still expect `alpha32-york-playable` and the source zip. They do not run on `main`.
 - Outdoorsman slows hunger and cold and can forage in snow. First Aid treats a chill. Doctor cheapens the clinic. Medic trains Doctor and Scientist trains Science. Speech raises trust and can talk down a caught theft. Barter cheapens a house and adds job scrap. Repair rolls the ledger. Lockpick opens a cache. Science can waste the generator battery. Gambling wagers jerky or scrap.
 - Maine names now in play: Meth, steroids, coffee, moonshine, iodine, soda, homebrew. Town pay is goods. Bar Harbor titles are Lab Tech, Watch, Local, and Trader.
+- The Highwayman is now a 2014 Honda CR-V. New Reno speed parts are ignored. It drinks gas: a gas can or gas jug poured into it, or the journal button CR-V (gas) in York or Harmony (two scrap to take it with half a tank, one scrap for another can).
+- The Pip-Boy and the old movies no longer open. Z and the archive button open the field journal. Intro, credits, and scripted clips are skipped.
+- The character record lists York, Coastal outpost, River settlement, Northern crossroads, and Harmony by trust. It does not list California towns, and it no longer opens the old folder. Radiation resistance and poison resistance are not shown.
+- Perks and traits use Maine names. Vault, autodoc, and the other Fallout-only perks are not offered.
+- Stimpak, stealth boy, Geiger counter, energy cells, and the other leftover gear names above are renamed in play.
+- The 32-bit PNG packs are still not drawn by the world renderer. That pass is separate.
 

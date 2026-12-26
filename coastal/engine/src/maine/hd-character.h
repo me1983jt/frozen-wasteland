@@ -61,6 +61,45 @@ struct Overlay {
      }
  }
  void reset(){terrain.clear();terrainDirty={0,0,-1,-1};terrainReset=true;decltype(cells){}.swap(cells);bounds={0,0,-1,-1};buffer=nullptr;width=height=0;}
+ // Move stored pixels with the camera. The newly exposed edge is painted later.
+ void scroll(int shiftX, int shiftY) {
+  if ((shiftX == 0 && shiftY == 0) || width <= 0 || height <= 0) return;
+  if (!terrain.empty() && static_cast<int>(terrain.size()) == width * height) {
+   std::vector<TerrainPixel> next(terrain.size());
+   for (int y = 0; y < height; ++y) {
+    const int fromY = y - shiftY;
+    if (fromY < 0 || fromY >= height) continue;
+    for (int x = 0; x < width; ++x) {
+     const int fromX = x - shiftX;
+     if (fromX < 0 || fromX >= width) continue;
+     next[static_cast<size_t>(y) * width + x] = terrain[static_cast<size_t>(fromY) * width + fromX];
+    }
+   }
+   terrain.swap(next);
+   terrainReset = true;
+  }
+  if (!cells.empty()) {
+   std::unordered_map<int, Cell> next;
+   Rect nextBounds{0, 0, -1, -1};
+   for (const auto& entry : cells) {
+    const int x = entry.first % width;
+    const int y = entry.first / width;
+    const int nx = x + shiftX;
+    const int ny = y + shiftY;
+    if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+    next[ny * width + nx] = entry.second;
+    if (nextBounds.right < nextBounds.left) nextBounds = {nx, ny, nx, ny};
+    else {
+     nextBounds.left = std::min(nextBounds.left, nx);
+     nextBounds.top = std::min(nextBounds.top, ny);
+     nextBounds.right = std::max(nextBounds.right, nx);
+     nextBounds.bottom = std::max(nextBounds.bottom, ny);
+    }
+   }
+   cells.swap(next);
+   bounds = nextBounds;
+  }
+ }
  void begin(const unsigned char* buf,int w,int h){if(buf!=buffer||w!=width||h!=height){reset();if(w>0&&h>0&&w<=2048&&h<=2048){buffer=buf;width=w;height=h;}}}
  bool overlap(const Rect& r)const{return !cells.empty()&&r.left<=bounds.right&&r.right>=bounds.left&&r.top<=bounds.bottom&&r.bottom>=bounds.top;}
  void erase(const Rect& r,const unsigned char* mask=nullptr,int pitch=0){
@@ -116,6 +155,36 @@ struct Overlay {
          return std::array<int, 3>{std::min<int>(rgb[0], 63) * 255 / 63,
              std::min<int>(rgb[1], 63) * 255 / 63, std::min<int>(rgb[2], 63) * 255 / 63};
      });
+ }
+ void putSampled(const Rect& clip, int destX, int destY, int destW, int destH,
+     const uint8_t* rgba, int srcW, int srcH, int srcX, int srcY, int cellW, int cellH, int light)
+ {
+     if (!buffer || !rgba || destW < 1 || destH < 1 || cellW < 1 || cellH < 1 || srcW < 1 || srcH < 1) return;
+     light = std::clamp(light, 0, 65536);
+     const int left = std::max({0, clip.left, destX});
+     const int top = std::max({0, clip.top, destY});
+     const int right = std::min({width - 1, clip.right, destX + destW - 1});
+     const int bottom = std::min({height - 1, clip.bottom, destY + destH - 1});
+     if (left > right || top > bottom) return;
+     if (terrain.empty()) terrain.resize(static_cast<size_t>(width) * height);
+     markTerrainDirty(left, top, right, bottom);
+     for (int y = top; y <= bottom; ++y) {
+         const int v = std::min(cellH - 1, (y - destY) * cellH / destH);
+         for (int x = left; x <= right; ++x) {
+             const int u = std::min(cellW - 1, (x - destX) * cellW / destW);
+             const int sampleX = srcX + u;
+             const int sampleY = srcY + v;
+             if (sampleX < 0 || sampleY < 0 || sampleX >= srcW || sampleY >= srcH) continue;
+             const uint8_t* q = rgba + (static_cast<size_t>(sampleY) * srcW + sampleX) * 4;
+             if (q[3] < 16) continue;
+             auto& pixel = terrain[static_cast<size_t>(y) * width + x];
+             for (int channel = 0; channel < 3; ++channel) {
+                 pixel.rgba[channel] = static_cast<uint8_t>(unsigned(q[channel]) * unsigned(light) / 65536);
+             }
+             pixel.rgba[3] = q[3];
+             pixel.expected = buffer[y * width + x];
+         }
+     }
  }
  void put(const Frame& f,int sx,int sy,const Rect& clip,const unsigned char* mask,const unsigned char* rendered,int pitch,int light,const int* lights=nullptr,int lightPitch=0){if(!buffer||!mask||!rendered||pitch<width||f.w<1||f.h<1||f.w>256||f.h>256||f.rgba.size()!=size_t(f.w)*f.h*64||(lights&&lightPitch<clip.right-clip.left+1))return;light=std::clamp(light,0,65536);int l=std::max({0,sx,clip.left}),t=std::max({0,sy,clip.top}),r=std::min({width-1,sx+f.w-1,clip.right}),b=std::min({height-1,sy+f.h-1,clip.bottom});if(l>r||t>b)return;
   for(int y=t;y<=b;y++)for(int x=l;x<=r;x++){int fx=x-sx,fy=y-sy;if(!mask[fy*f.w+fx])continue;int pixelLight=lights?std::clamp(lights[(y-clip.top)*lightPitch+x-clip.left],0,65536):light;Cell c;c.expected=rendered[y*pitch+x];bool any=false;for(int j=0;j<4;j++)for(int i=0;i<4;i++){const uint8_t* q=&f.rgba[(size_t(fy*4+j)*f.w*4+fx*4+i)*4];auto* d=&c.rgba[(j*4+i)*4];for(int k=0;k<3;k++)d[k]=uint8_t(unsigned(q[k])*unsigned(pixelLight)/65536);d[3]=q[3];any|=q[3]!=0;}if(any){if(cells.empty())bounds={x,y,x,y};else{bounds.left=std::min(bounds.left,x);bounds.right=std::max(bounds.right,x);bounds.top=std::min(bounds.top,y);bounds.bottom=std::max(bounds.bottom,y);}cells[y*width+x]=c;}}

@@ -1,21 +1,53 @@
 #pragma once
 #include "live-services.h"
 #include "live-careers.h"
+#include <cstdio>
 namespace maine::integration {
 // Derived from existing schema-4 progress; no extra save fields or rewards.
 inline const char* chapterObjective(const Runtime& r){
- if(r.councilEnding>=0)return "Chapter complete. Harmony supply jobs are available.";
- if(r.yorkAgreement>=0){
-  if(r.region!=4)return "Next: travel to Harmony using the world map.";
-  if(r.councilAttemptDay==r.world.day)return "Next: return to the Harmony council tomorrow.";
-  if(r.survival&&*std::max_element(r.needs.begin(),r.needs.end())>=90)return "Next: recover before the Harmony council.";
-  return "Next: choose a Harmony council skill or labor assignment.";
+ static char line[180];
+ int tally[3] = {};
+ const int heard = r.coastStep < 0 ? 0 : r.coastStep > 4 ? 4 : r.coastStep;
+ for (int i = 0; i < heard; ++i) {
+  const int side = (r.coastSides >> (i * 2)) & 3;
+  if (side < 3) ++tally[side];
  }
- if(r.region!=0)return "Next: travel to York using the world map.";
- if(r.survival&&*std::max_element(r.needs.begin(),r.needs.end())>=90)return "Next: recover before accepting York work.";
- if(!r.introDone)return "Next: complete your background introduction in York.";
- if(r.storyAttemptDay==r.world.day)return "Next: return tomorrow for a York assignment.";
- return "Next: choose a York faction and skill or labor assignment.";
+ switch(r.coastStep){
+ case 0:return "Who holds the state. York is first: who keeps the harbors. Ask Avery Ames, or anyone in town.";
+ case 1:
+  snprintf(line, sizeof(line), "Wells and Ogunquit hold the beach road. Coast %d, inland %d, north %d. Ask Drew Lane, or anyone there.", tally[0], tally[1], tally[2]);
+  return line;
+ case 2:
+  snprintf(line, sizeof(line), "Biddeford's mill spins for one. Coast %d, inland %d, north %d. Ask Riley Jones, or anyone at the mill.", tally[0], tally[1], tally[2]);
+  return line;
+ case 3:
+  snprintf(line, sizeof(line), "Old Orchard is the last beach. Coast %d, inland %d, north %d. Ask Cameron Norton, or anyone on the boardwalk.", tally[0], tally[1], tally[2]);
+  return line;
+ case 4:
+  snprintf(line, sizeof(line), "Portland counts. Coast %d, inland %d, north %d. Three makes a union. Force one, or let the state split.", tally[0], tally[1], tally[2]);
+  return line;
+ default:
+  switch(r.coastQuest){
+  case 1:
+   switch(r.world.towns[4].authority){
+   case 1:return "Unified. The inland holds the state because the towns agreed.";
+   case 2:return "Unified. The north holds the state because the towns agreed.";
+   default:return "Unified. The coast holds the state, and the bickering stopped.";
+   }
+  case 3:
+   switch(r.world.towns[4].authority){
+   case 1:return "Unified by bargain. The inland holds a state that did not agree.";
+   case 2:return "Unified by bargain. The north holds a state that did not agree.";
+   default:return "Unified by bargain. The coast holds it, and the towns are still angry.";
+   }
+  default:
+   switch(r.world.towns[4].authority){
+   case 1:return "Not unified. The inland took the state because the coast split.";
+   case 2:return "Not unified. The north took the state because the coast split.";
+   default:return "Not unified. The coast kept the pieces, and the state stayed broken.";
+   }
+  }
+ }
 }
 enum class StoryAction { Intro, YorkSkill, YorkLabor, CouncilSkill, CouncilLabor, Post, BuyShop, OperateShop, AutomateShop, CollectShop };
 inline const char* storyAction(Runtime& r,ServicePlayer& p,CareerPlayer& career,StoryAction action,int faction){

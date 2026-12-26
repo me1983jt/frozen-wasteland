@@ -2603,6 +2603,19 @@ void scriptsExecMapUpdateProc()
 
 // scr_exec_map_update_scripts
 // 0x4A67EC
+static bool maineCritterNearPlayer(const Script* script)
+{
+    if (isInCombat() || gDude == nullptr || script == nullptr) return true;
+    if (SID_TYPE(script->sid) != SCRIPT_TYPE_CRITTER) return true;
+    Object* obj = script->owner;
+    if (obj == nullptr || obj == gDude || objectIsPartyMember(obj)) return true;
+    if (obj->tile < 0 || gDude->tile < 0) return true;
+    if (obj->elevation != gDude->elevation) return false;
+    const int dx = abs((obj->tile % HEX_GRID_WIDTH) - (gDude->tile % HEX_GRID_WIDTH));
+    const int dy = abs((obj->tile / HEX_GRID_WIDTH) - (gDude->tile / HEX_GRID_WIDTH));
+    return dx <= 60 && dy <= 60;
+}
+
 void scriptsExecMapUpdateScripts(int proc)
 {
     // SFALL: Run global scripts.
@@ -2645,6 +2658,7 @@ void scriptsExecMapUpdateScripts(int proc)
             for (int scriptIndex = 0; scriptIndex < scriptListExtent->length; scriptIndex++) {
                 Script* script = &(scriptListExtent->scripts[scriptIndex]);
                 if (script->sid != gMapSid && script->procs[proc] > 0) {
+                    if (proc == SCRIPT_PROC_MAP_UPDATE && !maineCritterNearPlayer(script)) continue;
                     sidList[sidListLength++] = script->sid;
                 }
             }

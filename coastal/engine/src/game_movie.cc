@@ -139,6 +139,12 @@ int gameMoviesSave(File* stream)
 // 0x44E690
 int gameMoviePlay(int movie, int flags)
 {
+    // The old intro, credits, and scripted clips are not part of this game.
+    (void)flags;
+    if (movie >= 0 && movie < MOVIE_COUNT) {
+        gGameMoviesSeen[movie] = 1;
+    }
+    return 0;
     gGameMovieIsPlaying = true;
 
     const char* movieFileName = gMovieFileNames[movie];

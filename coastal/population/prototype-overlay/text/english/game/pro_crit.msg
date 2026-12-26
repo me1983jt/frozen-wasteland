@@ -510,6 +510,8 @@
 {48701}{}{A worried Harmony villager.}
 {48800}{}{Elmer Hatch}
 {48801}{}{An old-timer with a pipe and a patched wool coat.}
+{76000}{}{Justin}
+{76001}{}{He keeps the Harmony farm.}
 
 {48900}{}{Avery Ames}
 {48901}{}{A council liaison from York.}

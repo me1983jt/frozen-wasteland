@@ -797,6 +797,31 @@ void windowRefreshRect(int win, const Rect* rect)
     _GNW_win_refresh(window, &newRect, nullptr);
 }
 
+void windowScrollBacking(int win, int shiftX, int shiftY)
+{
+    Window* window = windowGetWindow(win);
+    if (window == nullptr || _screen_buffer == nullptr || (shiftX == 0 && shiftY == 0)) return;
+    const int pitch = _scr_size.right - _scr_size.left + 1;
+    const int left = window->rect.left;
+    const int top = window->rect.top;
+    const int width = window->width;
+    const int height = window->height;
+    if (width <= 0 || height <= 0 || std::abs(shiftX) >= width || std::abs(shiftY) >= height) return;
+    const int destX = left + std::max(shiftX, 0);
+    const int destY = top + std::max(shiftY, 0);
+    const int srcX = destX - shiftX;
+    const int srcY = destY - shiftY;
+    const int rowBytes = width - std::abs(shiftX);
+    const int rows = height - std::abs(shiftY);
+    const bool downward = shiftY > 0 || (shiftY == 0 && shiftX > 0);
+    for (int row = 0; row < rows; ++row) {
+        const int y = downward ? rows - 1 - row : row;
+        unsigned char* src = _screen_buffer + (srcY + y) * pitch + srcX;
+        unsigned char* dst = _screen_buffer + (destY + y) * pitch + destX;
+        memmove(dst, src, static_cast<size_t>(rowBytes));
+    }
+}
+
 // 0x4D6FD8
 void _GNW_win_refresh(Window* window, Rect* rect, unsigned char* a3)
 {

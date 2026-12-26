@@ -1902,6 +1902,13 @@ int _talk_to(Object* a1, Object* a2)
             }
         }
         if (const char* greeting = ::maine::population::greeting(a2->pid)) {
+            const int talk = maineOpenDialogue(a2, greeting);
+            maineRecordLead(a2->pid);
+            if (talk == 2 && !(maineStockTrader(a2) && gameDialogTradeCoastal(a2))) {
+                char closed[] = "They are not trading right now.";
+                displayMonitorAddMessage(closed);
+            }
+            if (talk != 0) return 0;
             char line[256];
             snprintf(line, sizeof(line), "%s", greeting);
             displayMonitorAddMessage(line);

@@ -274,6 +274,7 @@ int wmCarUseGas(int amount);
 int wmCarFillGas(int amount);
 int wmCarGasAmount();
 bool wmCarIsOutOfGas();
+bool wmPartyIsInCar();
 int wmCarCurrentArea();
 int wmCarGiveToParty();
 int wmSfxMaxCount();

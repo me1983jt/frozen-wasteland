@@ -19,6 +19,9 @@ struct Runtime {
  int introDone=0, yorkAgreement=-1, councilEnding=-1, storyAttemptDay=0, councilAttemptDay=0, postDay=0;
  std::array<int,5> shop{}, shopAuto{}, shopBalance{}, shopDay{}, liftDay{}, forageDay{}, lockDay{}, gambleDay{};
  int aidDay=0;
+ int coastQuest=0; // kept so older saves still load
+ int coastStep=0, coastSides=0, coastTwist=-1, dailyDay=0, dailyDone=0;
+ int justinStep=0, justinChoice=-1;
  static Runtime start(int bg,int job,long long hour,int map){
   if(hour<0||hour>24000000)throw std::invalid_argument("clock");
   Runtime r; r.world=sim::make(bg,job);r.absoluteHour=hour;r.world.hour=int(hour%24);r.region=knownRegion(map);return r;
@@ -28,6 +31,9 @@ struct Runtime {
   auto next=*this;
   if(next.survival){long long elapsed=hour-absoluteHour;int snow=region>=0?world.snow[region]:35;
    int hunger=3,cold=1+snow/25;
+   int clock=int(hour%24);
+   if(clock>=18||clock<6) cold+=2;
+   if(snow>=60) ++cold;
    if(outdoors>=50){hunger=2;if(cold>1)--cold;}
    if(outdoors>=100){hunger=1;cold=std::max(1,cold-1);}
    const int rate[]={hunger,4,cold,3};for(int k=0;k<4;k++)next.needs[k]=int(std::min<long long>(100,next.needs[k]+elapsed*rate[k]));}
@@ -42,15 +48,15 @@ struct Runtime {
  }
  // Only serialize extension-owned fields. No simulated native player fields.
  std::string encode()const{
-  std::ostringstream o;o<<"MAINE_NATIVE 6 "<<absoluteHour<<' '<<region<<' '<<world.background<<' '<<world.primary<<' '<<world.day<<' '<<world.hour<<' ';
+  std::ostringstream o;o<<"MAINE_NATIVE 9 "<<absoluteHour<<' '<<region<<' '<<world.background<<' '<<world.primary<<' '<<world.day<<' '<<world.hour<<' ';
   for(auto& t:world.towns){o<<t.population<<' '<<t.stock<<' ';for(int v:t.goods)o<<v<<' ';o<<t.authority<<' '<<t.stability<<' ';}
   for(auto* a:{&world.snow,&world.wildlife})for(int v:*a)o<<v<<' ';
-  for(int v:world.diplomacy)o<<v<<' ';o<<world.shipments<<' ';for(const auto& p:world.professions)o<<p.rank<<' '<<p.practice<<' '<<p.lessons<<' '<<p.apprentice<<' ';for(int d:practiceDay)o<<d<<' ';o<<world.personality<<' ';o<<survival<<' '<<bankBalance<<' ';for(int v:needs)o<<v<<' ';for(auto* a:{&jobDay,&restDay,&trustDay,&projectDay,&house,&rentUntil})for(int v:*a)o<<v<<' ';for(auto* a:{&membership,&reputation})for(int v:*a)o<<v<<' ';for(const auto& t:world.towns)o<<t.power<<' '<<t.trust<<' ';o<<introDone<<' '<<yorkAgreement<<' '<<councilEnding<<' '<<storyAttemptDay<<' '<<councilAttemptDay<<' '<<postDay<<' ';for(auto* a:{&shop,&shopAuto,&shopBalance,&shopDay,&liftDay,&forageDay,&lockDay,&gambleDay})for(int v:*a)o<<v<<' ';o<<aidDay<<' ';o<<'\n';return o.str();
+  for(int v:world.diplomacy)o<<v<<' ';o<<world.shipments<<' ';for(const auto& p:world.professions)o<<p.rank<<' '<<p.practice<<' '<<p.lessons<<' '<<p.apprentice<<' ';for(int d:practiceDay)o<<d<<' ';o<<world.personality<<' ';o<<survival<<' '<<bankBalance<<' ';for(int v:needs)o<<v<<' ';for(auto* a:{&jobDay,&restDay,&trustDay,&projectDay,&house,&rentUntil})for(int v:*a)o<<v<<' ';for(auto* a:{&membership,&reputation})for(int v:*a)o<<v<<' ';for(const auto& t:world.towns)o<<t.power<<' '<<t.trust<<' ';o<<introDone<<' '<<yorkAgreement<<' '<<councilEnding<<' '<<storyAttemptDay<<' '<<councilAttemptDay<<' '<<postDay<<' ';for(auto* a:{&shop,&shopAuto,&shopBalance,&shopDay,&liftDay,&forageDay,&lockDay,&gambleDay})for(int v:*a)o<<v<<' ';o<<aidDay<<' '<<coastQuest<<' '<<coastStep<<' '<<coastSides<<' '<<coastTwist<<' '<<dailyDay<<' '<<dailyDone<<' '<<justinStep<<' '<<justinChoice<<' ';o<<'\n';return o.str();
  }
  static Runtime decode(const std::string& data){
   if(data.size()>16384)throw std::runtime_error("oversize native extension");
   std::istringstream i(data);std::string tag;int version,bg,job,day,hour,reg;long long absolute;
-  if(!(i>>tag>>version>>absolute>>reg>>bg>>job>>day>>hour)||tag!="MAINE_NATIVE"||(version<1||version>6)||absolute<0||absolute>24000000||(reg!=-1&&reg!=0&&reg!=4)||day<1||day>1000000||hour!=absolute%24)throw std::runtime_error("invalid native header");
+  if(!(i>>tag>>version>>absolute>>reg>>bg>>job>>day>>hour)||tag!="MAINE_NATIVE"||(version<1||version>9)||absolute<0||absolute>24000000||(reg!=-1&&reg!=0&&reg!=4)||day<1||day>1000000||hour!=absolute%24)throw std::runtime_error("invalid native header");
   auto r=start(bg,job,absolute,-1);r.region=reg;r.world.day=day;
   auto read=[&](int& v){if(!(i>>v))throw std::runtime_error("truncated native state");};
   for(auto& t:r.world.towns){read(t.population);read(t.stock);for(int&v:t.goods)read(v);read(t.authority);read(t.stability);}
@@ -60,10 +66,14 @@ struct Runtime {
   if(version>=4){read(r.introDone);read(r.yorkAgreement);read(r.councilEnding);read(r.storyAttemptDay);read(r.councilAttemptDay);read(r.postDay);for(auto* a:{&r.shop,&r.shopAuto,&r.shopBalance,&r.shopDay})for(int&v:*a)read(v);}
   if(version>=5){for(int& v:r.liftDay)read(v);}
   if(version>=6){for(auto* a:{&r.forageDay,&r.lockDay,&r.gambleDay})for(int& v:*a)read(v);read(r.aidDay);}
+  if(version>=7)read(r.coastQuest);
+  if(version>=8){read(r.coastStep);read(r.coastSides);read(r.coastTwist);read(r.dailyDay);read(r.dailyDone);}
+  if(version>=9){read(r.justinStep);read(r.justinChoice);}
   auto range=[](const auto& a,int lo,int hi){return std::all_of(a.begin(),a.end(),[&](int v){return v>=lo&&v<=hi;});};
   if(r.survival<0||r.survival>1||r.bankBalance<0||r.bankBalance>1000000||!range(r.needs,0,100)||!range(r.membership,0,1)||!range(r.reputation,0,1000000)||!range(r.house,0,1)||!range(r.rentUntil,0,day+1))throw std::runtime_error("invalid services state");
   for(auto* a:{&r.jobDay,&r.restDay,&r.trustDay,&r.projectDay})if(!range(*a,0,day))throw std::runtime_error("invalid service day");
-  if(!sim::between(r.introDone,0,1)||!sim::between(r.yorkAgreement,-1,2)||!sim::between(r.councilEnding,-1,2)||(r.yorkAgreement>=0&&!r.introDone)||(r.councilEnding>=0&&r.yorkAgreement<0)||!sim::between(r.storyAttemptDay,0,day)||!sim::between(r.councilAttemptDay,0,day)||!sim::between(r.postDay,0,day)||(r.postDay&&r.councilEnding<0)||!range(r.shop,0,1)||!range(r.shopAuto,0,1)||!range(r.shopBalance,0,1000000)||!range(r.shopDay,0,day)||!range(r.liftDay,0,day)||!range(r.forageDay,0,day)||!range(r.lockDay,0,day)||!range(r.gambleDay,0,day)||!sim::between(r.aidDay,0,day))throw std::runtime_error("invalid story or shop state");
+  if(!sim::between(r.introDone,0,1)||!sim::between(r.yorkAgreement,-1,2)||!sim::between(r.councilEnding,-1,2)||(r.yorkAgreement>=0&&!r.introDone)||(r.councilEnding>=0&&r.yorkAgreement<0)||!sim::between(r.storyAttemptDay,0,day)||!sim::between(r.councilAttemptDay,0,day)||!sim::between(r.postDay,0,day)||(r.postDay&&r.councilEnding<0)||!range(r.shop,0,1)||!range(r.shopAuto,0,1)||!range(r.shopBalance,0,1000000)||!range(r.shopDay,0,day)||!range(r.liftDay,0,day)||!range(r.forageDay,0,day)||!range(r.lockDay,0,day)||!range(r.gambleDay,0,day)||!sim::between(r.aidDay,0,day)||!sim::between(r.coastQuest,0,3)||!sim::between(r.coastStep,0,5)||!sim::between(r.coastTwist,-1,2)||!sim::between(r.dailyDay,0,day)||!sim::between(r.dailyDone,0,3)||!sim::between(r.justinStep,0,5)||!sim::between(r.justinChoice,-1,2)||(r.justinStep<5&&r.justinChoice!=-1)||(r.justinStep==5&&r.justinChoice<0))throw std::runtime_error("invalid story or shop state");
+  for(int b=0;b<4;++b){int side=(r.coastSides>>(b*2))&3;if(side>2)throw std::runtime_error("invalid coast side");}
   for(int j=0;j<5;j++)if((j!=0&&j!=4&&r.shop[j])||(!r.shop[j]&&(r.shopAuto[j]||r.shopBalance[j]||r.shopDay[j])))throw std::runtime_error("invalid shop ownership");
   i>>std::ws;
   if(!i.eof()||!sim::valid(r.world))throw std::runtime_error("invalid native state");return r;

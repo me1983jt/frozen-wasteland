@@ -48,6 +48,7 @@
 #include "svga.h"
 #include "text_font.h"
 #include "trait.h"
+#include "maine/native.h"
 #include "window_manager.h"
 #include "word_wrap.h"
 #include "worldmap.h"
@@ -284,6 +285,7 @@ static bool characterEditorFolderViewDrawString(const char* string);
 static bool characterEditorFolderViewDrawKillsEntry(const char* name, int kills);
 static int karmaInit();
 static bool maineOldMark(int gvar);
+static const char* maineStanding(int trust);
 static void karmaFree();
 static int karmaEntryCompare(const void* a1, const void* a2);
 static int genericReputationInit();
@@ -980,7 +982,6 @@ static bool characterEditorShowDerivedRecord()
 {
     constexpr int width = 584;
     constexpr int height = 364;
-    constexpr int openLegacy = 18131;
     const int win = windowCreate((screenGetWidth() - width) / 2,
         (screenGetHeight() - height) / 2, width, height, _colorTable[0],
         WINDOW_MODAL | WINDOW_MOVE_ON_TOP);
@@ -1005,39 +1006,49 @@ static bool characterEditorShowDerivedRecord()
     snprintf(header, sizeof(header), "%s  |  Level %d  |  %d unspent skill points",
         critterGetName(gDude), pcGetStat(PC_STAT_LEVEL), pcGetStat(PC_STAT_UNSPENT_SKILL_POINTS));
     windowDrawText(win, header, 528, 24, 46, rgb(28, 26, 20) | 0x2000000);
+    int shown = 0;
     for (int index = 0; index < EDITOR_DERIVED_STAT_COUNT; ++index) {
-        const int x = 24 + (index / 5) * 274;
-        const int y = 75 + (index % 5) * 42;
         const int stat = gCharacterEditorDerivedStatsMap[index];
+        if (stat == STAT_POISON_RESISTANCE || stat == STAT_RADIATION_RESISTANCE) {
+            continue;
+        }
+        const int x = 24 + (shown / 4) * 274;
+        const int y = 75 + (shown % 4) * 36;
         ::maine::material_ui::texture(pixels, width, width, height,
-            {x, y, 260, 36}, metal, false);
-        const bool percent = stat == STAT_DAMAGE_RESISTANCE || stat == STAT_POISON_RESISTANCE
-            || stat == STAT_RADIATION_RESISTANCE || stat == STAT_CRITICAL_CHANCE;
+            {x, y, 260, 32}, metal, false);
+        const bool percent = stat == STAT_DAMAGE_RESISTANCE || stat == STAT_CRITICAL_CHANCE;
         char value[24];
         snprintf(value, sizeof(value), percent ? "%d%%" : "%d", critterGetStat(gDude, stat));
         const int valueWidth = fontGetStringWidth(value);
-        windowDrawText(win, statGetName(stat), 189, x + 10, y + 11, rgb(28, 26, 20) | 0x2000000);
-        windowDrawText(win, value, valueWidth, x + 245 - valueWidth, y + 11, rgb(28, 28, 15) | 0x2000000);
+        windowDrawText(win, statGetName(stat), 189, x + 10, y + 8, rgb(28, 26, 20) | 0x2000000);
+        windowDrawText(win, value, valueWidth, x + 245 - valueWidth, y + 8, rgb(28, 28, 15) | 0x2000000);
+        ++shown;
+    }
+    windowDrawText(win, "Town standing", 200, 24, 224, rgb(30, 27, 21) | 0x2000000);
+    for (int index = 0; index < maineTownCount(); ++index) {
+        char standing[80];
+        snprintf(standing, sizeof(standing), "%s: %s",
+            maineTownName(index), maineStanding(maineTownTrust(index)));
+        const int x = 24 + (index / 3) * 274;
+        const int y = 242 + (index % 3) * 18;
+        windowDrawText(win, standing, 250, x, y, rgb(28, 26, 20) | 0x2000000);
     }
 
-    MaineMenuButtonArt legacyArt;
     MaineMenuButtonArt backArt;
-    const bool ready = maineMenuButton(win, {24, 309, 172, 38}, "Full record", openLegacy, legacyArt) != -1
-        && maineMenuButton(win, {388, 309, 172, 38}, "Back", KEY_ESCAPE, backArt) != -1;
-    int key = KEY_ESCAPE;
+    const bool ready = maineMenuButton(win, {388, 309, 172, 38}, "Back", KEY_ESCAPE, backArt) != -1;
     if (ready) {
         windowRefresh(win);
         while (!_game_user_wants_to_quit) {
             sharedFpsLimiter.mark();
-            key = inputGetInput();
-            if (key == KEY_ESCAPE || key == KEY_RETURN || key == openLegacy) break;
+            int key = inputGetInput();
+            if (key == KEY_ESCAPE || key == KEY_RETURN) break;
             renderPresent();
             sharedFpsLimiter.throttle();
         }
     }
     windowDestroy(win);
     fontSetCurrent(oldFont);
-    return key == openLegacy;
+    return false;
 }
 
 static int characterEditorShowFieldRecord(bool creation)
@@ -1694,16 +1705,18 @@ static int characterEditorShowCreationBoard()
             }
 
             fontSetCurrent(101);
+            int visual = 0;
             for (int i = 0; i < derivedCount; ++i) {
                 const int stat = i == 0 ? STAT_MAXIMUM_HIT_POINTS : gCharacterEditorDerivedStatsMap[i - 1];
-                const bool percent = stat == STAT_DAMAGE_RESISTANCE || stat == STAT_POISON_RESISTANCE
-                    || stat == STAT_RADIATION_RESISTANCE || stat == STAT_CRITICAL_CHANCE;
-                frame(derivedBoxes[i], deep, edge);
-                textIn(Box{derivedBoxes[i].x, derivedBoxes[i].y, derivedBoxes[i].w - sx(60), derivedBoxes[i].h}, statGetName(stat), muted, false);
+                if (stat == STAT_POISON_RESISTANCE || stat == STAT_RADIATION_RESISTANCE) continue;
+                const bool percent = stat == STAT_DAMAGE_RESISTANCE || stat == STAT_CRITICAL_CHANCE;
+                frame(derivedBoxes[visual], deep, edge);
+                textIn(Box{derivedBoxes[visual].x, derivedBoxes[visual].y, derivedBoxes[visual].w - sx(60), derivedBoxes[visual].h}, statGetName(stat), muted, false);
                 char value[16];
                 snprintf(value, sizeof(value), percent ? "%d%%" : "%d", critterGetStat(gDude, stat));
-                Box valueBox{derivedBoxes[i].x + derivedBoxes[i].w - sx(56), derivedBoxes[i].y, sx(50), derivedBoxes[i].h};
+                Box valueBox{derivedBoxes[visual].x + derivedBoxes[visual].w - sx(56), derivedBoxes[visual].y, sx(50), derivedBoxes[visual].h};
                 textIn(valueBox, value, amber, true);
+                ++visual;
             }
 
             frame(cardBox, deep, edge);
@@ -5060,23 +5073,19 @@ static int characterPrintToFile(const char* fileName)
     fileWriteString(title1, stream);
     fileWriteString("\n", stream);
 
-    // Agility / Radiation Resistance
+    // Agility
     snprintf(title1, sizeof(title1),
-        "%s %.2d %s %.3d%%",
+        "%s %.2d",
         editorMessage(638),
-        critterGetStat(gDude, STAT_AGILITY),
-        editorMessage(639),
-        critterGetStat(gDude, STAT_RADIATION_RESISTANCE));
+        critterGetStat(gDude, STAT_AGILITY));
     fileWriteString(title1, stream);
     fileWriteString("\n", stream);
 
-    // Luck / Poison Resistance
+    // Luck
     snprintf(title1, sizeof(title1),
-        "%s %.2d %s %.3d%%",
+        "%s %.2d",
         editorMessage(640),
-        critterGetStat(gDude, STAT_LUCK),
-        editorMessage(641),
-        critterGetStat(gDude, STAT_POISON_RESISTANCE));
+        critterGetStat(gDude, STAT_LUCK));
     fileWriteString(title1, stream);
     fileWriteString("\n", stream);
 
@@ -5163,49 +5172,16 @@ static int characterPrintToFile(const char* fileName)
         }
     }
 
-    bool hasTownReputationHeading = false;
-    // SFALL
-    for (int index = 0; index < gCustomTownReputationEntries.size(); index++) {
-        const TownReputationEntry* pair = &(gCustomTownReputationEntries[index]);
-        if (wmAreaIsKnown(pair->city)) {
-            if (!hasTownReputationHeading) {
-                fileWriteString("\n", stream);
-
-                // ::: Reputation :::
-                snprintf(title1, sizeof(title1), "%s\n", editorMessage(657));
-                fileWriteString(title1, stream);
-                hasTownReputationHeading = true;
-            }
-
-            wmGetAreaIdxName(pair->city, title2);
-
-            int townReputation = gGameGlobalVars[pair->gvar];
-
-            int townReputationMessageId;
-
-            if (townReputation < -30) {
-                townReputationMessageId = 2006; // Vilified
-            } else if (townReputation < -15) {
-                townReputationMessageId = 2005; // Hated
-            } else if (townReputation < 0) {
-                townReputationMessageId = 2004; // Antipathy
-            } else if (townReputation == 0) {
-                townReputationMessageId = 2003; // Neutral
-            } else if (townReputation < 15) {
-                townReputationMessageId = 2002; // Accepted
-            } else if (townReputation < 30) {
-                townReputationMessageId = 2001; // Liked
-            } else {
-                townReputationMessageId = 2000; // Idolized
-            }
-
-            snprintf(title1, sizeof(title1),
-                "  %s: %s",
-                title2,
-                editorMessage(townReputationMessageId));
-            fileWriteString(title1, stream);
-            fileWriteString("\n", stream);
-        }
+    fileWriteString("\n", stream);
+    snprintf(title1, sizeof(title1), "%s\n", editorMessage(657));
+    fileWriteString(title1, stream);
+    for (int index = 0; index < maineTownCount(); index++) {
+        snprintf(title1, sizeof(title1),
+            "  %s: %s",
+            maineTownName(index),
+            maineStanding(maineTownTrust(index)));
+        fileWriteString(title1, stream);
+        fileWriteString("\n", stream);
     }
 
     bool hasAddictionsHeading = false;
@@ -6110,6 +6086,14 @@ static bool maineOldMark(int gvar)
     }
 }
 
+static const char* maineStanding(int trust)
+{
+    if (trust <= 0) return "Neutral";
+    if (trust < 15) return "Accepted";
+    if (trust < 30) return "Liked";
+    return "Trusted";
+}
+
 // 0x43BCE0
 static void characterEditorDrawKarmaFolder()
 {
@@ -6166,66 +6150,28 @@ static void characterEditorDrawKarmaFolder()
         }
     }
 
-    bool hasTownReputationHeading = false;
-    // SFALL
-    for (int index = 0; index < gCustomTownReputationEntries.size(); index++) {
-        const TownReputationEntry* pair = &(gCustomTownReputationEntries[index]);
-        if (wmAreaIsKnown(pair->city)) {
-            if (!hasTownReputationHeading) {
-                msg = editorMessage(4000);
-                if (characterEditorFolderViewDrawHeading(msg)) {
-                    gCharacterEditorFolderCardFrmId = 48;
-                    gCharacterEditorFolderCardTitle = editorMessage(4000);
-                    gCharacterEditorFolderCardSubtitle = nullptr;
-                    gCharacterEditorFolderCardDescription = editorMessage(4100);
-                }
-                hasTownReputationHeading = true;
-            }
-
-            char cityShortName[40];
-            wmGetAreaIdxName(pair->city, cityShortName);
-
-            int townReputation = gGameGlobalVars[pair->gvar];
-
-            int townReputationGraphicId;
-            int townReputationBaseMessageId;
-
-            if (townReputation < -30) {
-                townReputationGraphicId = 150;
-                townReputationBaseMessageId = 2006; // Vilified
-            } else if (townReputation < -15) {
-                townReputationGraphicId = 153;
-                townReputationBaseMessageId = 2005; // Hated
-            } else if (townReputation < 0) {
-                townReputationGraphicId = 153;
-                townReputationBaseMessageId = 2004; // Antipathy
-            } else if (townReputation == 0) {
-                townReputationGraphicId = 141;
-                townReputationBaseMessageId = 2003; // Neutral
-            } else if (townReputation < 15) {
-                townReputationGraphicId = 137;
-                townReputationBaseMessageId = 2002; // Accepted
-            } else if (townReputation < 30) {
-                townReputationGraphicId = 137;
-                townReputationBaseMessageId = 2001; // Liked
-            } else {
-                townReputationGraphicId = 135;
-                townReputationBaseMessageId = 2000; // Idolized
-            }
-
-            msg = editorMessage(townReputationBaseMessageId);
-            snprintf(formattedText, sizeof(formattedText),
-                "%s: %s",
-                cityShortName,
-                msg);
-
-            if (characterEditorFolderViewDrawString(formattedText)) {
-                gCharacterEditorFolderCardFrmId = townReputationGraphicId;
-                gCharacterEditorFolderCardTitle = editorMessage(townReputationBaseMessageId);
-                gCharacterEditorFolderCardSubtitle = nullptr;
-                gCharacterEditorFolderCardDescription = editorMessage(townReputationBaseMessageId + 100);
-                hasSelection = 1;
-            }
+    msg = editorMessage(4000);
+    if (characterEditorFolderViewDrawHeading(msg)) {
+        gCharacterEditorFolderCardFrmId = 48;
+        gCharacterEditorFolderCardTitle = editorMessage(4000);
+        gCharacterEditorFolderCardSubtitle = nullptr;
+        gCharacterEditorFolderCardDescription = editorMessage(4100);
+    }
+    for (int index = 0; index < maineTownCount(); index++) {
+        const int trust = maineTownTrust(index);
+        const char* standing = maineStanding(trust);
+        const int graphic = trust <= 0 ? 141 : trust < 30 ? 137 : 135;
+        snprintf(formattedText, sizeof(formattedText), "%s: %s", maineTownName(index), standing);
+        if (characterEditorFolderViewDrawString(formattedText)) {
+            gCharacterEditorFolderCardFrmId = graphic;
+            gCharacterEditorFolderCardTitle = const_cast<char*>(standing);
+            gCharacterEditorFolderCardSubtitle = nullptr;
+            gCharacterEditorFolderCardDescription = const_cast<char*>(trust <= 0
+                ? "This town has not taken a side on you."
+                : trust < 15 ? "People here will deal with you."
+                : trust < 30 ? "People here are glad to see you."
+                : "This town trusts you.");
+            hasSelection = 1;
         }
     }
 

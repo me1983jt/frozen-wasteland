@@ -2,6 +2,7 @@
 #include "tile.h"
 #include "maine/hd-character.h"
 #include "maine/hd-environment.h"
+#include "maine/png-art.h"
 #include "maine/floor-library.h"
 #include "maine/york-roof.h"
 #include "maine/coastal-street-surfaces.h"
@@ -1402,7 +1403,7 @@ static void tileRenderRoof(int fid, int x, int y, Rect* rect, int light, bool yo
             const auto* hd = ::maine::hd_environment::frame(fid, tileFrm, 0, 0);
             if (hd && ::maine::hd_character::maskMatches(*hd, native)) {
                 overlay.put(*hd, x, y, clip, native, gTileWindowBuffer, gTileWindowPitch, light);
-            } else {
+            } else if (!::maine::png_art::paint(fid, tileFrm, 0, 0, x, y, clip, light)) {
                 overlay.putIndexedArt(clip, x, y, tileWidth, native, light, _cmap);
             }
         };
@@ -1933,9 +1934,11 @@ drawFloor:
                 overlay.erase(clip, buf + frameWidth * v78 + v79, frameWidth);
                 if (replaced) {
                     putFloor(clip, _verticies[0].intensity);
-                } else if (const auto* hd = ::maine::hd_environment::frame(fid, art, 0, 0)) {
-                    if (::maine::hd_character::maskMatches(*hd, buf))
-                        overlay.put(*hd, savedX, savedY, clip, buf, gTileWindowBuffer, gTileWindowPitch, _verticies[0].intensity);
+                } else if (!::maine::png_art::paint(fid, art, 0, 0, savedX, savedY, clip, _verticies[0].intensity)) {
+                    if (const auto* hd = ::maine::hd_environment::frame(fid, art, 0, 0)) {
+                        if (::maine::hd_character::maskMatches(*hd, buf))
+                            overlay.put(*hd, savedX, savedY, clip, buf, gTileWindowBuffer, gTileWindowPitch, _verticies[0].intensity);
+                    }
                 }
             }
             goto out;
@@ -2083,9 +2086,11 @@ drawFloor:
             auto* native = floorPixels;
             if (replaced) {
                 putFloor(clip, 65536, gradient);
-            } else if (const auto* hd = ::maine::hd_environment::frame(fid, art, 0, 0)) {
-                if (::maine::hd_character::maskMatches(*hd, native))
-                    overlay.put(*hd, savedX, savedY, clip, native, gTileWindowBuffer, gTileWindowPitch, 65536, gradient, 80);
+            } else if (!::maine::png_art::paint(fid, art, 0, 0, savedX, savedY, clip, 65536)) {
+                if (const auto* hd = ::maine::hd_environment::frame(fid, art, 0, 0)) {
+                    if (::maine::hd_character::maskMatches(*hd, native))
+                        overlay.put(*hd, savedX, savedY, clip, native, gTileWindowBuffer, gTileWindowPitch, 65536, gradient, 80);
+                }
             }
         }
     }

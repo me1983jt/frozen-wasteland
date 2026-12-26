@@ -44,6 +44,7 @@
 #include "window_manager.h"
 #include "word_wrap.h"
 #include "worldmap.h"
+#include "maine/native.h"
 
 namespace fallout {
 
@@ -387,6 +388,10 @@ static std::array<unsigned char, kJournalSnowflakeSize * kJournalSnowflakeSize> 
 // 0x497004
 int pipboyOpen(int intent)
 {
+    // The field journal replaced this screen.
+    (void)intent;
+    maineLiveServices();
+    return 0;
     if (!wmMapPipboyActive() && !pipboy_available_at_game_start) {
         // You aren't wearing the pipboy!
         const char* text = getmsg(&gMiscMessageList, &gPipboyMessageListItem, 7000);

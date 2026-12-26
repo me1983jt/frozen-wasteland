@@ -352,6 +352,18 @@ static void coastalResidentWander()
             candidates.push_back(obj);
         }
     }
+    if (visitWell) {
+        for (std::size_t slot = 0; slot < wellVisitors.size(); ++slot) {
+            if (wellVisitors[slot] != nullptr) continue;
+            for (auto it = candidates.begin(); it != candidates.end(); ++it) {
+                const auto* who = ::maine::town_life::find((*it)->pid);
+                if (who == nullptr || who->merchant || tileDistanceBetween((*it)->tile, yorkWellTile) > 15) continue;
+                wellVisitors[slot] = *it;
+                candidates.erase(it);
+                break;
+            }
+        }
+    }
     for (std::size_t i = 0; i < wellVisitors.size(); ++i) {
         auto* resident = wellVisitors[i];
         if (!resident) continue;
@@ -393,10 +405,26 @@ static void coastalResidentWander()
     const int first = randomBetween(0, static_cast<int>(candidates.size()) - 1);
     for (std::size_t i = 0; i < candidates.size(); ++i) {
         obj = candidates[(first + i) % candidates.size()];
-        if (!::maine::town_life::canWander(obj->pid, hour)) continue;
-        const int destination = ::maine::town_life::destination(street, hour, obj->pid);
+        const bool night = hour >= 1800 || hour < 600;
+        const bool nearLamp = night && gMapHeader.index == 181 && maineYorkLampLit()
+            && tileDistanceBetween(obj->tile, yorkStreetlampTile) <= 12;
+        if (!::maine::town_life::canWander(obj->pid, hour) && !nearLamp) {
+            const int home = ::maine::town_life::destination(street, hour, obj->pid);
+            const int fromHome = home == -1 ? 0 : tileDistanceBetween(obj->tile, home);
+            if (home == -1 || fromHome <= 3) continue;
+        }
+        const int destination = nearLamp ? -1 : ::maine::town_life::destination(street, hour, obj->pid);
         const int distance = destination != -1 ? tileDistanceBetween(obj->tile, destination) : 0;
+        if (destination != -1 && distance > 0 && distance <= 3) {
+            const int facing = tileGetRotationTo(obj->tile, destination);
+            if (obj->rotation != facing) {
+                Rect dirty;
+                if (objectSetRotation(obj, facing, &dirty) == 0) tileWindowRefreshRect(&dirty, obj->elevation);
+            }
+            continue;
+        }
         int nextTile = -1;
+        int best = 9999;
         int start = randomBetween(0, 5);
         for (int i = 0; i < 6; ++i) {
             int tile = tileGetTileInDirection(obj->tile, (start + i) % 6, 1);
@@ -405,15 +433,17 @@ static void coastalResidentWander()
                 || objectFindFirstAtLocation(gElevation, tile) != nullptr
                 || _obj_blocking_at(obj, tile, gElevation) != nullptr
                 || _make_path(obj, obj->tile, tile, nullptr, 1) != 1) continue;
-            if (nextTile == -1) nextTile = tile;
-            // Only guide residents already near an activity. Keep enough space
-            // around its center for the player and ordinary through traffic.
-            if (distance < 4 || distance > 12 || tileDistanceBetween(tile, destination) < distance) {
+            if (destination == -1 || distance <= 3) {
                 nextTile = tile;
                 break;
             }
+            const int closer = tileDistanceBetween(tile, destination);
+            if (nextTile == -1 || closer < best) {
+                nextTile = tile;
+                best = closer;
+            }
         }
-        if (nextTile == -1) continue;
+        if (nextTile == -1 || (destination != -1 && best >= distance)) continue;
         if (gMapHeader.index == 181) {
             // Continue in the same direction for a short stroll. Check each
             // intervening hex so routes stay clear of doorways and actors.
@@ -757,11 +787,13 @@ int mapScroll(int dx, int dy)
         return -1;
     }
 
-    if (::maine::hd_character::enabled() || !::maine::hd_character::overlay.cells.empty()) {
-        ::maine::hd_character::overlay.reset();
+    auto& overlay = ::maine::hd_character::overlay;
+    if (::maine::hd_character::enabled() && overlay.terrain.empty() && overlay.cells.empty()) {
         tileWindowRefresh();
+        windowRefresh(gIsoWindow);
         return 0;
     }
+    overlay.scroll(-screenDx, -screenDy);
 
     Rect r1;
     rectCopy(&r1, &gIsoWindowRect);
@@ -827,7 +859,18 @@ int mapScroll(int dx, int dy)
         _map_scroll_refresh(&r1);
     }
 
-    windowRefresh(gIsoWindow);
+    windowScrollBacking(gIsoWindow, -screenDx, -screenDy);
+    displayScroll(-screenDx, -screenDy);
+
+    if (screenDx != 0) {
+        windowRefreshRect(gIsoWindow, &r2);
+    }
+
+    if (screenDy != 0) {
+        windowRefreshRect(gIsoWindow, &r1);
+    }
+
+    interfaceBarRefresh();
 
     return 0;
 }
@@ -1088,34 +1131,61 @@ static int mapLoad(File* stream)
                 candidates.push_back({tile, current.depth + 1});
             }
         }
-        // Spread fresh coastal residents between the arrival area and the
-        // surrounding streets. Each group can spill into the other when blocked.
-        const auto nearArrival = std::stable_partition(candidates.begin(), candidates.end(),
-            [](const Candidate& candidate) { return candidate.depth > 12; });
-        const int nearTarget = (::maine::population::deficit(gMapHeader.index, residents) + 1) / 2;
+        // Keep the arrival clear. Outer streets are filled first, with space
+        // between people, instead of stacking everyone on the start of the map.
         std::vector<int> placed;
+        {
+            std::vector<Object*> bunched;
+            for (Object* obj = objectFindFirstAtElevation(gElevation); obj != nullptr; obj = objectFindNextAtElevation()) {
+                if (obj == gDude) continue;
+                const auto* who = ::maine::town_life::find(obj->pid);
+                if (who == nullptr || who->merchant || obj->sid != -1 || objectIsPartyMember(obj)
+                    || (obj->flags & (OBJECT_HIDDEN | OBJECT_NO_SAVE)) || critterIsDead(obj)
+                    || obj->tile < 0 || tileDistanceBetween(obj->tile, gDude->tile) > 8) continue;
+                bunched.push_back(obj);
+            }
+            for (Object* obj : bunched) {
+                bool moved = false;
+                for (int spacing = 4; spacing >= 3 && !moved; --spacing) {
+                    for (auto it = candidates.rbegin(); it != candidates.rend(); ++it) {
+                        if (it->depth < 8 || it->tile == obj->tile) continue;
+                        bool nearResident = false;
+                        for (int other : placed) {
+                            if (tileDistanceBetween(other, it->tile) < spacing) { nearResident = true; break; }
+                        }
+                        Object* occupied = objectFindFirstAtLocation(gElevation, it->tile);
+                        if (nearResident || (occupied != nullptr && occupied != obj)
+                            || _obj_blocking_at(obj, it->tile, gElevation) != nullptr
+                            || _make_path(gDude, gDude->tile, it->tile, nullptr, 1) <= 0) continue;
+                        if (objectSetLocation(obj, it->tile, gElevation, nullptr) != 0) continue;
+                        placed.push_back(it->tile);
+                        moved = true;
+                        break;
+                    }
+                }
+            }
+        }
         int spawned = ::maine::population::plan(gMapHeader.index, residents, false, [&](int pid) {
             Proto* proto = nullptr;
             if (protoGetProto(pid, &proto) != 0 || proto == nullptr || !artExists(proto->fid)) return false;
-            for (int spacing = 3; spacing >= 1; --spacing) {
-                for (auto it = candidates.rbegin(); it != candidates.rend(); ++it) {
-                    int tile = it->tile;
-                    if (it->depth < 4) continue;
-                    bool nearResident = false;
-                    for (int other : placed) if (tileDistanceBetween(other, tile) < spacing) { nearResident = true; break; }
-                    if (nearResident || objectFindFirstAtLocation(gElevation, tile) != nullptr || _obj_blocking_at(gDude, tile, gElevation) != nullptr) continue;
-                    if (_make_path(gDude, gDude->tile, tile, nullptr, 1) <= 0) continue;
-                    Object* resident = nullptr;
-                    if (objectCreateWithPid(&resident, pid) != 0 || resident == nullptr) return false;
-                    if (objectSetLocation(resident, tile, gElevation, nullptr) != 0) {
-                        objectDestroy(resident, nullptr);
-                        return false;
+            for (int minDepth : { 8, 6 }) {
+                for (int spacing = 4; spacing >= 2; --spacing) {
+                    for (auto it = candidates.rbegin(); it != candidates.rend(); ++it) {
+                        int tile = it->tile;
+                        if (it->depth < minDepth) continue;
+                        bool nearResident = false;
+                        for (int other : placed) if (tileDistanceBetween(other, tile) < spacing) { nearResident = true; break; }
+                        if (nearResident || objectFindFirstAtLocation(gElevation, tile) != nullptr || _obj_blocking_at(gDude, tile, gElevation) != nullptr) continue;
+                        if (_make_path(gDude, gDude->tile, tile, nullptr, 1) <= 0) continue;
+                        Object* resident = nullptr;
+                        if (objectCreateWithPid(&resident, pid) != 0 || resident == nullptr) return false;
+                        if (objectSetLocation(resident, tile, gElevation, nullptr) != 0) {
+                            objectDestroy(resident, nullptr);
+                            return false;
+                        }
+                        placed.push_back(tile);
+                        return true;
                     }
-                    placed.push_back(tile);
-                    if (static_cast<int>(placed.size()) == nearTarget) {
-                        std::rotate(candidates.begin(), nearArrival, candidates.end());
-                    }
-                    return true;
                 }
             }
             return false;
