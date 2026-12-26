@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <array>
 #include <string_view>
+#include <cstdio>
+#include <cstring>
 namespace maine::integration {
 // Derived from existing schema-4 progress; no extra save fields or rewards.
 inline const char* chapterObjective(const Runtime& r){
@@ -20,16 +22,16 @@ inline const char* chapterObjective(const Runtime& r){
  switch(r.coastStep){
  case 0:return maine::story::beat("coast", 0)->journal;
  case 1:
-  sprintf(line, sizeof(line), "Coast %d, inland %d, north %d.", maine::story::beat("coast", 1)->journal, tally[0], tally[1], tally[2]);
+  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 1)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 2:
-  sprintf(line, sizeof(line), "Coast %d, inland %d, north %d.", maine::story::beat("coast", 2)->journal, tally[0], tally[1], tally[2]);
+  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 2)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 3:
-  sprintf(line, sizeof(line), "Coast %d, inland %d, north %d.", maine::story::beat("coast", 3)->journal, tally[0], tally[1], tally[2]);
+  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 3)->journal, tally[0], tally[1], tally[2]);
   return line;
  case 4:
-  sprintf(line, sizeof(line), "Coast %d, inland %d, north %d.", maine::story::beat("coast", 4)->journal, tally[0], tally[1], tally[2]);
+  snprintf(line, sizeof(line), "%s Coast %d, inland %d, north %d.", maine::story::beat("coast", 4)->journal, tally[0], tally[1], tally[2]);
   return line;
  default:
   switch(r.coastQuest){
@@ -94,8 +96,8 @@ inline const char* storyAction(Runtime& r,ServicePlayer& p,CareerPlayer& career,
  if(r.region!=0&&r.region!=4)return "Available in York or Harmony.";
  if(faction<0||faction>2)return "Invalid faction.";
  int i=r.region,d=r.world.day;auto& t=r.world.towns[i];
- auto ready=[&](){return !r.survival||*std::max_element(r.needs.begin(),r.needs.end())<90;}
- auto effort=[&](){if(r.survival)r.needs[3]=std::min(100,r.needs[3]+8);}
+ auto ready=[&](){return !r.survival||*std::max_element(r.needs.begin(),r.needs.end())<90;};
+ auto effort=[&](){if(r.survival)r.needs[3]=std::min(100,r.needs[3]+8);};
  switch(action){
  case StoryAction::Intro:
   return "Start with Jordan in York. The cart's late. Nobody votes until you find it.";
