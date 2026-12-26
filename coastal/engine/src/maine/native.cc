@@ -375,7 +375,9 @@ void maineRoadWear(bool inCar)
     if (!inCar) needs[2] = std::min(100, needs[2] + 2);
     needs[3] = std::min(100, needs[3] + 1);
     if (!inCar && (needs[2] == 40 || needs[2] == 80)) {
-        displayMonitorAddMessage(needs[2] >= 80 ? "The walk is freezing you." : "The road is taking the warmth out of you.");
+        char line[80];
+        snprintf(line, sizeof(line), "%s", needs[2] >= 80 ? "The walk is freezing you." : "The road is taking the warmth out of you.");
+        displayMonitorAddMessage(line);
     }
 }
 
