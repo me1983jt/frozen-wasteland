@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <string_view>
+#include <cstring>
 namespace maine::quests {
 
 // Twelve slot templates. Each has a line pattern and noun pools keyed by town type.
@@ -15,7 +16,7 @@ struct SlotTemplate {
     const char* id;
     const char* pattern; // %s = NPC name, %s = noun
     const char* skill;   // Repair, Outdoorsman, Speech, Barter, Sneak, Lockpick, Doctor
-}
+};
 
 inline SlotTemplate slots[] = {
     {"fetch",    "The %s at %s needs parts before the cold sets in.", "Repair"},
@@ -30,7 +31,7 @@ inline SlotTemplate slots[] = {
     {"festival", "Midwinter at the %s. One wrong toast and it turns.", "Speech"},
     {"rescue",   "Someone's caught on the %s as the ice moves in. Timed run.", "Doctor"},
     {"message",  "A letter for %s that isn't from the coast authority.", "Speech"},
-}
+};
 
 // Noun pools by town type. Fill per town in minor-quests.h.
 struct NounPool {
@@ -50,7 +51,7 @@ struct NounPool {
     const char* festival_place;
     const char* rescue_place;
     const char* message_recipient;
-}
+};
 
 // Discovery flag: first completed slot in an unknown town writes nouns to atlas.
 inline bool discovery_pending[64] = {};
