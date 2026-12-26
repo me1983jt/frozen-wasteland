@@ -5522,5 +5522,10 @@ inline constexpr Location locations[] = {
  {"eastport","Eastport",214,213},
  {"fort-kent","Fort Kent",219,50},
  {"old-orchard-beach","Old Orchard Beach",38,217},
+ {"kennebunk","Kennebunk",20,227},
+ {"bath","Brunswick / Bath",66,188},
+ {"bar-harbor","Bar Harbor",152,200},
+ {"pittsfield","Pittsfield",118,186},
+ {"rockland","Rockland",128,196},
 };
 }

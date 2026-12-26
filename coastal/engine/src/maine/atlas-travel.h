@@ -21,7 +21,19 @@ inline constexpr bool isLinkedMap(int index, int map)
         || (areaId == york_playtest::portlandArea && york_playtest::isPortlandDistrict(map))
         || (areaId == york_playtest::wellsOgunquitArea && york_playtest::isWellsOgunquitDistrict(map))
         || (areaId == 68 && map == 347)
-        || (areaId == york_playtest::biddefordArea && york_playtest::isBiddefordDistrict(map));
+        || (areaId == york_playtest::biddefordArea && york_playtest::isBiddefordDistrict(map))
+        || (areaId == 17 && york_playtest::isHarmonyDistrict(map))
+        || (areaId == 50 && york_playtest::isLewistonDistrict(map))
+        || (areaId == 51 && york_playtest::isAugustaDistrict(map))
+        || (areaId == 52 && york_playtest::isWatervilleDistrict(map))
+        || (areaId == 53 && york_playtest::isSkowheganDistrict(map))
+        || (areaId == 55 && york_playtest::isGreenvilleDistrict(map))
+        || (areaId == 67 && york_playtest::isFortKentDistrict(map))
+        || (areaId == 69 && map == 348)
+        || (areaId == 70 && map == 349)
+        || (areaId == 71 && map == 350)
+        || (areaId == 72 && map == 351)
+        || (areaId == 73 && map == 352);
 }
 inline constexpr int areaMessage(int id){return id>=49?20000+id:1500+id;}
 inline constexpr bool canTravel(bool known,bool current,bool verified,bool moving,bool car){return known&&!current&&verified&&!moving&&!car;}
