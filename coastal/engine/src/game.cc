@@ -1342,8 +1342,6 @@ int showQuitConfirmationDialog()
 // 0x44418C
 static int gameDbInit()
 {
-    const char* main_file_name;
-    const char* patch_file_name;
     int patch_index;
     char filename[COMPAT_MAX_PATH];
 
@@ -1354,40 +1352,9 @@ static int gameDbInit()
         }
     }
 
-    main_file_name = nullptr;
-    patch_file_name = nullptr;
-
-    main_file_name = settings.system.master_dat_path.c_str();
-    if (*main_file_name == '\0') {
-        main_file_name = nullptr;
-    }
-
-    patch_file_name = settings.system.master_patches_path.c_str();
-    if (*patch_file_name == '\0') {
-        patch_file_name = nullptr;
-    }
-
-    int master_db_handle = dbOpen(main_file_name, 0, patch_file_name, 1);
-    if (master_db_handle == -1) {
-        showMesageBox("Could not find the master datafile. Please make sure the FALLOUT CD is in the drive and that you are running FALLOUT from the directory you installed it to.");
-        return -1;
-    }
-
-    main_file_name = settings.system.critter_dat_path.c_str();
-    if (*main_file_name == '\0') {
-        main_file_name = nullptr;
-    }
-
-    patch_file_name = settings.system.critter_patches_path.c_str();
-    if (*patch_file_name == '\0') {
-        patch_file_name = nullptr;
-    }
-
-    int critter_db_handle = dbOpen(main_file_name, 0, patch_file_name, 1);
-    if (critter_db_handle == -1) {
-        showMesageBox("Could not find the critter datafile. Please make sure the FALLOUT CD is in the drive and that you are running FALLOUT from the directory you installed it to.");
-        return -1;
-    }
+    // Maine ships its own archives. master.dat, critter.dat, patch000.dat
+    // and f2_res.dat are the original Fallout files and are not opened.
+    debugPrint("Maine: original Fallout archives are not used.\n");
 
     // SFALL: custom patch file name.
     char* path_file_name_template = nullptr;
@@ -1400,7 +1367,7 @@ static int gameDbInit()
     const bool enumerated = strcmp(path_file_name_template, "patch%03d.dat") == 0
         && maine::findDefaultPatches(".", patchPresent);
     for (patch_index = 0; patch_index < maine::numberedPatchCount; ++patch_index) {
-        if (enumerated && !patchPresent[patch_index]) {
+        if (patch_index == 0 || (enumerated && !patchPresent[patch_index])) {
             continue;
         }
         snprintf(filename, sizeof(filename), path_file_name_template, patch_index);
@@ -1410,8 +1377,9 @@ static int gameDbInit()
         }
     }
 
-    if (compat_access("f2_res.dat", 0) == 0) {
-        dbOpen("f2_res.dat", 0, nullptr, 1);
+    if (compat_access("patch001.dat", 0) != 0) {
+        showMesageBox("Could not find patch001.dat. Maine runs from its own files only.");
+        return -1;
     }
 
     if (compat_access("maine-civilian-test.dat", 0) == 0) {

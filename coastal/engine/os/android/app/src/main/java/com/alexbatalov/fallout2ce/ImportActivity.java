@@ -38,7 +38,7 @@ public class ImportActivity extends Activity {
                 showError("Existing Maine data could not be validated: " + e.getMessage() + " Back up the data before replacing it.", false);
             } else if (!pickerOpen) {
                 new AlertDialog.Builder(this).setTitle("Import Maine game data")
-                    .setMessage("Select the extracted folder containing your original Fallout 2 DAT files, the Maine patch001.dat and ddraw.ini. Include patch000.dat or the verified consolidated patch002.dat. This creates a separate game folder.")
+                    .setMessage("Select the folder with patch001.dat and ddraw.ini. Maine does not use the original Fallout files. This creates a separate game folder.")
                     .setPositiveButton("Choose folder", (d, w) -> chooseFolder())
                     .setNegativeButton("Exit", (d, w) -> finish()).setCancelable(false).show();
             }
