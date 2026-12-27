@@ -28,6 +28,7 @@ public class ImportActivity extends Activity {
     private static final int RESTORE_SAVES = 5;
     private static final String ART_STAMP = "2026-12-26-png32";
     private boolean pickerOpen;
+    private boolean repairingIndexes;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -38,11 +39,21 @@ public class ImportActivity extends Activity {
             MaineData.validate(MaineData.activeDirectory(root));
             if (!pickerOpen) showPlayMenu();
         } catch (IOException e) {
-            if (new File(root, MaineData.DIRECTORY).exists()) {
-                showError("Existing Maine data could not be validated: " + e.getMessage() + " Back up the data before replacing it.", false);
+            File active = MaineData.activeDirectory(root);
+            boolean existingInstall = new File(root, MaineData.DIRECTORY).exists()
+                || new File(active, "patch001.dat").isFile();
+            if (existingInstall) {
+                if ("Missing or empty: maine-indexes.dat".equals(e.getMessage()) && !pickerOpen) {
+                    new AlertDialog.Builder(this).setTitle("Maine startup data incomplete")
+                        .setMessage("This install is missing maine-indexes.dat, a Maine startup file. Select the folder containing that file to add it. Existing game files and saves will be kept.")
+                        .setPositiveButton("Add index file", (d, w) -> { repairingIndexes = true; chooseFolder(); })
+                        .setNegativeButton("Exit", (d, w) -> finish()).setCancelable(false).show();
+                } else {
+                    showError("Existing Maine data could not be validated: " + e.getMessage() + " Back up the data before replacing it.", false);
+                }
             } else if (!pickerOpen) {
                 new AlertDialog.Builder(this).setTitle("Import Maine game data")
-                    .setMessage("Select the folder with patch001.dat and ddraw.ini. Maine does not use the original Fallout files. This creates a separate game folder.")
+                    .setMessage("Select the folder with patch001.dat, maine-indexes.dat, and ddraw.ini. Maine does not use the original Fallout archives. This creates a separate game folder.")
                     .setPositiveButton("Choose folder", (d, w) -> chooseFolder())
                     .setNegativeButton("Exit", (d, w) -> finish()).setCancelable(false).show();
             }
@@ -188,7 +199,10 @@ public class ImportActivity extends Activity {
             try {
                 File root = getExternalFilesDir(null);
                 if (root == null) throw new IOException("Game storage is unavailable.");
-                if (new File(root, MaineData.DIRECTORY).exists()) throw new IOException("Existing Maine data will not be overwritten.");
+                File existingGame = MaineData.activeDirectory(root);
+                boolean repair = repairingIndexes && new File(existingGame, "patch001.dat").isFile();
+                repairingIndexes = false;
+                if (new File(root, MaineData.DIRECTORY).exists() && !repair) throw new IOException("Existing Maine data will not be overwritten.");
                 Map<String, DocumentFile> inputs = new HashMap<>();
                 for (DocumentFile file : tree.listFiles()) {
                     if (!file.isFile() || file.getName() == null) continue;
@@ -203,25 +217,50 @@ public class ImportActivity extends Activity {
                         if (inputs.put(name, file) != null) throw new IOException("Duplicate input: " + name);
                     }
                 }
-                for (String required : MaineData.FILES) if (!inputs.containsKey(required)) throw new IOException("Missing: " + required);
-                stage = File.createTempFile("maine-import-", ".tmp", root);
-                if (!stage.delete() || !stage.mkdir()) throw new IOException("Cannot create import folder.");
-                java.util.List<String> copyNames = new java.util.ArrayList<>(java.util.Arrays.asList(MaineData.FILES));
-                for (String optional : MaineData.OPTIONAL_ARCHIVES) {
-                    if (inputs.containsKey(optional)) copyNames.add(optional);
-                }
-                if (inputs.containsKey(MaineData.ENV_PACK)) copyNames.add(MaineData.ENV_PACK);
-                for (String name : copyNames) {
-                    try (InputStream in = getContentResolver().openInputStream(inputs.get(name).getUri());
-                         FileOutputStream out = new FileOutputStream(new File(stage, name))) {
-                        if (in == null) throw new IOException("Cannot read " + name);
-                        byte[] buffer = new byte[65536]; int n;
-                        while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
-                        out.getFD().sync();
+                if (repair) {
+                    DocumentFile indexFile = inputs.get("maine-indexes.dat");
+                    if (indexFile == null) throw new IOException("Missing: maine-indexes.dat");
+                    File stagedIndex = new File(existingGame, "maine-indexes.dat.repair");
+                    File installedIndex = new File(existingGame, "maine-indexes.dat");
+                    boolean installed = false;
+                    try {
+                        try (InputStream in = getContentResolver().openInputStream(indexFile.getUri());
+                             FileOutputStream out = new FileOutputStream(stagedIndex)) {
+                            if (in == null) throw new IOException("Cannot read maine-indexes.dat");
+                            byte[] buffer = new byte[65536]; int n;
+                            while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+                            out.getFD().sync();
+                        }
+                        MaineData.validateArchive(stagedIndex);
+                        if (installedIndex.exists() || !stagedIndex.renameTo(installedIndex)) throw new IOException("Could not install maine-indexes.dat");
+                        installed = true;
+                        MaineData.validate(existingGame);
+                    } catch (IOException failure) {
+                        stagedIndex.delete();
+                        if (installed) installedIndex.delete();
+                        throw failure;
                     }
+                } else {
+                    for (String required : MaineData.FILES) if (!inputs.containsKey(required)) throw new IOException("Missing: " + required);
+                    stage = File.createTempFile("maine-import-", ".tmp", root);
+                    if (!stage.delete() || !stage.mkdir()) throw new IOException("Cannot create import folder.");
+                    java.util.List<String> copyNames = new java.util.ArrayList<>(java.util.Arrays.asList(MaineData.FILES));
+                    for (String optional : MaineData.OPTIONAL_ARCHIVES) {
+                        if (inputs.containsKey(optional)) copyNames.add(optional);
+                    }
+                    if (inputs.containsKey(MaineData.ENV_PACK)) copyNames.add(MaineData.ENV_PACK);
+                    for (String name : copyNames) {
+                        try (InputStream in = getContentResolver().openInputStream(inputs.get(name).getUri());
+                             FileOutputStream out = new FileOutputStream(new File(stage, name))) {
+                            if (in == null) throw new IOException("Cannot read " + name);
+                            byte[] buffer = new byte[65536]; int n;
+                            while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+                            out.getFD().sync();
+                        }
+                    }
+                    MaineData.validate(stage);
+                    MaineData.publish(stage, root);
                 }
-                MaineData.validate(stage);
-                MaineData.publish(stage, root);
             } catch (IOException | RuntimeException e) {
                 failure = e.getMessage() == null ? e.toString() : e.getMessage();
             } finally {
