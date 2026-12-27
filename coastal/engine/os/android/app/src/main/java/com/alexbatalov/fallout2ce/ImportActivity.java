@@ -235,10 +235,10 @@ public class ImportActivity extends Activity {
                         if (installedIndex.exists() || !stagedIndex.renameTo(installedIndex)) throw new IOException("Could not install maine-indexes.dat");
                         installed = true;
                         MaineData.validate(existingGame);
-                    } catch (IOException failure) {
+                    } catch (IOException repairFailure) {
                         stagedIndex.delete();
                         if (installed) installedIndex.delete();
-                        throw failure;
+                        throw repairFailure;
                     }
                 } else {
                     for (String required : MaineData.FILES) if (!inputs.containsKey(required)) throw new IOException("Missing: " + required);
@@ -264,7 +264,6 @@ public class ImportActivity extends Activity {
             } catch (IOException | RuntimeException e) {
                 failure = e.getMessage() == null ? e.toString() : e.getMessage();
             } finally {
-                // Only remove our own staging files, never the active folder or unrelated files.
                 if (stage != null && stage.exists()) {
                     for (String name : MaineData.FILES) new File(stage, name).delete();
                     for (String name : MaineData.OPTIONAL_ARCHIVES) new File(stage, name).delete();
