@@ -16,9 +16,7 @@ public class MainActivity extends SDLActivity {
         System.exit(0);
     }
     @Override protected String[] getLibraries() {
-        // SDL2 is linked into the Android game library in this build.
-        // Loading a separate SDL2 shared library fails because libSDL2.so
-        // is not packaged as an independent Android native library.
-        return new String[]{"fallout2-ce"};
+        // SDLActivity requires SDL2 first, followed by the game entry library.
+        return new String[]{"SDL2", "fallout2-ce"};
     }
 }
