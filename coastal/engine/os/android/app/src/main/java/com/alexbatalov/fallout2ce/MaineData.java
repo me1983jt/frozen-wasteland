@@ -15,8 +15,9 @@ final class MaineData {
     static final long MAX_ART_PACK = 32L * 1024 * 1024;
     static final long MAX_ENV_PACK = 64L * 1024 * 1024;
     static final String DIRECTORY = "maine-game";
-    static final String[] OPTIONAL_ARCHIVES = {"patch002.dat", "maine-indexes.dat", "maine-york-prototypes.dat", "maine-civilian-test.dat"};
-    static final String[] FILES = {"patch001.dat", "ddraw.ini"};
+    static final String[] OPTIONAL_ARCHIVES = {"patch002.dat", "maine-york-prototypes.dat", "maine-civilian-test.dat"};
+    // Supplies Maine-owned startup indexes absent from the Coastal patch.
+    static final String[] FILES = {"patch001.dat", "ddraw.ini", "maine-indexes.dat"};
     static final String CONSOLIDATED_PATCH_SHA256 = "acb7fd1085dcd439fc68e0853307822bd48428623b214fc8e8ebcc6f11abb132";
     static final String DRESSED_CONSOLIDATED_PATCH_SHA256 = "02c07b0f0ac105531813a2f32a7679e08919b46a83e426cbca06e505923fc609";
     static final String COASTAL_PATCH_SHA256 = "a536169b5b564eb0b874f14bdb3161ee26975fb7871b370daf04614ca3201eed";
