@@ -1,0 +1,39 @@
+diff --git a/Source/libfalltergeist-mini/Format/Base/Buffer.h b/Source/libfalltergeist-mini/Format/Base/Buffer.h
+index f7ecd24..c2d9aee 100644
+--- a/Source/libfalltergeist-mini/Format/Base/Buffer.h
++++ b/Source/libfalltergeist-mini/Format/Base/Buffer.h
+@@ -14,18 +14,18 @@ namespace Falltergeist
+         {
+             public:
+                 // Creates new empty buffer
+-                Buffer<T>() : _size(0), _buf(nullptr)
++                Buffer() : _size(0), _buf(nullptr)
+                 {
+                 }
+ 
+                 // Creates new buffer with given size
+-                Buffer<T>(size_t size) : _size(size)
++                Buffer(size_t size) : _size(size)
+                 {
+                     _buf = new T[size];
+                 }
+ 
+                 // Constructs by moving buffer pointer from another Buffer object
+-                Buffer<T>(Buffer<T>&& other) : _size(other._size), _buf(other._buf)
++                Buffer(Buffer<T>&& other) : _size(other._size), _buf(other._buf)
+                 {
+                     other._size = 0;
+                     other._buf = nullptr;
+@@ -42,10 +42,10 @@ namespace Falltergeist
+                     return *this;
+                 }
+ 
+-                Buffer<T>(const Buffer<T>&) = delete;
++                Buffer(const Buffer<T>&) = delete;
+                 Buffer<T>& operator= (const Buffer<T>&) = delete;
+ 
+-                ~Buffer<T>()
++                ~Buffer()
+                 {
+                     _cleanUpBuffer();
+                 }

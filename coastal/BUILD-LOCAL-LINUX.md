@@ -1,5 +1,7 @@
 # Build Frozen Wasteland APK locally (Linux Mint) — for Justin's local AI
 
+For map editing, FRM sprites, DAT packing and 3D rendering tools, see [TOOLS-LOCAL-LINUX.md](TOOLS-LOCAL-LINUX.md).
+
 Written Dec 31, 2026. These steps mirror `.github/workflows/maine-coastal.yml`, which built the
 last good APK (commit 9a85a24). Run everything from Justin's clone:
 `~/Projects/frozen-wasteland` (the app lives in `coastal/`).

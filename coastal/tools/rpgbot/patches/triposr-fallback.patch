@@ -1,0 +1,36 @@
+diff --git a/run.py b/run.py
+index 1150529..6e37d3b 100644
+--- a/run.py
++++ b/run.py
+@@ -11,7 +11,10 @@ from PIL import Image
+ 
+ from tsr.system import TSR
+ from tsr.utils import remove_background, resize_foreground, save_video
+-from tsr.bake_texture import bake_texture
++try:
++    from tsr.bake_texture import bake_texture
++except ImportError:
++    bake_texture = None
+ 
+ 
+ class Timer:
+diff --git a/tsr/models/isosurface.py b/tsr/models/isosurface.py
+index 076321b..877dc1a 100644
+--- a/tsr/models/isosurface.py
++++ b/tsr/models/isosurface.py
+@@ -3,7 +3,14 @@ from typing import Callable, Optional, Tuple
+ import numpy as np
+ import torch
+ import torch.nn as nn
+-from torchmcubes import marching_cubes
++try:
++    from torchmcubes import marching_cubes
++except ImportError:  # CPU fallback via scikit-image (box has no torchmcubes build)
++    from skimage.measure import marching_cubes as _skmc
++    def marching_cubes(vol, level):
++        v, f, _, _ = _skmc(vol.numpy(), level)
++        v = torch.from_numpy(v[:, ::-1].copy()).float()
++        return v, torch.from_numpy(f[:, ::-1].astype('int64').copy())
+ 
+ 
+ class IsosurfaceHelper(nn.Module):
