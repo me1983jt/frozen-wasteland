@@ -4,6 +4,11 @@ Written Dec 31, 2026. This sets up the tools RPG Bot used for Maine: Frozen Wast
 Linux Mint 27, x86_64, RTX 3050. Repository: `~/Projects/frozen-wasteland`.
 For the Android APK itself, see [BUILD-LOCAL-LINUX.md](BUILD-LOCAL-LINUX.md).
 
+Local AI guides:
+
+- [COMFYUI-ART-GUIDE.md](COMFYUI-ART-GUIDE.md) — ComfyUI on the NVIDIA GPU, art models, prompts and sprite cleanup.
+- [OLLAMA-LOCAL-SETUP.md](OLLAMA-LOCAL-SETUP.md) — Ollama, GPT-OSS 20B, OpenCode and Open WebUI.
+
 ## Rules for the AI
 
 - Check first. **Do not reinstall or upgrade tools that already work.** Install only what is missing.
